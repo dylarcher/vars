@@ -129,7 +129,7 @@ A series of diagrams illustrate the import relationships between CSS files in `l
 The first figure shows the overall structure of CSS imports, while subsequent diagrams zoom-in
 on specific relationships between token files and component CSS module styles.
 
-<table width="100%">
+<table width="1012">
 <tr>
   <th>DESCRIPTION / RATIONALE / DETAILS</th>
   <th>DIAGRAMS / FIGURES / CHARTS / GRAPHS</th>
@@ -138,7 +138,7 @@ on specific relationships between token files and component CSS module styles.
   <p><b>Global CSS Token Deps&hellip;</b></p>
   <p>Single entry-point loaded by <code>index.html</code>. It declares <code>reset</code>, <code>tokens</code>, &amp; <code>demo</code> layers, then imports each semantic file into ordered sub-layers w/in <code>tokens</code></p>
   <p>The base token theme presets layer. Each file defines a specific token category and is designed to be consumed by semantic token files <i>only</i>. The primitive layer is the theme option presets layer that standardizes the raw design values for colors, fonts, layout, and effects. These files are not intended to be imported directly by component stylesheets; instead, they serve as the foundational building blocks for the semantic token layer</p></td>
-  <td width="auto" valign="top"><b><code>global.css</code> (<i>static</i>)</b>
+  <td width="652" valign="top"><b><code>global.css</code> (<i>static</i>)</b>
 
 ```mermaid
 graph LR
@@ -176,7 +176,7 @@ graph LR
   <p><b>Primitive-to-Semantic Import Deps&hellip;</b></p>
   <p>Each semantic file imports the primitive files it needs to relay styles to the component CSS modules&hellip; The semantic tier acts as a unified language between development and design teams, ensuring consistency and maintainability across the design system.</p>
   <p><i>Semantic stylesheets import <b>ONLY</b> primitive tokens directly</i>. The semantic layer serves as the intermediary between the raw design values defined in the primitive layer and the component stylesheets. </p></td>
-  <td width="auto" valign="top"><b>Primitive → Semantic (<i>tokens</i>)</b>
+  <td width="652" valign="top"><b>Primitive → Semantic (<i>tokens</i>)</b>
 
 ```mermaid
 graph RL
@@ -215,7 +215,7 @@ graph RL
 </td>
 </tr><tr>
   <td width="360"><p><b>Semantic-to-Component Inheritance&hellip;</b></p><p>Each component module imports the semantic token files it needs. No component CSS Module imports primitive tokens directly; <b>ONLY</b> semantic tokens are allowed. The <code>layout</code> category (grid, shelf, stack) relies solely on tokens inherited from the <code>global.css</code> cascade. <code>utils.css</code> provides tokens through the global cascade without requiring component-level imports</p><p>Organized into CSS Modules grouped by category and imported into <code>index.html</code> via embedded <code>style</code> blocks. The component stylesheets define the specific styles for UI components, such as buttons, forms, layout elements, and typography. They rely on the semantic tokens to ensure consistency with the design system while allowing for flexibility in styling individual components</p></td>
-  <td width="auto" valign="top"><b>Semantic (<i>tokens</i>) → Component (<i>styles</i>)</b>
+  <td width="652" valign="top"><b>Semantic (<i>tokens</i>) → Component (<i>styles</i>)</b>
 
 ```mermaid
 graph RL
@@ -273,7 +273,7 @@ graph RL
 <tr>
   <td width="360">
   <p><b>Component-to-Token Relationships&hellip;</b></p><p>Loads component <code>*.module.css</code> files via embedded <code>style</code> element blocks grouped by category. Parent modules re-import sub-modules where needed.</p><p>The bridge token reference mapping layer. Each file defines semantic tokens that consume primitive tokens, providing a meaningful abstraction for component styles. It organizes tokens into categories such as background colors, border colors, typography, layout, states, and utilities, making it easier for component styles to reference design values in a purposeful way.</p></td>
-  <td width="auto" valign="top"><b>CSS Module Relational Data (<i>flow</i>)</b>
+  <td width="652" valign="top"><b>CSS Module Relational Data (<i>flow</i>)</b>
 
 ```mermaid
 graph LR
