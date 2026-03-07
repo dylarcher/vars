@@ -1,0 +1,33 @@
+@layer component {
+  @layer general {
+    .tabbedcontainer {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabpanel {
+      flex: 1;
+      border-bottom-left-radius: 0.25rem;
+      border-bottom-right-radius: 0.25rem;
+      background-color: var(--color-bg-surface-base);
+      padding: 1.5rem;
+      box-shadow: none;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabpanel > .tab-panel-content {
+      flex: 1;
+    }
+
+    .tabpanel > .tab-panel-content.hidden {
+      overflow: hidden;
+      height: 0;
+    }
+
+    .tabpanel > .tab-panel-content > .body {
+      display: contents;
+    }
+  }
+}

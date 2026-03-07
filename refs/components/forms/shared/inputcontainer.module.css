@@ -1,0 +1,73 @@
+@layer component {
+  @layer forms {
+    .inputcontainer .label {
+      color: var(--color-text-control-label-idle);
+    }
+
+    .inputcontainer .label .tooltip-icon > .icon-container :is(path, circle, g) {
+      fill: currentcolor;
+    }
+
+    .inputcontainer .instructions {
+      color: var(--color-text-control-instructions);
+    }
+
+    .inputcontainer.invalid .label {
+      color: var(--color-text-control-label-idle);
+    }
+
+    .inputcontainer.invalid .label .tooltip-icon > .icon-container :is(path, circle, g) {
+      fill: currentcolor;
+    }
+
+    .inputcontainer.invalid .instructions {
+      color: var(--color-text-control-instructions);
+    }
+
+    .inputcontainer.readonly .label {
+      color: var(--color-text-control-label-idle);
+    }
+
+    .inputcontainer.readonly .label .tooltip-icon > .icon-container :is(path, circle, g) {
+      fill: currentcolor;
+    }
+
+    .inputcontainer.readonly .instructions {
+      color: var(--color-text-control-instructions);
+    }
+
+    .inputcontainer.disabled .label {
+      color: var(--color-text-control-label-disabled);
+    }
+
+    .inputcontainer.disabled .label .tooltip-icon > .icon-container :is(path, circle, g) {
+      fill: currentcolor;
+    }
+
+    .inputcontainer.disabled .instructions {
+      color: var(--color-text-control-label-disabled);
+    }
+
+    .inputcontainer.disabled .label .semibold {
+      font-weight: inherit;
+    }
+
+    .inputcontainer,
+    .inputcontainerskeleton {
+      display: inline-flex;
+      max-height: fit-content;
+    }
+
+    :where(.placeholderlabel, .placeholderinstructions) .react-loading-skeleton {
+      line-height: inherit;
+    }
+
+    .placeholderlabel .react-loading-skeleton {
+      max-width: 100px;
+    }
+
+    .placeholderinstructions .react-loading-skeleton {
+      max-width: 200px;
+    }
+  }
+}

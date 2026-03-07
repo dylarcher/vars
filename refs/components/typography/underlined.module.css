@@ -1,0 +1,7 @@
+@layer component {
+  @layer typography {
+    .underlined {
+      text-decoration: underline;
+    }
+  }
+}

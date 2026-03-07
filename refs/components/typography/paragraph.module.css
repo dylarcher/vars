@@ -1,0 +1,28 @@
+@layer component {
+  @layer typography {
+    .paragraph {
+      margin-top: 1em;
+      margin-bottom: 1em;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .paragraph.align-left {
+      text-align: left;
+    }
+
+    .paragraph.align-center {
+      text-align: center;
+    }
+
+    .paragraph.align-right {
+      text-align: right;
+    }
+  }
+}

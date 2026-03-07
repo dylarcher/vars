@@ -1,0 +1,64 @@
+@layer component {
+  @layer noref {
+    .pharmacymapcontainer {
+      --map-overlay-bg: var(--color-bg-surface-subtle);
+    }
+  }
+
+  @layer findbestpricetool {
+    .pharmacymapcontainer {
+      height: 100%;
+      width: 100%;
+      position: relative;
+    }
+
+    .pharmacymapcontainer .redosearchoverlay {
+      background: var(--color-bg-surface-base);
+      color: var(--color-text-action-hyperlink);
+      width: fit-content;
+      margin: 0 var(--space-module-10);
+
+      &:is(:hover, :focus, :active) {
+        color: var(--color-text-surface-inverse);
+      }
+
+      @media (min-width: 20em) and (max-width: 74.99em) {
+        text-align: center;
+      }
+    }
+
+    .mapoverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      height: 100%;
+      width: 100%;
+      background-color: var(--map-overlay-bg);
+    }
+
+    .mapoverlaybuttons {
+      position: absolute;
+      top: 3%;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .custominfowindow {
+      font-family: var(--font-display-family-base);
+      font-size: var(--font-display-size-200);
+      line-height: var(--font-display-track-300);
+      margin-left: var(--space-module-4);
+    }
+
+    .custominfowindow .pharmacyname {
+      font-weight: var(--font-display-weight-semibold);
+    }
+
+    .custominfowindow .addresscontainer {
+      margin-bottom: var(--space-module-5);
+    }
+  }
+}

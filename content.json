@@ -1,0 +1,326 @@
+{
+  "brand": {
+    "ref-icon": {
+      "attributes": [
+        {
+          "name": "size",
+          "prefix": true,
+          "values": ["xsmall", "small", "medium"]
+        }
+      ],
+      "dotAlias": ["icon"]
+    },
+    "ref-illustration": {
+      "dotAlias": ["illustration"]
+    }
+  },
+  "findbestprice": {
+    "ref-action-bar": {
+      "dotAlias": ["actionbarwrapper"]
+    },
+    "ref-apple-map": {
+      "dotAlias": ["mapwrapper"]
+    },
+    "ref-back-button": {
+      "dotAlias": ["backbutton"]
+    },
+    "ref-fbp-accordion": {
+      "dotAlias": ["findbestpriceaccordion"]
+    },
+    "ref-fbp-search": {
+      "dotAlias": ["findbestpricetoolcontainer"]
+    },
+    "ref-fbp-select": {
+      "dotAlias": ["findbestpriceselectoption"]
+    },
+    "ref-google-map": {
+      "dotAlias": ["pharmacymapcontainer"]
+    },
+    "ref-pharmacy-card": {
+      "dotAlias": ["resultcardwrapper"]
+    }
+  },
+  "forms": {
+    "ref-checkbox": {
+      "dotAlias": ["sharedcheckbox"]
+    },
+    "ref-checkbox-group": {
+      "dotAlias": ["checkboxgroup"]
+    },
+    "ref-dropdown": {
+      "dotAlias": ["placeholderdropdown"]
+    },
+    "ref-file-upload": {
+      "dotAlias": ["fileupload"]
+    },
+    "ref-form": {
+      "dotAlias": ["form"]
+    },
+    "ref-input-alignment-container": {
+      "dotAlias": ["inputalignmentcontainer"]
+    },
+    "ref-multiselect-dropdown": {
+      "dotAlias": ["multiselectdropdown"]
+    },
+    "ref-number-textbox": {
+      "dotAlias": ["textbox"]
+    },
+    "ref-radio": {
+      "dotAlias": ["sharedradio"]
+    },
+    "ref-radio-group": {
+      "dotAlias": ["radiogroup"]
+    },
+    "ref-search-textbox": {
+      "dotAlias": ["containerwrapper"]
+    },
+    "ref-submit-button": {
+      "dotAlias": ["submitplaceholder"],
+      "element": "button"
+    },
+    "ref-telephone-textbox": {
+      "dotAlias": ["telephonetextboxbody"]
+    },
+    "ref-textarea": {
+      "dotAlias": ["textarea"]
+    },
+    "ref-textbox": {
+      "dotAlias": ["textbox"]
+    }
+  },
+  "general": {
+    "ref-alert": {
+      "attributes": [
+        {
+          "name": "variant",
+          "values": ["success", "error", "warning", "info"]
+        },
+        {
+          "name": "type",
+          "values": ["solid", "outline"]
+        }
+      ],
+      "dotAlias": ["alert"]
+    },
+    "ref-badge": {
+      "dotAlias": ["badge"]
+    },
+    "ref-button": {
+      "attributes": [
+        {
+          "name": "size",
+          "values": ["small", "medium", "large"]
+        }
+      ],
+      "dotAlias": ["buttonplaceholder"],
+      "element": "button"
+    },
+    "ref-drawer": {
+      "attributes": [
+        {
+          "name": "position",
+          "values": ["left", "right", "bottom"]
+        }
+      ],
+      "dotAlias": ["drawer"]
+    },
+    "ref-horizontal-line": {
+      "dotAlias": ["horizontalline"]
+    },
+    "ref-hotkeys": {
+      "dotAlias": ["hotkey-badge"]
+    },
+    "ref-link": {
+      "dotAlias": ["link"]
+    },
+    "ref-logo": {
+      "dotAlias": ["logo"]
+    },
+    "ref-menu": {
+      "dotAlias": ["menu"]
+    },
+    "ref-menu-button": {
+      "dotAlias": ["menubuttoncontainer"]
+    },
+    "ref-modal": {
+      "dotAlias": ["modal"]
+    },
+    "ref-overlay": {
+      "dotAlias": ["overlay"]
+    },
+    "ref-pager": {
+      "dotAlias": ["pager"]
+    },
+    "ref-shadow": {
+      "dotAlias": ["shadow"]
+    },
+    "ref-sidebar-nav": {
+      "dotAlias": ["sidebarnav"]
+    },
+    "ref-spinner": {
+      "attributes": [
+        {
+          "name": "size",
+          "prefix": true,
+          "values": ["small", "medium", "large"]
+        }
+      ],
+      "dotAlias": ["spinner"]
+    },
+    "ref-tabbed-container": {
+      "dotAlias": ["tabbedcontainer"]
+    },
+    "ref-table": {
+      "dotAlias": ["table"]
+    },
+    "ref-tabset": {
+      "dotAlias": ["tabset"]
+    },
+    "ref-tag": {
+      "attributes": [
+        {
+          "name": "variant",
+          "values": ["neutral", "primary", "success", "error"]
+        },
+        {
+          "boolean": true,
+          "name": "inverted",
+          "values": [true, false]
+        }
+      ],
+      "dotAlias": ["tag"]
+    },
+    "ref-tooltip": {
+      "dotAlias": ["tooltip"]
+    }
+  },
+  "layout": {
+    "ref-grid": {
+      "dotAlias": ["grid"]
+    },
+    "ref-shelf": {
+      "attributes": [
+        {
+          "name": "space",
+          "prefix": true,
+          "values": ["small", "medium", "large"]
+        },
+        {
+          "name": "align",
+          "prefix": true,
+          "values": ["start", "center", "end"]
+        }
+      ],
+      "dotAlias": ["shelf"]
+    },
+    "ref-stack": {
+      "attributes": [
+        {
+          "name": "space",
+          "prefix": true,
+          "values": ["small", "medium", "large"]
+        },
+        {
+          "name": "align",
+          "prefix": true,
+          "values": ["start", "center", "end"]
+        },
+        {
+          "boolean": true,
+          "name": "reverse",
+          "values": [true, false]
+        }
+      ],
+      "dotAlias": ["stack"]
+    }
+  },
+  "shadow_dom": {
+    "ref-alert-shadow": {
+      "attributes": [
+        {
+          "name": "variant",
+          "values": ["success", "error", "warning", "info"]
+        },
+        {
+          "name": "type",
+          "values": ["solid", "outline"]
+        }
+      ],
+      "dotAlias": ["alert"],
+      "mode": "shadow",
+      "styles": ["refs/components/general/alert.module.css"]
+    }
+  },
+  "typography": {
+    "ref-body": {
+      "dotAlias": ["body"]
+    },
+    "ref-bold": {
+      "dotAlias": ["bold"]
+    },
+    "ref-heading": {
+      "attributes": [
+        {
+          "name": "align",
+          "prefix": true,
+          "values": ["left", "center", "right"]
+        }
+      ],
+      "dotAlias": ["heading"]
+    },
+    "ref-italic": {
+      "dotAlias": ["italic"]
+    },
+    "ref-pagetitle": {
+      "attributes": [
+        {
+          "name": "align",
+          "prefix": true,
+          "values": ["left", "center", "right"]
+        }
+      ],
+      "dotAlias": ["pagetitle"]
+    },
+    "ref-paragraph": {
+      "dotAlias": ["paragraph"]
+    },
+    "ref-regular": {
+      "dotAlias": ["regular"]
+    },
+    "ref-semibold": {
+      "dotAlias": ["semi-bold"]
+    },
+    "ref-strikethrough": {
+      "dotAlias": ["strikethrough"]
+    },
+    "ref-subheading": {
+      "attributes": [
+        {
+          "name": "align",
+          "prefix": true,
+          "values": ["left", "center", "right"]
+        }
+      ],
+      "dotAlias": ["subheading"]
+    },
+    "ref-subtitle": {
+      "dotAlias": ["subtitle"]
+    },
+    "ref-textcolor": {
+      "dotAlias": ["textcolor"]
+    },
+    "ref-title": {
+      "attributes": [
+        {
+          "name": "align",
+          "prefix": true,
+          "values": ["left", "center", "right"]
+        }
+      ],
+      "dotAlias": ["title"]
+    },
+    "ref-underlined": {
+      "dotAlias": ["underlined"]
+    }
+  }
+}

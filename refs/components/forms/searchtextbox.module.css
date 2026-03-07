@@ -1,0 +1,42 @@
+@layer component {
+  @layer forms {
+    .containerwrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .containercontent {
+      top: -8px;
+      width: 100%;
+    }
+
+    .dropdownlistcontainer {
+      width: 100%;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      min-width: 100%;
+      max-height: 80vh;
+      position: absolute;
+      z-index: var(--z-index-dropdown);
+      min-height: auto;
+      height: max-content;
+      top: 90%;
+      scrollbar-width: none;
+
+      @supports (max-height: 1dvh) {
+        max-height: 80dvh;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+
+        li:hover {
+          color: var(--color-text-control-subtle-hover);
+          background-color: var(--color-bg-control-subtle-hover);
+          outline: none;
+        }
+      }
+    }
+  }
+}

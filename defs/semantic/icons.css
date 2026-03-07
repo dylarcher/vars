@@ -1,0 +1,66 @@
+@layer semantic {
+  @layer action {
+    :root {
+      /* base */
+      --color-icon-action-base-disabled: var(--color-light-grey-500);
+      --color-icon-action-base-hover: var(--color-turquoise-lighten-4);
+      --color-icon-action-base-idle: var(--color-dark-grey-500);
+      --color-icon-action-hyperlink: var(--color-turquoise-500);
+
+      /* dismiss */
+      --color-icon-action-dismiss-hover: var(--color-dark-grey-400);
+      --color-icon-action-dismiss-idle: var(--color-dark-grey-500);
+      --color-icon-action-dismiss-inverse-hover: var(--color-white-50);
+      --color-icon-action-dismiss-inverse-idle: var(--color-white-50);
+      --color-icon-action-dismiss-inverse-pressed: var(--color-white-50);
+      --color-icon-action-dismiss-pressed: var(--color-dark-grey-600);
+
+      /* primary */
+      --color-icon-action-primary-critical-hover: var(--color-white-50);
+      --color-icon-action-primary-critical-idle: var(--color-white-50);
+      --color-icon-action-primary-critical-pressed: var(--color-white-50);
+      --color-icon-action-primary-hover: var(--color-white-50);
+      --color-icon-action-primary-idle: var(--color-white-50);
+      --color-icon-action-primary-pressed: var(--color-white-50);
+
+      /* secondary */
+      --color-icon-action-secondary-critical-hover: var(--color-red-lighten-6);
+      --color-icon-action-secondary-critical-idle: var(--color-red-600);
+      --color-icon-action-secondary-critical-pressed: var(--color-red-darken-6);
+      --color-icon-action-secondary-hover: var(--color-turquoise-lighten-6);
+      --color-icon-action-secondary-idle: var(--color-turquoise-500);
+      --color-icon-action-secondary-pressed: var(--color-turquoise-darken-6);
+    }
+  }
+
+  @layer control {
+    :root {
+      --color-icon-control-default: var(--color-light-grey-500);
+      --color-icon-control-strong: var(--color-dark-grey-500);
+      --color-icon-control-selected-hover: var(--color-white-50);
+      --color-icon-control-selected-idle: var(--color-white-50);
+      --color-icon-control-selected-readonly: var(--color-light-grey-700);
+    }
+  }
+
+  @layer feedback {
+    :root {
+      --color-icon-feedback-error-base: var(--color-red-600);
+      --color-icon-feedback-error-inverse: var(--color-white-50);
+      --color-icon-feedback-informational-base: var(--color-turquoise-500);
+      --color-icon-feedback-informational-inverse: var(--color-white-50);
+      --color-icon-feedback-success-base: var(--color-green-600);
+      --color-icon-feedback-success-inverse: var(--color-white-50);
+      --color-icon-feedback-warning-base: var(--color-yellow-700);
+      --color-icon-feedback-warning-inverse: var(--color-white-50);
+    }
+  }
+
+  @layer surface {
+    :root {
+      --color-icon-surface-base: var(--color-dark-grey-500);
+      --color-icon-surface-strong: var(--color-dark-grey-600);
+      --color-icon-surface-subtle: var(--color-light-grey-400);
+    }
+  }
+}

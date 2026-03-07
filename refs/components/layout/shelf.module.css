@@ -1,0 +1,196 @@
+@layer component {
+  @layer layout {
+    .shelf {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+
+      > :not(.spacer, dialog) {
+        margin: 0;
+      }
+    }
+
+    .shelf.inline {
+      display: inline-flex;
+    }
+
+    .shelf.wrap {
+      flex-wrap: wrap;
+    }
+
+    .shelf.wrap.align-left {
+      justify-content: flex-start;
+    }
+
+    .shelf.wrap.align-center {
+      justify-content: center;
+    }
+
+    .shelf.wrap.align-right {
+      justify-content: flex-end;
+    }
+
+    .shelf.wrap.align-stretch {
+      justify-content: space-between;
+    }
+
+    .shelf.wrap.align-top {
+      justify-content: flex-start;
+    }
+
+    .shelf.wrap.align-bottom {
+      justify-content: flex-end;
+    }
+
+    .shelf.wrap.align-span {
+      justify-content: space-between;
+    }
+
+    .shelf.responsive.narrow {
+      flex-direction: column;
+    }
+
+    .shelf.responsive.narrow.align-left {
+      align-items: flex-start;
+    }
+
+    .shelf.responsive.narrow.align-center {
+      align-items: center;
+    }
+
+    .shelf.responsive.narrow.align-right {
+      align-items: flex-end;
+    }
+
+    .shelf.responsive.narrow:is(.align-stretch, .align-span) {
+      align-items: stretch;
+    }
+
+    .shelf.responsive.narrow.align-top {
+      align-items: flex-start;
+    }
+
+    .shelf.responsive.narrow.align-bottom {
+      align-items: flex-end;
+    }
+
+    .shelf.responsive.narrow.reverse {
+      flex-direction: column-reverse;
+    }
+
+    .shelf.space-none {
+      gap: 0rem;
+    }
+
+    .shelf.space-none > .spacer {
+      margin-right: 0rem;
+    }
+
+    .shelf.space-mini {
+      gap: 0.25rem;
+    }
+
+    .shelf.space-mini > .spacer {
+      margin-right: -0.25rem;
+    }
+
+    .shelf.space-small {
+      gap: 0.5rem;
+    }
+
+    .shelf.space-small > .spacer {
+      margin-right: -0.5rem;
+    }
+
+    .shelf.space-medium {
+      gap: 1rem;
+    }
+
+    .shelf.space-medium > .spacer {
+      margin-right: -1rem;
+    }
+
+    .shelf.space-medium-large {
+      gap: 1.5rem;
+    }
+
+    .shelf.space-medium-large > .spacer {
+      margin-right: -1.5rem;
+    }
+
+    .shelf.space-large {
+      gap: 2rem;
+    }
+
+    .shelf.space-large > .spacer {
+      margin-right: -2rem;
+    }
+
+    .shelf.responsive.space-none > .spacer {
+      @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
+        margin-right: 0;
+        margin-bottom: 0rem;
+      }
+    }
+
+    .shelf.responsive.space-mini > .spacer {
+      @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
+        margin-right: 0;
+        margin-bottom: -0.25rem;
+      }
+    }
+
+    .shelf.responsive.space-small > .spacer {
+      @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
+        margin-right: 0;
+        margin-bottom: -0.5rem;
+      }
+    }
+
+    .shelf.responsive.space-medium > .spacer {
+      @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
+        margin-right: 0;
+        margin-bottom: -1rem;
+      }
+    }
+
+    .shelf.responsive.space-medium-large > .spacer {
+      @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
+        margin-right: 0;
+        margin-bottom: -1.5rem;
+      }
+    }
+
+    .shelf.responsive.space-large > .spacer {
+      @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
+        margin-right: 0;
+        margin-bottom: -2rem;
+      }
+    }
+
+    .shelf.align-top {
+      align-items: flex-start;
+    }
+
+    .shelf.align-center {
+      align-items: center;
+    }
+
+    .shelf.align-bottom {
+      align-items: flex-end;
+    }
+
+    .shelf.align-span {
+      align-items: stretch;
+    }
+
+    .shelf.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .spacer {
+      flex: 1;
+      pointer-events: none;
+    }
+  }
+}

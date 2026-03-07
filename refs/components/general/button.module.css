@@ -1,0 +1,62 @@
+@layer component {
+  @layer general {
+    .buttonplaceholder {
+      display: inline-block;
+      position: relative;
+      padding: 0 0.75rem;
+      text-transform: uppercase;
+      border-radius: 0.25rem;
+      letter-spacing: var(--font-display-gaps-50);
+    }
+
+    .buttonplaceholder.small {
+      height: 1.75rem;
+      min-height: 1.75rem;
+    }
+
+    .buttonplaceholder.small.icon-only {
+      padding: 0.375rem;
+    }
+
+    .buttonplaceholder.large {
+      height: 2.25rem;
+      min-height: 2.25rem;
+    }
+
+    .buttonplaceholder.large.icon-only {
+      padding: 0.625rem;
+    }
+
+    .buttonplaceholder.text {
+      padding: 0;
+    }
+
+    .buttonplaceholder .semi-bold {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .buttonskeleton {
+      position: absolute;
+      display: block;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .buttonskeleton > .react-loading-skeleton {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .iconplaceholder {
+      display: inline-block;
+      min-height: 1rem;
+      max-height: 1rem;
+      min-width: 1rem;
+      max-width: 1rem;
+    }
+  }
+}

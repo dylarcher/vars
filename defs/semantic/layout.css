@@ -1,0 +1,66 @@
+@layer semantic {
+  @layer radius {
+    :root {
+      --radius-module-1: var(--radius-1);
+      --radius-module-2: var(--radius-2);
+      --radius-module-3: var(--radius-3);
+      --radius-module-4: var(--radius-4);
+    }
+  }
+
+  @layer spacing {
+    :root {
+      --space-module-1: var(--space-1);
+      --space-module-2: var(--space-2);
+      --space-module-3: var(--space-3);
+      --space-module-4: var(--space-4);
+      --space-module-5: var(--space-5);
+      --space-module-6: var(--space-6);
+      --space-module-7: var(--space-7);
+      --space-module-8: var(--space-8);
+      --space-module-9: var(--space-9);
+      --space-module-10: var(--space-10);
+      --space-module-11: var(--space-11);
+      --space-module-12: var(--space-12);
+      --space-module-13: var(--space-13);
+      --space-module-14: var(--space-14);
+
+      /* layout */
+      --space-layout-1: var(--space-3);
+      --space-layout-2: var(--space-5);
+      --space-layout-3: var(--space-9);
+      --space-layout-4: var(--space-11);
+      --space-layout-5: var(--space-13);
+      --space-layout-6: var(--space-14);
+      --space-layout-grid-gutter: var(--space-9);
+      --space-layout-page-gap: var(--space-11);
+      --space-layout-page-padding: var(--space-14);
+      --space-layout-panel-gap: var(--space-13);
+      --space-layout-panel-padding: var(--space-11);
+      --space-layout-section-gap: var(--space-9);
+      --space-layout-section-padding: var(--space-0);
+      --space-layout-subsection-gap: var(--space-9);
+      --space-layout-subsection-padding: var(--space-0);
+    }
+  }
+
+  @layer elevation {
+    :root {
+      --shadow-surface-base: var(--shadow-none);
+      --shadow-surface-raised: var(--shadow-sm);
+      --shadow-surface-overlay: var(--shadow-lg);
+      --shadow-surface-modal: var(--shadow-xl);
+    }
+  }
+
+  @layer depth {
+    :root {
+      --z-index-base: var(--z-base);
+      --z-index-dropdown: var(--z-dropdown);
+      --z-index-sticky: var(--z-sticky);
+      --z-index-overlay: var(--z-overlay);
+      --z-index-modal: var(--z-modal);
+      --z-index-toast: var(--z-toast);
+    }
+  }
+}

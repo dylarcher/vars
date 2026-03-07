@@ -1,0 +1,330 @@
+@layer component {
+  @layer layout {
+    .table {
+      --bg-color: var(--color-bg-surface-base);
+      --border-color: var(--color-border-surface-base);
+
+      background-color: var(--bg-color);
+      overflow: hidden;
+      border-radius: var(--radius-module-1);
+      border: solid 1px var(--border-color);
+    }
+
+    .table > .stack {
+      height: 100%;
+    }
+
+    .table > .stack > .table-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      position: relative;
+    }
+
+    .table > .stack > .table-container .scroll-indicator {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 0.8rem;
+      z-index: 3;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity linear 0.1s;
+    }
+
+    .table.can-scroll-left .scroll-indicator.left {
+      opacity: var(--state-opacity-full);
+    }
+
+    .table.can-scroll-right .scroll-indicator.right {
+      opacity: var(--state-opacity-full);
+    }
+
+    .table > .stack > .table-container .scroll-indicator.left {
+      background: linear-gradient(to right, var(--color-bg-overlay-light), transparent);
+      right: 0;
+      translate: 100% 0;
+    }
+
+    .table > .stack > .table-container .scroll-indicator.right {
+      background: linear-gradient(to left, var(--color-bg-overlay-light), transparent);
+      left: 0;
+      translate: -100% 0;
+    }
+
+    .table.initializing {
+      min-height: fit-content;
+    }
+
+    .table.initializing > .stack > .table-container > .inner-table {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .table.empty:not(.initializing) {
+      min-height: fit-content;
+    }
+
+    .table.empty:not(.initializing) > .stack > .table-container {
+      min-height: 6rem;
+    }
+
+    .table.empty:not(.initializing) > .stack > .table-container > .inner-table {
+      opacity: 0.5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .messagecontainer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      bottom: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2.625rem;
+    }
+
+    .noresultsonfilter {
+      padding: 0.9rem;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    :where(.header, .footer) {
+      padding: 0.5rem 0.625rem;
+    }
+
+    .loadingcontainer {
+      padding: 1.5rem;
+      width: 100%;
+    }
+
+    .header {
+      border-bottom: solid 1px var(--color-border-surface-base);
+    }
+
+    .footer {
+      border-top: solid 1px var(--color-border-surface-base);
+    }
+
+    .innertable {
+      display: grid;
+      position: relative;
+      width: 100%;
+      max-height: 100%;
+      height: 100%;
+      overflow: auto;
+      border-radius: var(--radius-module-1);
+      border-spacing: 0;
+      border-collapse: collapse;
+    }
+
+    .innertable:is(& > thead:is(&, tr), & > tbody:is(&, tr), & > tfoot:is(&, tr)) {
+      display: contents;
+    }
+
+    :where(.tablecolumnheader, .tablecell) {
+      border: solid 1px var(--color-border-surface-base);
+      border-top: none;
+      border-right: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: inherit;
+      font: inherit;
+      line-height: inherit;
+      white-space: nowrap;
+      padding: 0;
+      margin: 0;
+      position: relative;
+    }
+
+    :where(.tablecolumnheader, .tablecell) > .cell-outer-content {
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .tablecolumnheader {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      text-align: left;
+      background-color: var(--color-bg-surface-base);
+      border-bottom-width: 1px;
+      transition: background-color ease 0.2s;
+      cursor: default;
+    }
+
+    .tablecolumnheader > .cell-outer-content > .cell-inner-content {
+      padding: 0.625rem 0.75rem;
+    }
+
+    .tablecolumnheader > .cell-outer-content > .cell-inner-content > .semibold {
+      display: flex;
+      height: fit-content;
+    }
+
+    .tablecolumnheader .sort-indicator.unsorted {
+      opacity: 0.25;
+    }
+
+    .tablecolumnheader.sortable {
+      cursor: pointer;
+
+      &:is(:hover, :focus) {
+        outline: none;
+        background-color: var(--color-bg-control-subtle-hover);
+      }
+    }
+
+    .tablecolumnheader:is(.lock-left, .lock-right) {
+      z-index: 3;
+    }
+
+    .tablecolumnheader.transition-left {
+      border-left: none;
+    }
+
+    .tablecolumnheader.transition-left.lock-right {
+      border-left: solid 1px var(--color-border-surface-base);
+    }
+
+    .tablecolumnheader.transition-right {
+      border-right: none;
+    }
+
+    .tablecolumnheader.transition-right.lock-left {
+      border-right: solid 1px var(--color-border-surface-base);
+    }
+
+    .tablecolumnheader:not(.virtual-column):first-of-type {
+      border-left: none;
+      border-top-left-radius: var(--radius-module-1);
+    }
+
+    .tablecolumnheader.tail {
+      content: "";
+      padding: 0;
+      min-width: 0;
+      border-left: none;
+    }
+
+    .tablecolumnheader.tail > .cell-outer-content {
+      display: none;
+    }
+
+    .tablecell {
+      z-index: var(--z-index-base);
+    }
+
+    .tablecell > .cell-outer-content > .cell-inner-content {
+      padding: 0.5rem 0.75rem;
+    }
+
+    .tablecell.align-left {
+      align-items: flex-start;
+    }
+
+    .tablecell.align-right {
+      align-items: flex-end;
+    }
+
+    .tablecell.align-center {
+      align-items: center;
+    }
+
+    .tablecell:is(.lock-left, .lock-right) {
+      position: sticky;
+      z-index: 1;
+    }
+
+    .tablecell.transition-left {
+      border-left: none;
+    }
+
+    .tablecell.transition-left.lock-right {
+      border-left: solid 1px var(--color-border-surface-base);
+    }
+
+    .tablecell.transition-right {
+      border-right: none;
+    }
+
+    .tablecell.transition-right.lock-left {
+      border-right: solid 1px var(--color-border-surface-base);
+    }
+
+    .tablecell:not(.virtual-column):first-of-type {
+      border-left: none;
+    }
+
+    .tablecell.tail {
+      content: "";
+      padding: 0;
+      min-width: 0;
+      border-left: none;
+    }
+
+    .tablecell.tail > .cell-outer-content {
+      display: none;
+    }
+
+    :where(.tablecolumnheader, .tablecell).virtual-column {
+      min-width: 0;
+      padding: 0;
+      width: 0;
+      border: none;
+    }
+
+    .selectioncell {
+      padding: 0;
+    }
+
+    .selectioncell.table-cell {
+      pointer-events: none;
+    }
+
+    .selectioncell .checkbox {
+      height: 100%;
+      max-height: initial;
+    }
+
+    .selectioncell .checkbox > .shared-checkbox > .shelf > .label > label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      padding: 0;
+      margin: 0;
+    }
+
+    .spacercell {
+      min-height: 0;
+    }
+
+    .checkboxcellcontainer {
+      pointer-events: all;
+      width: 100%;
+      height: 100%;
+      line-height: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  .selectioncell .checkbox > .shared-checkbox > .shelf > .check {
+    margin-top: 0;
+  }
+}

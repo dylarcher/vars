@@ -1,0 +1,81 @@
+@layer component {
+  @layer layout {
+    .stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      > :not(.spacer, dialog) {
+        margin: 0;
+      }
+    }
+
+    .stack.space-none {
+      gap: 0rem;
+    }
+
+    .stack.space-none > .spacer {
+      margin-bottom: 0rem;
+    }
+
+    .stack.space-mini {
+      gap: 0.25rem;
+    }
+
+    .stack.space-mini > .spacer {
+      margin-bottom: -0.25rem;
+    }
+
+    .stack.space-small {
+      gap: 0.5rem;
+    }
+
+    .stack.space-small > .spacer {
+      margin-bottom: -0.5rem;
+    }
+
+    .stack.space-medium {
+      gap: 1rem;
+    }
+
+    .stack.space-medium > .spacer {
+      margin-bottom: -1rem;
+    }
+
+    .stack.space-medium-large {
+      gap: 1.5rem;
+    }
+
+    .stack.space-medium-large > .spacer {
+      margin-bottom: -1.5rem;
+    }
+
+    .stack.space-large {
+      gap: 2rem;
+    }
+
+    .stack.space-large > .spacer {
+      margin-bottom: -2rem;
+    }
+
+    .stack.align-left {
+      align-items: flex-start;
+    }
+
+    .stack.align-center {
+      align-items: center;
+    }
+
+    .stack.align-right {
+      align-items: flex-end;
+    }
+
+    .stack.align-span {
+      align-items: stretch;
+    }
+
+    .stack.reverse {
+      flex-direction: column-reverse;
+    }
+  }
+}

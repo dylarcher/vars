@@ -1,0 +1,55 @@
+@layer primitive {
+  @layer typeface {
+    :root {
+      --font-family-base: "source sans 3", system-ui, sans-serif;
+      --font-family-code: "fira code", ui-monospace, monospace;
+      --font-family-system-mono: "monaco", "menlo", "consolas", monospace;
+    }
+  }
+
+  @layer size {
+    :root {
+      --font-size-50: 10px;
+      --font-size-100: 12px;
+      --font-size-125: 13px;
+      --font-size-200: 14px;
+      --font-size-300: 15px;
+      --font-size-400: 16px;
+      --font-size-500: 18px;
+      --font-size-600: 20px;
+      --font-size-700: 24px;
+      --font-size-800: 26px;
+      --font-size-900: 28px;
+    }
+  }
+
+  @layer track {
+    :root {
+      --font-track-50: 12px;
+      --font-track-100: 14px;
+      --font-track-200: 16px;
+      --font-track-300: 18px;
+      --font-track-400: 20px;
+      --font-track-500: 24px;
+      --font-track-600: 32px;
+      --font-track-700: 36px;
+      --font-track-800: 40px;
+    }
+  }
+
+  @layer gaps {
+    :root {
+      --font-gaps-50: 1px;
+      --font-gaps-100: 2px;
+    }
+  }
+
+  @layer weight {
+    :root {
+      --font-weight-regular: normal;
+      --font-weight-italic: normal;
+      --font-weight-semibold: 600;
+      --font-weight-bold: bold;
+    }
+  }
+}

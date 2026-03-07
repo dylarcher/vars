@@ -1,0 +1,393 @@
+@layer component {
+  @layer general {
+    .badge {
+      --_badge-icon-info-hover: var(--color-icon-badge-info-hover);
+      --_badge-icon-system-hover: var(--color-icon-badge-system-hover);
+      --_badge-icon-accent-hover: var(--color-icon-badge-accent-hover);
+      --_badge-icon-error-hover: var(--color-icon-badge-error-hover);
+      --_badge-icon-warning-hover: var(--color-icon-badge-warning-hover);
+      --_badge-icon-warning-hc-hover: var(--color-icon-badge-warning-hc-hover);
+      --_badge-icon-success-hover: var(--color-icon-badge-success-hover);
+    }
+
+    .badge .shelf {
+      margin-right: -0.45rem;
+    }
+
+    .badge .content {
+      display: block;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge .closebutton {
+      padding: calc(0.2rem - 1px);
+      height: 1.5rem;
+      min-height: 1.5rem;
+    }
+
+    .badge.info .closebutton .icon > :is(path, circle, g) {
+      fill: var(--color-icon-control-selected-readonly);
+    }
+
+    .badge.info .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.info .closebutton:not(.disabled):is(:hover, :active) .icon > :is(path, circle, g) {
+      fill: var(--_badge-icon-info-hover);
+    }
+
+    .badge.info.inverted .closebutton .icon > :is(path, circle, g) {
+      fill: var(--color-icon-surface-strong);
+    }
+
+    .badge.info.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.info.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-control-selected-readonly);
+    }
+
+    .badge.info-high-contrast .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .badge.info-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.info-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .badge.info-high-contrast.inverted .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-control-selected-readonly);
+    }
+
+    .badge.info-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.info-high-contrast.inverted
+      .closebutton:not(.disabled):hover
+      .icon
+      > .icon-container
+      :is(path, circle, g),
+    .badge.info-high-contrast.inverted
+      .closebutton:not(.disabled):hover
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-control-selected-readonly);
+    }
+
+    .badge.system .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-feedback-informational-base);
+    }
+
+    .badge.system .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.system
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-system-hover);
+    }
+
+    .badge.system-high-contrast .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .badge.system-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.system-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .badge.system-high-contrast.inverted .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-feedback-informational-base);
+    }
+
+    .badge.system-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.system-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-system-hover);
+    }
+
+    .badge.system-alternative .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-bg-surface-accent-primary);
+    }
+
+    .badge.system-alternative
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.system-alternative
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-accent-hover);
+    }
+
+    .badge.system-alternative-high-contrast
+      .closebutton
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .badge.system-alternative-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.system-alternative-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .badge.system-alternative-high-contrast.inverted
+      .closebutton
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-bg-surface-accent-primary);
+    }
+
+    .badge.system-alternative-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.system-alternative-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-accent-hover);
+    }
+
+    .badge.error .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-feedback-error-base);
+    }
+
+    .badge.error .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.error
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-error-hover);
+    }
+
+    .badge.error-high-contrast .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .badge.error-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.error-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .badge.error-high-contrast.inverted .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-feedback-error-base);
+    }
+
+    .badge.error-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.error-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-error-hover);
+    }
+
+    .badge.warning .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-feedback-warning-base);
+    }
+
+    .badge.warning .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.warning
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-warning-hover);
+    }
+
+    .badge.warning-high-contrast .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-surface-strong);
+    }
+
+    .badge.warning-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.warning-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-warning-hc-hover);
+    }
+
+    .badge.warning-high-contrast.inverted
+      .closebutton
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-feedback-warning-base);
+    }
+
+    .badge.warning-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.warning-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-warning-hover);
+    }
+
+    .badge.success .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-feedback-success-base);
+    }
+
+    .badge.success .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.success
+      .closebutton:not(.disabled):is(:active, :hover)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-success-hover);
+    }
+
+    .badge.success-high-contrast .closebutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .badge.success-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.success-high-contrast
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .badge.success-high-contrast.inverted
+      .closebutton
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-feedback-success-base);
+    }
+
+    .badge.success-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      :is(path, circle, g) {
+      transition: fill ease 0.2s;
+    }
+
+    .badge.success-high-contrast.inverted
+      .closebutton:not(.disabled):is(:hover, :active)
+      .icon
+      > .icon-container
+      :is(path, circle, g) {
+      fill: var(--_badge-icon-success-hover);
+    }
+  }
+}

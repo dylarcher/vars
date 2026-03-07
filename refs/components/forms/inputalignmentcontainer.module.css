@@ -1,0 +1,13 @@
+@layer component {
+  @layer forms {
+    .inputalignmentcontainer > .content {
+      min-height: 2.375rem;
+      height: fit-content;
+    }
+
+    .inputalignmentcontainer .alignment-spacer {
+      user-select: none;
+      pointer-events: none;
+    }
+  }
+}

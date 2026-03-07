@@ -1,0 +1,35 @@
+@layer semantic {
+  @layer focus {
+    :root {
+      --focus-ring-width: 2px;
+      --focus-ring-offset: 2px;
+      --focus-ring-color: var(--color-turquoise-400);
+      --focus-ring: var(--focus-ring-width) solid var(--focus-ring-color);
+    }
+  }
+
+  @layer transition {
+    :root {
+      --transition-colors: color, background-color, border-color, outline-color;
+      --transition-transform: transform;
+      --transition-opacity: opacity;
+      --transition-shadow: box-shadow;
+    }
+  }
+
+  @layer opacity {
+    :root {
+      --state-opacity-disabled: var(--opacity-disabled);
+      --state-opacity-muted: var(--opacity-muted);
+      --state-opacity-subtle: var(--opacity-subtle);
+      --state-opacity-full: var(--opacity-full);
+    }
+  }
+
+  @layer disabled {
+    :root {
+      --disabled-opacity: var(--opacity-disabled);
+      --disabled-cursor: not-allowed;
+    }
+  }
+}

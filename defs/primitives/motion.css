@@ -1,0 +1,20 @@
+@layer primitive {
+  @layer duration {
+    :root {
+      --duration-instant: 0ms;
+      --duration-fast: 100ms;
+      --duration-normal: 200ms;
+      --duration-slow: 400ms;
+      --duration-slower: 600ms;
+    }
+  }
+
+  @layer easing {
+    :root {
+      --ease-default: cubic-bezier(0.2, 0, 0.38, 0.9);
+      --ease-in: cubic-bezier(0.4, 0, 1, 1);
+      --ease-out: cubic-bezier(0, 0, 0.38, 0.9);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+}

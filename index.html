@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, shrink-to-fit=no,viewport-fit=cover, width=device-width">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Interactive demo of proportional UI scaling and OKLCH single-brand-color system.">
+    <title>Native CSS Vanilla Styling</title>
+    <link href="defs/global.css" rel="stylesheet">
+    <style>
+      @import url('refs/components/brand/icon.module.css');
+      @import url('refs/components/brand/illustration.module.css');
+      @import url('refs/components/findbestpricetool/actionbar.module.css');
+      @import url('refs/components/findbestpricetool/applemap.module.css');
+      @import url('refs/components/findbestpricetool/backbutton.module.css');
+      @import url('refs/components/findbestpricetool/findbestpriceaccordion.module.css');
+      @import url('refs/components/findbestpricetool/findbestpricesearch.module.css');
+      @import url('refs/components/findbestpricetool/findbestpriceselect.module.css');
+      @import url('refs/components/findbestpricetool/googlemap.module.css');
+      @import url('refs/components/findbestpricetool/pharmacyresultscard.module.css');
+      @import url('refs/components/forms/checkbox.module.css');
+      @import url('refs/components/forms/checkboxgroup.module.css');
+      @import url('refs/components/forms/dropdown.module.css');
+      @import url('refs/components/forms/fileupload.module.css');
+      @import url('refs/components/forms/form.module.css');
+      @import url('refs/components/forms/inputalignmentcontainer.module.css');
+      @import url('refs/components/forms/multiselectdropdown.module.css');
+      @import url('refs/components/forms/numbertextbox.module.css');
+      @import url('refs/components/forms/radio.module.css');
+      @import url('refs/components/forms/radiogroup.module.css');
+      @import url('refs/components/forms/searchtextbox.module.css');
+      @import url('refs/components/forms/submitbutton.module.css');
+      @import url('refs/components/forms/telephonetextbox.module.css');
+      @import url('refs/components/forms/textarea.module.css');
+      @import url('refs/components/forms/textbox.module.css');
+      @import url('refs/components/general/alert.module.css');
+      @import url('refs/components/general/badge.module.css');
+      @import url('refs/components/general/button.module.css');
+      @import url('refs/components/general/drawer.module.css');
+      @import url('refs/components/general/horizontalline.module.css');
+      @import url('refs/components/general/hotkeys.module.css');
+      @import url('refs/components/general/link.module.css');
+      @import url('refs/components/general/logo.module.css');
+      @import url('refs/components/general/menu.module.css');
+      @import url('refs/components/general/menubutton.module.css');
+      @import url('refs/components/general/modal.module.css');
+      @import url('refs/components/general/overlay.module.css');
+      @import url('refs/components/general/pager.module.css');
+      @import url('refs/components/general/shadow.module.css');
+      @import url('refs/components/general/sidebarnav.module.css');
+      @import url('refs/components/general/spinner.module.css');
+      @import url('refs/components/general/tabbedcontainer.module.css');
+      @import url('refs/components/general/table.module.css');
+      @import url('refs/components/general/tabset.module.css');
+      @import url('refs/components/general/tag.module.css');
+      @import url('refs/components/general/tooltip.module.css');
+      @import url('refs/components/layout/grid.module.css');
+      @import url('refs/components/layout/shelf.module.css');
+      @import url('refs/components/layout/stack.module.css');
+      @import url('refs/components/typography/body.module.css');
+      @import url('refs/components/typography/bold.module.css');
+      @import url('refs/components/typography/heading.module.css');
+      @import url('refs/components/typography/italic.module.css');
+      @import url('refs/components/typography/pagetitle.module.css');
+      @import url('refs/components/typography/paragraph.module.css');
+      @import url('refs/components/typography/regular.module.css');
+      @import url('refs/components/typography/semibold.module.css');
+      @import url('refs/components/typography/strikethrough.module.css');
+      @import url('refs/components/typography/subheading.module.css');
+      @import url('refs/components/typography/subtitle.module.css');
+      @import url('refs/components/typography/textcolor.module.css');
+      @import url('refs/components/typography/title.module.css');
+      @import url('refs/components/typography/underlined.module.css');
+    </style>
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <div aria-hidden="true"></div>
+    <div aria-hidden="true"></div>
+    <div aria-hidden="true"></div>
+    <div aria-hidden="true"></div>
+    <div aria-hidden="true"></div>
+    <div aria-hidden="true"></div>
+
+    <main id="main-content" aria-label="Component Showcase">
+      <h1>Native CSS Vanilla Styling</h1>
+      <section aria-labelledby="section-brand">
+        <h2 id="section-brand">Brand</h2>
+        <article aria-labelledby="icon-cascade">
+          <h3 id="icon-cascade">Icon</h3>
+          <ref-icon size="medium">
+            Icon
+          </ref-icon>
+        </article>
+        <article aria-labelledby="illustration-cascade">
+          <h3 id="illustration-cascade">Illustration</h3>
+          <ref-illustration>
+            Illustration
+          </ref-illustration>
+        </article>
+      </section>
+
+      <section aria-labelledby="section-findbestprice">
+        <h2 id="section-findbestprice">Find Best Price Tool</h2>
+        <article aria-labelledby="action-bar-cascade">
+          <h3 id="action-bar-cascade">Action Bar</h3>
+          <ref-action-bar>
+            Action bar
+          </ref-action-bar>
+        </article>
+        <article aria-labelledby="apple-map-cascade">
+          <h3 id="apple-map-cascade">Apple Map</h3>
+          <ref-apple-map>
+            Apple map
+          </ref-apple-map>
+        </article>
+        <article aria-labelledby="back-button-cascade">
+          <h3 id="back-button-cascade">Back Button</h3>
+          <ref-back-button>
+            Back
+          </ref-back-button>
+        </article>
+        <article aria-labelledby="fbp-accordion-cascade">
+          <h3 id="fbp-accordion-cascade">Find Best Price Accordion</h3>
+          <ref-fbp-accordion>
+            Accordion content
+          </ref-fbp-accordion>
+        </article>
+        <article aria-labelledby="fbp-search-cascade">
+          <h3 id="fbp-search-cascade">Find Best Price Search</h3>
+          <ref-fbp-search>
+            Search
+          </ref-fbp-search>
+        </article>
+        <article aria-labelledby="fbp-select-cascade">
+          <h3 id="fbp-select-cascade">Find Best Price Select</h3>
+          <ref-fbp-select>
+            Select option
+          </ref-fbp-select>
+        </article>
+        <article aria-labelledby="google-map-cascade">
+          <h3 id="google-map-cascade">Google Map</h3>
+          <ref-google-map>
+            Google map
+          </ref-google-map>
+        </article>
+        <article aria-labelledby="pharmacy-card-cascade">
+          <h3 id="pharmacy-card-cascade">Pharmacy Results Card</h3>
+          <ref-pharmacy-card>
+            Pharmacy results
+          </ref-pharmacy-card>
+        </article>
+      </section>
+
+      <section aria-labelledby="section-forms">
+        <h2 id="section-forms">Forms</h2>
+        <article aria-labelledby="checkbox-cascade">
+          <h3 id="checkbox-cascade">Checkbox</h3>
+          <ref-checkbox>
+            Accept terms
+          </ref-checkbox>
+        </article>
+        <article aria-labelledby="checkbox-group-cascade">
+          <h3 id="checkbox-group-cascade">Checkbox Group</h3>
+          <ref-checkbox-group>
+            Options
+          </ref-checkbox-group>
+        </article>
+        <article aria-labelledby="dropdown-cascade">
+          <h3 id="dropdown-cascade">Dropdown</h3>
+          <ref-dropdown>
+            Select an option
+          </ref-dropdown>
+        </article>
+        <article aria-labelledby="file-upload-cascade">
+          <h3 id="file-upload-cascade">File Upload</h3>
+          <ref-file-upload>
+            Choose file
+          </ref-file-upload>
+        </article>
+        <article aria-labelledby="form-cascade">
+          <h3 id="form-cascade">Form</h3>
+          <ref-form>
+            Form content
+          </ref-form>
+        </article>
+        <article aria-labelledby="input-alignment-container-cascade">
+          <h3 id="input-alignment-container-cascade">Input Alignment Container</h3>
+          <ref-input-alignment-container>
+            Aligned inputs
+          </ref-input-alignment-container>
+        </article>
+        <article aria-labelledby="multiselect-dropdown-cascade">
+          <h3 id="multiselect-dropdown-cascade">Multiselect Dropdown</h3>
+          <ref-multiselect-dropdown>
+            Select multiple
+          </ref-multiselect-dropdown>
+        </article>
+        <article aria-labelledby="number-textbox-cascade">
+          <h3 id="number-textbox-cascade">Number Textbox</h3>
+          <ref-number-textbox>
+            0
+          </ref-number-textbox>
+        </article>
+        <article aria-labelledby="radio-cascade">
+          <h3 id="radio-cascade">Radio</h3>
+          <ref-radio>
+            Option A
+          </ref-radio>
+        </article>
+        <article aria-labelledby="radio-group-cascade">
+          <h3 id="radio-group-cascade">Radio Group</h3>
+          <ref-radio-group>
+            Radio options
+          </ref-radio-group>
+        </article>
+        <article aria-labelledby="search-textbox-cascade">
+          <h3 id="search-textbox-cascade">Search Textbox</h3>
+          <ref-search-textbox>
+            Search...
+          </ref-search-textbox>
+        </article>
+        <article aria-labelledby="submit-button-cascade">
+          <h3 id="submit-button-cascade">Submit Button</h3>
+          <ref-submit-button>
+            Submit
+          </ref-submit-button>
+        </article>
+        <article aria-labelledby="telephone-textbox-cascade">
+          <h3 id="telephone-textbox-cascade">Telephone Textbox</h3>
+          <ref-telephone-textbox>
+            +1 (555) 000-0000
+          </ref-telephone-textbox>
+        </article>
+        <article aria-labelledby="textarea-cascade">
+          <h3 id="textarea-cascade">Textarea</h3>
+          <ref-textarea>
+            Enter text here
+          </ref-textarea>
+        </article>
+        <article aria-labelledby="textbox-cascade">
+          <h3 id="textbox-cascade">Textbox</h3>
+          <ref-textbox>
+            Input text
+          </ref-textbox>
+        </article>
+      </section>
+
+      <section aria-labelledby="section-general">
+        <h2 id="section-general">General</h2>
+        <article aria-labelledby="alert-cascade">
+          <h3 id="alert-cascade">Alert</h3>
+          <ref-alert variant="success" type="solid">
+            Alert message
+          </ref-alert>
+        </article>
+        <article aria-labelledby="alert-scoped">
+          <h3 id="alert-scoped">Alert (Shadow DOM)</h3>
+          <ref-alert-shadow variant="error" type="outline">
+            Alert message
+          </ref-alert-shadow>
+        </article>
+        <article aria-labelledby="badge-cascade">
+          <h3 id="badge-cascade">Badge</h3>
+          <ref-badge>
+            Badge
+          </ref-badge>
+        </article>
+        <article aria-labelledby="button-cascade">
+          <h3 id="button-cascade">Button</h3>
+          <ref-button size="medium">
+            Button
+          </ref-button>
+        </article>
+        <article aria-labelledby="drawer-cascade">
+          <h3 id="drawer-cascade">Drawer</h3>
+          <ref-drawer position="right">
+            Drawer content
+          </ref-drawer>
+        </article>
+        <article aria-labelledby="horizontal-line-cascade">
+          <h3 id="horizontal-line-cascade">Horizontal Line</h3>
+          <ref-horizontal-line></ref-horizontal-line>
+        </article>
+        <article aria-labelledby="hotkeys-cascade">
+          <h3 id="hotkeys-cascade">Hotkeys</h3>
+          <ref-hotkeys>
+            Ctrl+K
+          </ref-hotkeys>
+        </article>
+        <article aria-labelledby="link-cascade">
+          <h3 id="link-cascade">Link</h3>
+          <ref-link>
+            Click here
+          </ref-link>
+        </article>
+        <article aria-labelledby="logo-cascade">
+          <h3 id="logo-cascade">Logo</h3>
+          <ref-logo>
+            Logo
+          </ref-logo>
+        </article>
+        <article aria-labelledby="menu-cascade">
+          <h3 id="menu-cascade">Menu</h3>
+          <ref-menu>
+            Menu items
+          </ref-menu>
+        </article>
+        <article aria-labelledby="menu-button-cascade">
+          <h3 id="menu-button-cascade">Menu Button</h3>
+          <ref-menu-button>
+            Menu
+          </ref-menu-button>
+        </article>
+        <article aria-labelledby="modal-cascade">
+          <h3 id="modal-cascade">Modal</h3>
+          <ref-modal>
+            Modal content
+          </ref-modal>
+        </article>
+        <article aria-labelledby="overlay-cascade">
+          <h3 id="overlay-cascade">Overlay</h3>
+          <ref-overlay>
+            Overlay
+          </ref-overlay>
+        </article>
+        <article aria-labelledby="pager-cascade">
+          <h3 id="pager-cascade">Pager</h3>
+          <ref-pager>
+            1 of 5
+          </ref-pager>
+        </article>
+        <article aria-labelledby="shadow-cascade">
+          <h3 id="shadow-cascade">Shadow</h3>
+          <ref-shadow>
+            Shadow box
+          </ref-shadow>
+        </article>
+        <article aria-labelledby="sidebar-nav-cascade">
+          <h3 id="sidebar-nav-cascade">Sidebar Nav</h3>
+          <ref-sidebar-nav>
+            Nav items
+          </ref-sidebar-nav>
+        </article>
+        <article aria-labelledby="spinner-cascade">
+          <h3 id="spinner-cascade">Spinner</h3>
+          <ref-spinner size="medium">
+            Loading
+          </ref-spinner>
+        </article>
+        <article aria-labelledby="tabbed-container-cascade">
+          <h3 id="tabbed-container-cascade">Tabbed Container</h3>
+          <ref-tabbed-container>
+            Tab panels
+          </ref-tabbed-container>
+        </article>
+        <article aria-labelledby="table-cascade">
+          <h3 id="table-cascade">Table</h3>
+          <ref-table>
+            Table data
+          </ref-table>
+        </article>
+        <article aria-labelledby="tabset-cascade">
+          <h3 id="tabset-cascade">Tabset</h3>
+          <ref-tabset>
+            Tab items
+          </ref-tabset>
+        </article>
+        <article aria-labelledby="tag-cascade">
+          <h3 id="tag-cascade">Tag</h3>
+          <ref-tag variant="success">
+            Active status
+          </ref-tag>
+        </article>
+        <article aria-labelledby="tooltip-cascade">
+          <h3 id="tooltip-cascade">Tooltip</h3>
+          <ref-tooltip>
+            Helpful text
+          </ref-tooltip>
+        </article>
+      </section>
+
+      <section aria-labelledby="section-layout">
+        <h2 id="section-layout">Layout</h2>
+        <article aria-labelledby="grid-cascade">
+          <h3 id="grid-cascade">Grid</h3>
+          <ref-grid>
+            <ref-body>Cell 1</ref-body>
+            <ref-body>Cell 2</ref-body>
+          </ref-grid>
+        </article>
+        <article aria-labelledby="shelf-cascade">
+          <h3 id="shelf-cascade">Shelf</h3>
+          <ref-shelf space="medium">
+            <ref-body>Left</ref-body>
+            <ref-body>Right</ref-body>
+          </ref-shelf>
+        </article>
+        <article aria-labelledby="stack-cascade">
+          <h3 id="stack-cascade">Stack</h3>
+          <ref-stack space="medium">
+            <ref-body>Item 1</ref-body>
+            <ref-body>Item 2</ref-body>
+          </ref-stack>
+        </article>
+      </section>
+
+      <section aria-labelledby="section-typography">
+        <h2 id="section-typography">Typography</h2>
+        <article aria-labelledby="body-cascade">
+          <h3 id="body-cascade">Body</h3>
+          <ref-body>
+            Body text
+          </ref-body>
+        </article>
+        <article aria-labelledby="bold-cascade">
+          <h3 id="bold-cascade">Bold</h3>
+          <ref-bold>
+            Bold text
+          </ref-bold>
+        </article>
+        <article aria-labelledby="heading-cascade">
+          <h3 id="heading-cascade">Heading</h3>
+          <ref-heading align="center">
+            Heading (<em>centered</em>)
+          </ref-heading>
+        </article>
+        <article aria-labelledby="italic-cascade">
+          <h3 id="italic-cascade">Italic</h3>
+          <ref-italic>
+            Italic text
+          </ref-italic>
+        </article>
+        <article aria-labelledby="pagetitle-cascade">
+          <h3 id="pagetitle-cascade">Page Title</h3>
+          <ref-pagetitle align="center">
+            Page Title
+          </ref-pagetitle>
+        </article>
+        <article aria-labelledby="paragraph-cascade">
+          <h3 id="paragraph-cascade">Paragraph</h3>
+          <ref-paragraph>
+            A sample paragraph of text.
+          </ref-paragraph>
+        </article>
+        <article aria-labelledby="regular-cascade">
+          <h3 id="regular-cascade">Regular</h3>
+          <ref-regular>
+            Regular text
+          </ref-regular>
+        </article>
+        <article aria-labelledby="semibold-cascade">
+          <h3 id="semibold-cascade">Semibold</h3>
+          <ref-semibold>
+            Semibold text
+          </ref-semibold>
+        </article>
+        <article aria-labelledby="strikethrough-cascade">
+          <h3 id="strikethrough-cascade">Strikethrough</h3>
+          <ref-strikethrough>
+            Strikethrough text
+          </ref-strikethrough>
+        </article>
+        <article aria-labelledby="subheading-cascade">
+          <h3 id="subheading-cascade">Subheading</h3>
+          <ref-subheading>
+            Subheading
+          </ref-subheading>
+        </article>
+        <article aria-labelledby="subtitle-cascade">
+          <h3 id="subtitle-cascade">Subtitle</h3>
+          <ref-subtitle>
+            Subtitle text
+          </ref-subtitle>
+        </article>
+        <article aria-labelledby="textcolor-cascade">
+          <h3 id="textcolor-cascade">Text Color</h3>
+          <ref-textcolor>
+            Colored text
+          </ref-textcolor>
+        </article>
+        <article aria-labelledby="title-cascade">
+          <h3 id="title-cascade">Title</h3>
+          <ref-title align="center">
+            Title text
+          </ref-title>
+        </article>
+        <article aria-labelledby="underlined-cascade">
+          <h3 id="underlined-cascade">Underlined</h3>
+          <ref-underlined>
+            Underlined text
+          </ref-underlined>
+        </article>
+      </section>
+    </main>
+
+    <script type="module">
+      import { default as data } from './content.json' with { type: 'json' }
+      import { Ref } from './tools/node.js'
+
+      const group = new Set()
+
+      console.group('Ref Components')
+      for (const components of Object.values(data)) {
+        for (const [tag, args] of Object.entries(components)) {
+          if (!args) throw new Error(`Invalid ${tag} props (e.g., ${args})`)
+          if (!tag) throw new Error(`${tag} is not defined or is invalid!`)
+          if (!args.dotAlias?.length) {
+            console.warn(`Ref: "${tag}" missing dotAlias — skipped`)
+            continue
+          }
+
+          const block = Ref.create({ tag, ...args })
+          if (block) group.add(block)
+        }
+      }
+
+      console.groupEnd()
+      console.info({
+        collection: [...group],
+        construct: { ...Ref },
+        settings: data,
+      })
+    </script>
+  </body>
+
+</html>

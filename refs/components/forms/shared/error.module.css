@@ -1,0 +1,9 @@
+@layer component {
+  @layer forms {
+    .error {
+      display: inline-block;
+      max-height: max-content;
+      color: var(--color-text-feedback-error-base);
+    }
+  }
+}

@@ -1,0 +1,39 @@
+@layer component {
+  @layer noref {
+    .subtitle {
+      --text-color: var(--color-text-surface-base);
+      --font: var(--font-display-family-base);
+    }
+  }
+
+  @layer typography {
+    .subtitle {
+      font-family: var(--font);
+      font-size: var(--font-display-size-700);
+      line-height: var(--font-display-track-600);
+      color: var(--text-color);
+      margin-top: 1em;
+      margin-bottom: 1em;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .subtitle.align-left {
+      text-align: left;
+    }
+
+    .subtitle.align-center {
+      text-align: center;
+    }
+
+    .subtitle.align-right {
+      text-align: right;
+    }
+  }
+}

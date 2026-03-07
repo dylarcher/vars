@@ -1,0 +1,65 @@
+@layer component {
+  @layer findbestpricetool {
+    .findbestpricetoolcontainer .findbestpricetoolinput {
+      box-shadow: 0 4px 16px var(--color-bg-overlay-light);
+      border-radius: 20px;
+      transition: none;
+      padding: 18px 208px 18px var(--space-module-8);
+
+      @media (min-width: 20em) and (max-width: 47.99em) {
+        border-radius: 40px;
+        padding: 18px 65px 18px var(--space-module-8);
+        text-indent: 5px;
+      }
+    }
+
+    .findbestpricetoolwrapper .searchbarbutton {
+      border-radius: 16px;
+      position: absolute;
+      right: 7px;
+      overflow: hidden;
+
+      @media (min-width: 20em) and (max-width: 47.99em) {
+        border-radius: 50%;
+        height: 50px;
+        width: 50px;
+        padding: var(--space-module-8) var(--space-module-5) var(--space-module-8)
+          var(--space-module-5);
+      }
+    }
+
+    .findbestpricetoolwrapper .searchautocomplete {
+      top: 45px;
+    }
+
+    .findbestpricetoolwrapper .searchbarmagnifyingglass {
+      @media (min-width: 20em) and (max-width: 47.99em) {
+        display: none;
+      }
+    }
+
+    .findbestpricetoolwrapper .buttondesktopcontent {
+      display: block;
+
+      @media (min-width: 20em) and (max-width: 47.99em) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: none;
+      }
+    }
+
+    .findbestpricetoolwrapper .buttonmobilecontent {
+      display: none;
+
+      @media (min-width: 20em) and (max-width: 47.99em) {
+        display: block;
+      }
+    }
+  }
+}

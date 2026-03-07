@@ -1,0 +1,57 @@
+@layer component {
+  @layer noref {
+    .findbestpriceaccordion {
+      --accordion-bg: var(--color-bg-surface-base);
+      --accordion-text-color: var(--color-text-surface-base);
+    }
+  }
+
+  @layer findbestpricetool {
+    .findbestpriceaccordion {
+      margin: var(--space-module-5) 0;
+      background-color: var(--accordion-bg);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px var(--color-bg-overlay-light);
+      overflow: hidden;
+    }
+
+    .findbestpriceaccordionlocationwrapper {
+      padding: var(--space-module-9) var(--space-module-9) var(--space-module-3);
+    }
+
+    .findbestpriceaccordionheader {
+      font-size: var(--font-display-size-600);
+      line-height: var(--font-display-track-600);
+
+      span {
+        text-align: left;
+
+        label {
+          color: var(--accordion-text-color);
+          text-align: left;
+        }
+      }
+    }
+
+    .findbestpriceaccordionbutton {
+      height: auto;
+      padding: var(--space-module-9) var(--space-module-9) var(--space-module-5);
+    }
+
+    .findbestpriceaccordionlabel {
+      display: block;
+      margin-bottom: var(--space-module-5);
+      color: var(--accordion-text-color);
+      font-size: var(--font-display-size-100);
+      font-weight: var(--font-display-weight-semibold);
+      line-height: var(--font-display-track-200);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .findbestpriceaccordioncontent {
+      padding: 0;
+      border: none;
+    }
+  }
+}

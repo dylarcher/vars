@@ -1,0 +1,7 @@
+@layer component {
+  @layer typography {
+    .semibold {
+      font-weight: var(--font-display-weight-semibold);
+    }
+  }
+}

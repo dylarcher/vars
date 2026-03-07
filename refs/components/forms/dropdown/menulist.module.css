@@ -1,0 +1,42 @@
+@layer component {
+  @layer forms {
+    .menulist {
+      padding: 0;
+      max-height: 15rem;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .searchbox {
+      padding: 0.75rem;
+      border-bottom: solid 1px var(--color-border-surface-base);
+    }
+
+    .searchbox.clearable .input {
+      padding-right: 1.625rem;
+    }
+
+    .menulistfooter {
+      height: 2.5rem;
+      padding: 0.5rem 0.75rem;
+      border-top: solid 1px var(--color-border-surface-base);
+    }
+
+    .menulistcheckbox {
+      height: 2.5rem;
+      padding: 0.5rem 0.75rem;
+      border-bottom: solid 1px var(--color-border-surface-base);
+    }
+
+    .dropdownsearchclearbutton {
+      position: absolute;
+      top: 1.2rem;
+      right: 1rem;
+      cursor: pointer;
+    }
+
+    .dropdownsearchclearbutton .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-control-default);
+    }
+  }
+}

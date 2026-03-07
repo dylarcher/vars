@@ -1,0 +1,109 @@
+@layer semantic {
+  @layer action {
+    :root {
+      /* primary */
+      --color-bg-action-primary-critical-hover: var(--color-red-lighten-4);
+      --color-bg-action-primary-critical-idle: var(--color-red-600);
+      --color-bg-action-primary-critical-pressed: var(--color-red-darken-6);
+      --color-bg-action-primary-hover: var(--color-turquoise-lighten-4);
+      --color-bg-action-primary-idle: var(--color-turquoise-500);
+      --color-bg-action-primary-pressed: var(--color-turquoise-darken-6);
+
+      /* secondary */
+      --color-bg-action-secondary-critical-hover: var(--color-red-alpha-600-10);
+      --color-bg-action-secondary-critical-idle: var(--color-white-alpha-50-0);
+      --color-bg-action-secondary-critical-pressed: var(--color-white-alpha-50-0);
+      --color-bg-action-secondary-hover: var(--color-turquoise-alpha-500-10);
+      --color-bg-action-secondary-idle: var(--color-white-alpha-50-0);
+      --color-bg-action-secondary-pressed: var(--color-white-alpha-50-0);
+    }
+  }
+
+  @layer control {
+    :root {
+      /* default */
+      --color-bg-control-default-disabled: var(--color-light-grey-200);
+      --color-bg-control-default-dragging: var(--color-white-50);
+      --color-bg-control-default-focus: var(--color-white-50);
+      --color-bg-control-default-hover: var(--color-white-50);
+      --color-bg-control-default-idle: var(--color-white-50);
+      --color-bg-control-default-invalid: var(--color-white-50);
+      --color-bg-control-default-readonly: var(--color-light-grey-100);
+
+      /* inverse */
+      --color-bg-control-inverse-disabled: var(--color-light-grey-200);
+      --color-bg-control-inverse-focus: var(--color-dark-grey-600);
+      --color-bg-control-inverse-hover: var(--color-dark-grey-600);
+      --color-bg-control-inverse-idle: var(--color-dark-grey-500);
+      --color-bg-control-inverse-invalid: var(--color-dark-grey-500);
+      --color-bg-control-inverse-readonly: var(--color-light-grey-100);
+
+      /* selected (state) */
+      --color-bg-control-selected-hover: var(--color-turquoise-400);
+      --color-bg-control-selected-idle: var(--color-turquoise-500);
+      --color-bg-control-selected-readonly: var(--color-light-grey-100);
+
+      /* subtle */
+      --color-bg-control-subtle-destructive-hover: var(--color-red-50);
+      --color-bg-control-subtle-destructive-idle: var(--color-white-50);
+      --color-bg-control-subtle-hover: var(--color-turquoise-50);
+      --color-bg-control-subtle-idle: var(--color-white-50);
+    }
+  }
+
+  @layer feedback {
+    :root {
+      /* error */
+      --color-bg-feedback-error-base: var(--color-red-600);
+      --color-bg-feedback-error-inverse: var(--color-red-50);
+      --color-bg-feedback-error-muted: var(--color-red-alpha-600-85);
+
+      /* informational */
+      --color-bg-feedback-informational-base: var(--color-turquoise-600);
+      --color-bg-feedback-informational-inverse: var(--color-turquoise-50);
+      --color-bg-feedback-informational-muted: var(--color-turquoise-alpha-600-85);
+
+      /* success */
+      --color-bg-feedback-success-base: var(--color-green-700);
+      --color-bg-feedback-success-inverse: var(--color-green-50);
+      --color-bg-feedback-success-muted: var(--color-green-alpha-600-85);
+
+      /* warning */
+      --color-bg-feedback-warning-base: var(--color-yellow-400);
+      --color-bg-feedback-warning-inverse: var(--color-yellow-50);
+      --color-bg-feedback-warning-muted: var(--color-orange-alpha-600-85);
+    }
+  }
+
+  @layer nav {
+    :root {
+      --color-bg-navigation-item-primary-active: var(--color-turquoise-50);
+      --color-bg-navigation-item-primary-hover: var(--color-dark-grey-50);
+      --color-bg-navigation-item-primary-idle: var(--color-white-50);
+      --color-bg-navigation-item-secondary-active: var(--color-white-50);
+      --color-bg-navigation-item-secondary-hover: var(--color-turquoise-50);
+      --color-bg-navigation-item-secondary-idle: var(--color-white-50);
+    }
+  }
+
+  @layer surface {
+    :root {
+      --color-bg-surface-accent-primary: var(--color-purple-600);
+      --color-bg-surface-accent-secondary: var(--color-light-grey-700);
+      --color-bg-surface-accent-tertiary: var(--color-light-grey-300);
+      --color-bg-surface-base: var(--color-white-50);
+      --color-bg-surface-inverse: var(--color-dark-grey-500);
+      --color-bg-surface-muted: var(--color-light-grey-100);
+      --color-bg-surface-subtle: var(--color-light-grey-50);
+    }
+  }
+
+  @layer overlay {
+    :root {
+      --color-bg-overlay-light: var(--color-black-alpha-50-8);
+      --color-bg-overlay-medium: var(--color-black-alpha-50-25);
+      --color-bg-overlay-heavy: var(--color-black-alpha-50-75);
+      --color-bg-overlay-backdrop: var(--color-black-alpha-50-60);
+    }
+  }
+}

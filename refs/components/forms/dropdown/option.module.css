@@ -1,0 +1,25 @@
+@layer component {
+  @layer forms {
+    .content {
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 0.75rem;
+      font: inherit;
+      color: inherit;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: all 0.15s ease-in-out;
+    }
+
+    .option {
+      padding: 0;
+
+      &:is(:hover, .focused, .selected) .content {
+        color: var(--color-text-control-subtle-hover);
+        background-color: var(--color-bg-control-subtle-hover);
+        outline: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+@layer component {
+  @layer general {
+    .tag {
+      --_tag-color-accent-bg: var(--color-bg-tag-accent);
+      --_tag-color-accent-border: var(--color-border-tag-accent);
+      --_tag-color-warning-border: var(--color-border-tag-warning);
+
+      display: inline-block;
+      border-width: 1px;
+      border-style: solid;
+      border-radius: 0.25rem;
+      padding: 0 0.5rem;
+      line-height: 1.125rem;
+    }
+
+    .tag > .body {
+      line-height: inherit;
+      text-transform: capitalize;
+      color: inherit;
+    }
+
+    .tag.info {
+      color: var(--color-text-surface-subtle);
+      background-color: var(--color-bg-surface-subtle);
+      border-color: var(--color-border-surface-base);
+    }
+
+    .tag.info-high-contrast {
+      background-color: var(--color-bg-surface-accent-secondary);
+      border-color: var(--color-bg-surface-accent-secondary);
+      color: var(--color-text-surface-inverse);
+    }
+
+    .tag.info-high-contrast.inverted {
+      color: var(--color-text-surface-subtle);
+      border-color: var(--color-text-surface-subtle);
+    }
+
+    .tag.system {
+      color: var(--color-text-feedback-informational-base);
+      background-color: var(--color-bg-feedback-informational-inverse);
+      border-color: var(--color-border-feedback-informational-muted);
+    }
+
+    .tag.system-high-contrast {
+      background-color: var(--color-bg-feedback-informational-base);
+      border-color: var(--color-bg-feedback-informational-base);
+      color: var(--color-text-surface-inverse);
+    }
+
+    .tag.system-high-contrast.inverted {
+      color: var(--color-text-feedback-informational-base);
+      border-color: var(--color-text-feedback-informational-base);
+    }
+
+    .tag.system-alternative {
+      color: var(--color-bg-surface-accent-primary);
+      background-color: var(--_tag-color-accent-bg);
+      border-color: var(--_tag-color-accent-border);
+    }
+
+    .tag.system-alternative-high-contrast {
+      background-color: var(--color-bg-surface-accent-primary);
+      border-color: var(--color-bg-surface-accent-primary);
+      color: var(--color-text-surface-inverse);
+    }
+
+    .tag.system-alternative-high-contrast.inverted {
+      color: var(--color-bg-surface-accent-primary);
+      border-color: var(--color-bg-surface-accent-primary);
+    }
+
+    .tag.error {
+      color: var(--color-text-feedback-error-base);
+      background-color: var(--color-bg-feedback-error-inverse);
+      border-color: var(--color-border-feedback-error-muted);
+    }
+
+    .tag.error-high-contrast {
+      background-color: var(--color-bg-feedback-error-base);
+      border-color: var(--color-bg-feedback-error-base);
+      color: var(--color-text-surface-inverse);
+    }
+
+    .tag.error-high-contrast.inverted {
+      color: var(--color-text-feedback-error-base);
+      border-color: var(--color-text-feedback-error-base);
+    }
+
+    .tag.warning {
+      color: var(--color-text-feedback-warning-strong);
+      background-color: var(--color-bg-feedback-warning-inverse);
+      border-color: var(--_tag-color-warning-border);
+    }
+
+    .tag.warning-high-contrast {
+      background-color: var(--color-bg-feedback-warning-base);
+      border-color: var(--color-bg-feedback-warning-base);
+      color: var(--color-text-feedback-warning-strong);
+    }
+
+    .tag.warning-high-contrast.inverted {
+      color: var(--color-text-feedback-warning-strong);
+      border-color: var(--color-bg-feedback-warning-base);
+    }
+
+    .tag.success {
+      color: var(--color-bg-feedback-success-base);
+      background-color: var(--color-bg-feedback-success-inverse);
+      border-color: var(--color-border-feedback-success-muted);
+    }
+
+    .tag.success-high-contrast {
+      background-color: var(--color-bg-feedback-success-base);
+      border-color: var(--color-bg-feedback-success-base);
+      color: var(--color-text-surface-inverse);
+    }
+
+    .tag.success-high-contrast.inverted {
+      color: var(--color-bg-feedback-success-base);
+      border-color: var(--color-bg-feedback-success-base);
+    }
+
+    .tag.inverted {
+      background-color: var(--color-bg-surface-base);
+    }
+  }
+}

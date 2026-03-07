@@ -1,0 +1,165 @@
+@layer tokens, reset, demo;
+
+@import "./primitives/colors.css" layer(tokens);
+@import "./primitives/effects.css" layer(tokens);
+@import "./primitives/fonts.css" layer(tokens);
+@import "./primitives/layout.css" layer(tokens);
+@import "./primitives/motion.css" layer(tokens);
+@import "./semantic/borders.css" layer(tokens);
+@import "./semantic/display.css" layer(tokens);
+@import "./semantic/layout.css" layer(tokens);
+@import "./semantic/states.css" layer(tokens);
+@import "./semantic/noref.css" layer(tokens);
+@import "./semantic/utils.css" layer(tokens);
+@import "./semantic/icons.css" layer(tokens);
+@import "./semantic/text.css" layer(tokens);
+@import "./semantic/bg.css" layer(tokens);
+
+@layer reset {
+  :root {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-kerning: normal;
+    font-variation-settings: "wght" 400;
+    font-feature-settings:
+      "liga" 1,
+      "kern" 1;
+    text-rendering: optimizeLegibility;
+
+    @supports (interpolate-size: allow-keywords) {
+      interpolate-size: allow-keywords;
+    }
+
+    @media not (prefers-reduced-motion: reduce) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :where(::before, ::after, *) {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  body {
+    line-height: 1.5;
+    height: 100%;
+    min-height: 100vh;
+
+    @supports (min-height: 100dvh) {
+      min-height: 100dvh;
+    }
+  }
+}
+
+@layer demo {
+  :root {
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* --- skip-nav link (visible on focus) --- */
+
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-module-4);
+    z-index: var(--z-index-toast);
+    padding: var(--space-module-4) var(--space-module-8);
+    background: var(--color-bg-surface-inverse);
+    color: var(--color-text-surface-inverse);
+    font-size: var(--font-display-size-200);
+    font-weight: var(--font-display-weight-semibold);
+    border-radius: var(--radius-module-2);
+    text-decoration: none;
+
+    &:focus {
+      top: var(--space-module-4);
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+
+  /* --- page chrome --- */
+
+  body {
+    background: var(--color-bg-surface-base);
+    color: var(--color-text-surface-base);
+    padding: var(--space-layout-4);
+  }
+
+  body > div[aria-hidden] {
+    display: none;
+  }
+
+  /* --- page container --- */
+
+  main {
+    max-width: 1200px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-layout-5);
+  }
+
+  /* --- page title --- */
+
+  main > h1 {
+    font-size: var(--font-display-size-900);
+    font-weight: var(--font-display-weight-bold);
+    line-height: 1.2;
+    color: var(--color-text-surface-base);
+    letter-spacing: -0.02em;
+  }
+
+  /* --- section card grid --- */
+
+  main > section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-module-8);
+  }
+
+  /* --- section headers --- */
+
+  main > section > h2 {
+    grid-column: 1 / -1;
+    font-size: var(--font-display-size-700);
+    font-weight: var(--font-display-weight-semibold);
+    color: var(--color-text-surface-base);
+    padding-bottom: var(--space-module-4);
+    border-bottom: 1px solid var(--color-border-surface-base);
+    margin: 0;
+  }
+
+  /* --- component cards --- */
+
+  main > section > article {
+    display: flex;
+    flex-direction: column;
+    min-height: 120px;
+    padding: var(--space-module-8);
+    background: var(--color-bg-surface-subtle);
+    border: 1px solid var(--color-border-surface-subtle);
+    border-radius: var(--radius-module-3);
+    box-shadow: var(--shadow-surface-raised);
+  }
+
+  /* --- card label --- */
+
+  main > section > article > h3 {
+    font-size: var(--font-display-size-100);
+    font-weight: var(--font-display-weight-semibold);
+    color: var(--color-text-surface-subtle);
+    text-transform: uppercase;
+    letter-spacing: var(--font-display-gaps-50);
+    margin-bottom: var(--space-module-4);
+    line-height: 1;
+  }
+
+  /* --- demo content area --- */
+
+  main > section > article > :not(h3) {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+}

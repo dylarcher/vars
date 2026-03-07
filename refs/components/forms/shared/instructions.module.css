@@ -1,0 +1,8 @@
+@layer component {
+  @layer forms {
+    .instructions {
+      display: inline-block;
+      max-height: max-content;
+    }
+  }
+}

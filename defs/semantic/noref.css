@@ -1,0 +1,113 @@
+@layer semantic {
+  @layer partner {
+    :root {
+      --color-bg-partner-brand-idle: var(--color-partner-blue-500);
+      --color-bg-partner-brand-hover: var(--color-partner-blue-400);
+      --color-bg-partner-brand-pressed: var(--color-partner-blue-600);
+      --color-text-partner-brand: var(--color-partner-blue-500);
+      --color-border-partner-brand-idle: var(--color-partner-blue-500);
+      --color-border-partner-brand-hover: var(--color-partner-blue-400);
+      --color-border-partner-brand-pressed: var(--color-partner-blue-600);
+      --color-icon-partner-brand: var(--color-partner-blue-500);
+    }
+  }
+
+  @layer action {
+    :root {
+      /* positive (green) action variants */
+      --color-bg-action-primary-positive-idle: var(--color-green-500);
+      --color-bg-action-primary-positive-hover: var(--color-green-400);
+      --color-bg-action-primary-positive-pressed: var(--color-green-600);
+      --color-text-action-positive-idle: var(--color-green-500);
+      --color-border-action-positive-idle: var(--color-green-500);
+      --color-border-action-positive-hover: var(--color-green-400);
+      --color-border-action-positive-pressed: var(--color-green-600);
+
+      /* tertiary border */
+      --color-border-action-tertiary-idle: var(--color-dark-grey-200);
+
+      /* destructive (red) action variants */
+      --color-bg-action-primary-destructive-idle: var(--color-red-500);
+      --color-bg-action-primary-destructive-hover: var(--color-red-400);
+      --color-text-action-destructive-idle: var(--color-red-500);
+      --color-border-action-destructive-idle: var(--color-red-500);
+      --color-border-action-destructive-hover: var(--color-red-400);
+
+      /* turquoise active */
+      --color-border-action-turquoise-active: var(--color-turquoise-600);
+    }
+  }
+
+  @layer badge {
+    :root {
+      --color-icon-badge-info-hover: var(--color-light-grey-600);
+      --color-icon-badge-system-hover: var(--color-turquoise-400);
+      --color-icon-badge-accent-hover: var(--color-purple-400);
+      --color-icon-badge-error-hover: var(--color-red-lighten-4);
+      --color-icon-badge-warning-hover: color-mix(
+        in oklch,
+        var(--color-yellow-600) 55%,
+        var(--color-orange-500)
+      );
+      --color-icon-badge-warning-hc-hover: var(--color-light-grey-700);
+      --color-icon-badge-success-hover: var(--color-green-500);
+    }
+  }
+
+  @layer brand {
+    :root {
+      --color-icon-brand-darkblue: var(--color-partner-blue-500);
+      --color-icon-brand-red: var(--color-red-500);
+      --color-icon-brand-green: var(--color-green-500);
+      --color-icon-brand-orange: var(--color-orange-500);
+      --color-icon-brand-darkgreen: var(--color-green-800);
+    }
+  }
+
+  @layer overlay {
+    :root {
+      --color-bg-overlay-ghost: var(--color-white-alpha-50-12);
+      --color-bg-overlay-glass: var(--color-white-alpha-50-70);
+      --color-border-overlay-glass: var(--color-dark-grey-alpha-300-50);
+      --color-bg-overlay-translucent: var(--color-light-grey-alpha-50-50);
+      --color-bg-overlay-hover: var(--color-white-alpha-50-25);
+      --color-border-overlay-hover: var(--color-white-alpha-50-50);
+      --color-border-overlay-accent: var(--color-white-alpha-50-28);
+      --color-text-overlay-strong: var(--color-white-alpha-50-75);
+      --color-text-overlay-muted: var(--color-white-alpha-50-80);
+    }
+  }
+
+  @layer surface {
+    :root {
+      --color-bg-surface-neutral-blue: var(--color-special-neutral-blue);
+      --color-border-surface-muted: var(--color-dark-grey-50);
+      --color-border-surface-strong: var(--color-dark-grey-400);
+      --color-text-surface-light: var(--color-dark-grey-50);
+    }
+  }
+
+  @layer shadow {
+    :root {
+      --color-shadow-default: var(--color-black-alpha-50-16);
+    }
+  }
+
+  @layer tag {
+    :root {
+      --color-bg-tag-accent: var(--color-purple-50);
+      --color-border-tag-accent: var(--color-purple-200);
+      --color-border-tag-warning: var(--color-yellow-200);
+    }
+  }
+
+  @layer special {
+    :root {
+      --color-bg-special-navy: var(--color-special-navy-blue);
+      --color-bg-special-deep-blue: var(--color-special-deep-blue);
+      --color-text-special-accent: var(--color-turquoise-700);
+      --color-effect-glow: var(--color-turquoise-alpha-400-30);
+      --color-effect-focus-ring: var(--color-turquoise-alpha-500-10);
+    }
+  }
+}

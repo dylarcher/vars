@@ -1,0 +1,106 @@
+@layer component {
+  @layer general {
+    .actionscell {
+      --columntypes-darkblue-fill: var(--color-icon-brand-darkblue);
+      --columntypes-menu-active-bg: var(--color-bg-surface-neutral-blue);
+      --columntypes-orange-fill: var(--color-icon-brand-orange);
+      --columntypes-darkgreen-fill: var(--color-icon-brand-darkgreen);
+    }
+
+    .actionscell > .cell-outer-content > .cell-inner-content {
+      pointer-events: none;
+    }
+
+    .actionscell:not(th) > .cell-outer-content > .cell-inner-content {
+      padding: 0;
+    }
+
+    .actionscontainer {
+      height: 100%;
+      pointer-events: all;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .actions {
+      height: 100%;
+    }
+
+    .actions > .action.body .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-surface-base);
+    }
+
+    .actions > .action.black .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-surface-base);
+    }
+
+    .actions > .action.white .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-text-surface-inverse);
+    }
+
+    .actions > .action.darkblue .icon > .icon-container :is(path, circle, g) {
+      fill: var(--columntypes-darkblue-fill);
+    }
+
+    .actions > .action.turquoise .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-feedback-informational-base);
+    }
+
+    .actions > .action.lightgrey .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-surface-subtle);
+    }
+
+    .actions > .action.red .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-feedback-error-base);
+    }
+
+    .actions > .action.green .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-feedback-success-base);
+    }
+
+    .actions > .action.orange .icon > .icon-container :is(path, circle, g) {
+      fill: var(--columntypes-orange-fill);
+    }
+
+    .actions > .action.darkgreen .icon > .icon-container :is(path, circle, g) {
+      fill: var(--columntypes-darkgreen-fill);
+    }
+
+    .actions > .action.darkgrey .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-icon-control-selected-readonly);
+    }
+
+    .actions > .action.disabled {
+      opacity: var(--state-opacity-full);
+    }
+
+    .actions > .action.disabled .icon > .icon-container :is(path, circle, g) {
+      fill: var(--color-bg-control-default-disabled);
+    }
+
+    .actions > .action.menu > .button {
+      padding: calc(0.375rem - 1px);
+      border-radius: 1px;
+      height: 100%;
+    }
+
+    .actions > .action.menu > .button > .body {
+      display: block;
+    }
+
+    .actions > .action.menu > .button > .body > .shelf > .semibold {
+      display: none;
+    }
+
+    .actions > .action.menu > .button.down {
+      background-color: var(--columntypes-menu-active-bg);
+    }
+
+    .actions > .action.menu .dropdown-arrow {
+      display: none;
+    }
+
+    .numerical {
+      align-items: normal;
+    }
+  }
+}

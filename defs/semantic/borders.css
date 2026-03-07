@@ -1,0 +1,49 @@
+@layer semantic {
+  @layer action {
+    :root {
+      --color-border-action-secondary-critical-hover: var(--color-red-lighten-6);
+      --color-border-action-secondary-critical-idle: var(--color-red-600);
+      --color-border-action-secondary-critical-pressed: var(--color-red-darken-6);
+      --color-border-action-secondary-hover: var(--color-turquoise-lighten-6);
+      --color-border-action-secondary-idle: var(--color-turquoise-500);
+      --color-border-action-secondary-pressed: var(--color-turquoise-darken-6);
+    }
+  }
+
+  @layer control {
+    :root {
+      --color-border-control-default-critical-idle: var(--color-red-600);
+      --color-border-control-default-dragging: var(--color-turquoise-300);
+      --color-border-control-default-focus: var(--color-turquoise-400);
+      --color-border-control-default-hover: var(--color-light-grey-700);
+      --color-border-control-default-idle: var(--color-light-grey-300);
+      --color-border-control-default-readonly: var(--color-light-grey-200);
+      --color-border-control-subtle-hover: var(--color-turquoise-500);
+      --color-border-control-subtle-idle: var(--color-light-grey-300);
+    }
+  }
+
+  @layer feedback {
+    :root {
+      --color-border-feedback-error-base: var(--color-red-600);
+      --color-border-feedback-error-muted: var(--color-red-200);
+      --color-border-feedback-informational-muted: var(--color-turquoise-200);
+      --color-border-feedback-success-muted: var(--color-green-200);
+      --color-border-feedback-warning-muted: var(--color-yellow-300);
+    }
+  }
+
+  @layer nav {
+    :root {
+      --color-border-navigation-primary-active: var(--color-turquoise-darken-6);
+    }
+  }
+
+  @layer surface {
+    :root {
+      --color-border-surface-base: var(--color-light-grey-200);
+      --color-border-surface-inverse: var(--color-light-grey-300);
+      --color-border-surface-subtle: var(--color-light-grey-50);
+    }
+  }
+}

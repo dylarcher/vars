@@ -1,0 +1,7 @@
+@layer component {
+  @layer general {
+    .shadow {
+      box-shadow: var(--shadow-surface-raised);
+    }
+  }
+}

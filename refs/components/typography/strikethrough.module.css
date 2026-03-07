@@ -1,0 +1,7 @@
+@layer component {
+  @layer typography {
+    .strikethrough {
+      text-decoration: line-through;
+    }
+  }
+}

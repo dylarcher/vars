@@ -1,0 +1,12 @@
+@layer component {
+  @layer forms {
+    .textbox > .input-container {
+      position: relative;
+    }
+
+    .textboxplaceholder > .input-container .react-loading-skeleton {
+      line-height: inherit;
+      padding: calc(0.5rem + 1px);
+    }
+  }
+}

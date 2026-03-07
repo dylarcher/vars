@@ -1,0 +1,41 @@
+@layer component {
+  @layer general {
+    .link {
+      --text-color: var(--color-text-action-hyperlink);
+
+      text-decoration: underline;
+      transition: color ease 0.2s;
+    }
+
+    .link.body.link {
+      color: var(--color-text-surface-base);
+
+      &:hover {
+        color: var(--color-text-surface-base);
+      }
+    }
+
+    .link.turquoise.link {
+      color: var(--color-text-action-hyperlink);
+
+      &:hover {
+        color: var(--color-text-control-subtle-hover);
+      }
+    }
+
+    .link.medium {
+      font-size: var(--font-display-size-400);
+      line-height: var(--font-display-track-500);
+    }
+
+    .link.small {
+      font-size: var(--font-display-size-200);
+      line-height: var(--font-display-track-400);
+    }
+
+    .link.mini {
+      font-size: var(--font-display-size-100);
+      line-height: var(--font-display-track-200);
+    }
+  }
+}

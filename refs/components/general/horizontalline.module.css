@@ -1,0 +1,9 @@
+@layer component {
+  @layer general {
+    .horizontalline {
+      border: none;
+      height: 1px;
+      background: var(--color-border-surface-base);
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@layer component {
+  @layer noref {
+    .icon {
+      --icon-fill-dark: var(--color-icon-surface-strong);
+      --icon-fill-brand: var(--color-icon-action-secondary-idle);
+      --icon-fill-error: var(--color-icon-feedback-error-base);
+      --icon-fill-success: var(--color-icon-feedback-success-base);
+      --icon-fill-warning: var(--color-icon-feedback-warning-base);
+      --icon-fill-success-strong: var(--color-icon-feedback-success-base);
+    }
+  }
+
+  @layer brand {
+    .icon.black :is(path, circle, g) {
+      fill: var(--icon-fill-dark);
+    }
+
+    .icon.white :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .icon.darkblue :is(path, circle, g) {
+      fill: var(--icon-fill-brand);
+    }
+
+    .icon.turquoise :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .icon.lightgrey :is(path, circle, g) {
+      fill: var(--color-icon-surface-subtle);
+    }
+
+    .icon.red :is(path, circle, g) {
+      fill: var(--icon-fill-error);
+    }
+
+    .icon.green :is(path, circle, g) {
+      fill: var(--icon-fill-success);
+    }
+
+    .icon.orange :is(path, circle, g) {
+      fill: var(--icon-fill-warning);
+    }
+
+    .icon.darkgreen :is(path, circle, g) {
+      fill: var(--icon-fill-success-strong);
+    }
+
+    .icon.darkgrey :is(path, circle, g) {
+      fill: var(--color-icon-control-selected-readonly);
+    }
+
+    .icon.xsmall {
+      width: 12px;
+    }
+
+    .icon.small {
+      width: 16px;
+    }
+
+    .icon.medium {
+      width: 20px;
+    }
+  }
+}

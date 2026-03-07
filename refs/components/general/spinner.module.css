@@ -1,0 +1,107 @@
+@layer component {
+  @layer general {
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spinner {
+      --_spinner-color-darkblue: var(--color-icon-brand-darkblue);
+      --_spinner-color-red: var(--color-icon-brand-red);
+      --_spinner-color-green: var(--color-icon-brand-green);
+      --_spinner-color-orange: var(--color-icon-brand-orange);
+      --_spinner-color-darkgreen: var(--color-icon-brand-darkgreen);
+
+      display: inline-block;
+      pointer-events: none;
+    }
+
+    .spinner > .spinner-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+      animation: spin linear 1s infinite;
+    }
+
+    .spinner > .spinner-container > svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .spinner.has-tooltip {
+      pointer-events: all;
+    }
+
+    .spinner.body > .spinner-container :is(path, circle, g) {
+      fill: var(--color-icon-surface-base);
+    }
+
+    .spinner.black > .spinner-container :is(path, circle, g) {
+      fill: var(--color-icon-surface-strong);
+    }
+
+    .spinner.white > .spinner-container :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .spinner.darkblue > .spinner-container :is(path, circle, g) {
+      fill: var(--_spinner-color-darkblue);
+    }
+
+    .spinner.turquoise > .spinner-container :is(path, circle, g) {
+      fill: var(--color-icon-feedback-informational-base);
+    }
+
+    .spinner.lightgrey > .spinner-container :is(path, circle, g) {
+      fill: var(--color-icon-surface-subtle);
+    }
+
+    .spinner.red > .spinner-container :is(path, circle, g) {
+      fill: var(--_spinner-color-red);
+    }
+
+    .spinner.green > .spinner-container :is(path, circle, g) {
+      fill: var(--_spinner-color-green);
+    }
+
+    .spinner.orange > .spinner-container :is(path, circle, g) {
+      fill: var(--_spinner-color-orange);
+    }
+
+    .spinner.darkgreen > .spinner-container :is(path, circle, g) {
+      fill: var(--_spinner-color-darkgreen);
+    }
+
+    .spinner.darkgrey > .spinner-container :is(path, circle, g) {
+      fill: var(--color-icon-control-selected-readonly);
+    }
+
+    .spinner.size-small {
+      min-height: 0.75rem;
+      max-height: 0.75rem;
+      min-width: 0.75rem;
+      max-width: 0.75rem;
+    }
+
+    .spinner.size-regular {
+      min-height: 1rem;
+      max-height: 1rem;
+      min-width: 1rem;
+      max-width: 1rem;
+    }
+
+    .spinner.size-large {
+      min-height: 1.25rem;
+      max-height: 1.25rem;
+      min-width: 1.25rem;
+      max-width: 1.25rem;
+    }
+  }
+}

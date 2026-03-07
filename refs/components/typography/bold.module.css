@@ -1,0 +1,7 @@
+@layer component {
+  @layer typography {
+    .bold {
+      font-weight: var(--font-display-weight-bold);
+    }
+  }
+}

@@ -1,0 +1,78 @@
+@layer component {
+  @layer forms {
+    .countryoptionlabel {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+
+    .countryflag {
+      font-size: 1.2em;
+    }
+
+    .telephonetextboxbody {
+      position: relative;
+      border: var(--color-border-control-default-idle) solid 1px;
+      border-radius: var(--radius-module-2);
+
+      &:focus-within {
+        border-color: var(--color-border-control-default-focus);
+      }
+
+      &:hover {
+        border-color: var(--color-border-control-default-hover);
+
+        &:is(:focus-within) {
+          border-color: var(--color-border-control-default-hover);
+        }
+      }
+
+      div[role="combobox"] > .control {
+        border: none;
+      }
+
+      div[role="combobox"] > .control.focused:not(.readonly) {
+        box-shadow: none;
+      }
+
+      input[type="tel"] {
+        border: none;
+        border-left: var(--color-border-control-default-idle) solid 1px;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+
+        &:focus {
+          border-color: var(--color-border-control-default-focus);
+        }
+
+        &:hover {
+          border-color: var(--color-border-control-default-hover);
+
+          &:is(:focus) {
+            border-color: var(--color-border-control-default-hover);
+          }
+        }
+      }
+    }
+
+    .telephonetextboxbody .single-value {
+      max-width: 4rem;
+    }
+
+    .telephonetextboxbody .single-value .countrynameandcode {
+      display: none;
+    }
+
+    .telephonetextboxbody .countryselector {
+      position: static;
+    }
+
+    .telephonetextboxbody.invalid:not(:hover):not(:focus-within) {
+      border-color: var(--color-border-control-default-critical-idle);
+
+      input[type="tel"] {
+        border-left: var(--color-border-control-default-critical-idle) solid 1px;
+      }
+    }
+  }
+}

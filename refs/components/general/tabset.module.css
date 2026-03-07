@@ -1,0 +1,197 @@
+@layer component {
+  @layer general {
+    .tabset {
+      --bg-color: var(--color-bg-surface-base);
+      --border-color: var(--color-border-surface-base);
+      --tabset-overflow-shadow: var(--color-shadow-default);
+
+      display: block;
+      overflow: hidden;
+      border-top-left-radius: var(--radius-module-1);
+      border-top-right-radius: var(--radius-module-1);
+      background-color: var(--bg-color);
+      position: relative;
+    }
+
+    .hotspot {
+      display: flex;
+      justify-content: center;
+      padding: 0.5rem 0.25rem;
+      margin: 0;
+      border: none;
+      background-color: transparent;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      transition: color 0.2s;
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    .tab {
+      padding: 0;
+      margin: 0;
+      flex-shrink: 0;
+      position: relative;
+
+      &:first-child .hotspot {
+        padding-left: 1rem;
+      }
+
+      &:last-child .hotspot {
+        padding-right: 1rem;
+      }
+    }
+
+    .tabset.span-across .tab {
+      flex-grow: 1;
+    }
+
+    .indicator {
+      position: absolute;
+      bottom: 0;
+      height: 0.125rem;
+      background-color: var(--color-text-control-subtle-hover);
+      width: 1px;
+      transform-origin: left center;
+      opacity: var(--state-opacity-full);
+      pointer-events: none;
+    }
+
+    .indicator.transitioning {
+      transition: transform 0.2s;
+    }
+
+    .indicator.hidden {
+      opacity: 0;
+    }
+
+    .scrollarea {
+      position: relative;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-border-surface-base) var(--color-bg-surface-subtle);
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .items {
+      display: flex;
+      flex-direction: row;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-bottom: solid 0.125rem var(--color-border-surface-base);
+      min-width: max-content;
+    }
+
+    .content {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-module-1);
+      transition: background-color 0.2s;
+      position: relative;
+    }
+
+    .loader {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+
+      span > span {
+        background-color: var(--color-text-action-hyperlink);
+      }
+    }
+
+    .clientarea {
+      display: inline-block;
+      min-width: 1rem;
+      opacity: var(--state-opacity-full);
+      transition: opacity 0.2s;
+    }
+
+    .tab.spacer {
+      pointer-events: none;
+    }
+
+    .tab:not(.selected):not(.disabled) .hotspot:is(button) {
+      cursor: pointer;
+
+      &:is(:hover, :focus) {
+        color: var(--color-text-control-subtle-hover);
+      }
+
+      &:is(:hover, :focus) .content {
+        background-color: var(--color-bg-feedback-informational-inverse);
+      }
+
+      &:is(:hover, :focus) .clientarea {
+        color: inherit;
+      }
+    }
+
+    .tab.selected .hotspot {
+      color: var(--color-text-control-subtle-hover);
+    }
+
+    .tab.selected .clientarea {
+      color: inherit;
+    }
+
+    .tab.busy .clientarea {
+      opacity: 0;
+    }
+
+    .tab.disabled {
+      opacity: 0.5;
+    }
+
+    :where(.leftoverflowindicator, .rightoverflowindicator) {
+      position: absolute;
+      top: 0;
+      width: 0.25rem;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s;
+    }
+
+    .tab.show-error .hotspot {
+      color: var(--color-text-feedback-error-base);
+    }
+
+    .tab.show-error .content {
+      background-color: var(--color-bg-feedback-error-inverse);
+    }
+
+    .tab.show-error .clientarea {
+      color: var(--color-text-feedback-error-base);
+    }
+
+    :where(.leftoverflowindicator, .rightoverflowindicator).visible {
+      opacity: var(--state-opacity-full);
+    }
+
+    .leftoverflowindicator {
+      left: 0;
+      background: linear-gradient(90deg, var(--tabset-overflow-shadow) 0%, transparent 100%);
+      border-top-left-radius: var(--radius-module-1);
+    }
+
+    .rightoverflowindicator {
+      right: 0;
+      background: linear-gradient(270deg, var(--tabset-overflow-shadow) 0%, transparent 100%);
+      border-top-right-radius: var(--radius-module-1);
+    }
+  }
+}

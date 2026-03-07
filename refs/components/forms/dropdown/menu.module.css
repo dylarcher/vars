@@ -1,0 +1,20 @@
+@layer component {
+  @layer forms {
+    .menucontainer {
+      overflow: hidden;
+      height: 0;
+      min-width: 100%;
+      position: absolute;
+    }
+
+    .menu {
+      background-color: var(--color-bg-surface-base);
+      border: solid 1px var(--color-border-surface-inverse);
+      box-shadow: 0 0.25rem 1rem var(--color-bg-overlay-light);
+      border-radius: 0.25rem;
+      margin-top: 0.25rem;
+      margin-bottom: 0.25rem;
+      overflow: hidden;
+    }
+  }
+}

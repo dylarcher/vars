@@ -1,0 +1,35 @@
+@layer component {
+  @layer noref {
+    .findbestpriceselectoption {
+      --select-text-color: var(--color-text-surface-base);
+      --select-bg-subtle: var(--color-bg-surface-subtle);
+    }
+  }
+
+  @layer findbestpricetool {
+    .findbestpriceselectoption {
+      width: 100%;
+      margin-bottom: var(--space-module-3);
+      padding: var(--space-module-5) var(--space-module-11);
+      color: var(--select-text-color);
+      font-size: var(--font-display-size-200);
+      line-height: var(--font-display-track-500);
+      text-align: left;
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+
+      span {
+        margin-left: 5px;
+      }
+
+      &:is(:hover, :focus) {
+        background-color: var(--color-bg-control-subtle-hover);
+      }
+    }
+
+    .findbestpriceselectoption.selected-option {
+      background-color: var(--select-bg-subtle);
+    }
+  }
+}

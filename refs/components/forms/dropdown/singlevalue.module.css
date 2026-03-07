@@ -1,0 +1,11 @@
+@layer component {
+  @layer forms {
+    .singlevalue {
+      padding: 0;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

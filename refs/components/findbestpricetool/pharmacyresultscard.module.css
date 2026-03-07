@@ -1,0 +1,606 @@
+@layer component {
+  @layer noref {
+    .resultcardwrapper {
+      --card-text-color: var(--color-text-surface-base);
+      --card-bg-subtle: var(--color-bg-surface-subtle);
+      --card-price-text: var(--color-text-surface-inverse);
+
+      /* button base */
+      --btn-text-color: var(--color-text-surface-inverse);
+      --btn-icon-fill: var(--color-text-surface-inverse);
+      --btn-disabled-bg: var(--color-bg-surface-accent-tertiary);
+      --btn-disabled-text: var(--color-text-action-base-disabled);
+      --btn-disabled-icon: var(--color-icon-control-default);
+      --btn-disabled-border: var(--color-border-surface-base);
+      --btn-tertiary-border: var(--color-border-action-tertiary-idle);
+
+      /* white variant */
+      --btn-white-border: var(--color-text-surface-inverse);
+      --btn-white-text: var(--color-text-surface-inverse);
+      --btn-white-icon: var(--color-icon-action-primary-idle);
+      --btn-white-hover-bg: var(--color-bg-overlay-hover);
+      --btn-white-hover-border: var(--color-border-overlay-hover);
+      --btn-white-hover-text: var(--color-border-control-default-focus);
+      --btn-white-tertiary-hover-text: var(--color-text-overlay-strong);
+
+      /* green variant */
+      --btn-green-bg: var(--color-bg-action-primary-positive-idle);
+      --btn-green-bg-hover: var(--color-bg-action-primary-positive-hover);
+      --btn-green-bg-active: var(--color-bg-action-primary-positive-pressed);
+      --btn-green-text: var(--color-text-action-positive-idle);
+      --btn-green-border: var(--color-border-action-positive-idle);
+      --btn-green-border-hover: var(--color-border-action-positive-hover);
+      --btn-green-border-active: var(--color-border-action-positive-pressed);
+
+      /* turquoise variant */
+      --btn-turquoise-bg: var(--color-bg-action-primary-idle);
+      --btn-turquoise-bg-hover: var(--color-bg-control-selected-hover);
+      --btn-turquoise-bg-active: var(--color-bg-feedback-informational-base);
+      --btn-turquoise-text: var(--color-text-action-hyperlink);
+      --btn-turquoise-border: var(--color-border-action-secondary-idle);
+      --btn-turquoise-border-hover: var(--color-border-control-default-focus);
+      --btn-turquoise-border-active: var(--color-border-action-turquoise-active);
+
+      /* dark blue (pharmacy brand) variant */
+      --pharmacy-brand-color: var(--color-bg-partner-brand-idle);
+      --pharmacy-brand-color-hover: var(--color-bg-partner-brand-hover);
+      --pharmacy-brand-color-active: var(--color-bg-partner-brand-pressed);
+
+      /* red variant */
+      --btn-red-bg: var(--color-bg-action-primary-destructive-idle);
+      --btn-red-bg-hover: var(--color-bg-action-primary-destructive-hover);
+      --btn-red-bg-active: var(--color-bg-feedback-error-base);
+      --btn-red-text: var(--color-text-action-destructive-idle);
+      --btn-red-border: var(--color-border-action-destructive-idle);
+      --btn-red-border-hover: var(--color-border-action-destructive-hover);
+      --btn-red-border-active: var(--color-border-feedback-error-base);
+
+      /* card hover */
+      --card-hover-border: var(--color-border-control-default-dragging);
+      --card-hover-bg: var(--color-bg-control-subtle-hover);
+      --card-price-bg: var(--color-bg-action-primary-idle);
+    }
+  }
+
+  @layer findbestpricetool {
+    .button {
+      font-size: var(--font-display-size-400);
+      background: none;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      border-radius: var(--radius-module-2);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid transparent;
+      color: var(--btn-text-color);
+      font-weight: var(--font-display-weight-semibold);
+      letter-spacing: 0.6px;
+      font-family: var(--font-display-family-base);
+
+      svg {
+        height: 20px;
+
+        path {
+          fill: var(--btn-icon-fill);
+        }
+      }
+
+      &:disabled {
+        pointer-events: none;
+      }
+    }
+
+    .button.large {
+      padding: var(--space-module-9);
+      min-height: 56px;
+    }
+
+    .button.medium {
+      padding: var(--space-module-8) var(--space-module-9) var(--space-module-8)
+        var(--space-module-9);
+      min-height: 48px;
+    }
+
+    .button.small {
+      padding: var(--space-module-5) var(--space-module-8) var(--space-module-5)
+        var(--space-module-8);
+      min-height: 40px;
+    }
+
+    .button.xsmall {
+      font-size: var(--font-display-size-100);
+      padding: var(--space-module-5) var(--space-module-8) var(--space-module-5)
+        var(--space-module-8);
+      height: 32px;
+      min-height: 32px;
+    }
+
+    .button.full-width {
+      width: 100%;
+    }
+
+    .button.icon-only-large {
+      padding: var(--space-module-9);
+    }
+
+    .button.icon-only-medium {
+      padding: var(--space-module-9);
+    }
+
+    .button.icon-only-small {
+      padding: var(--space-module-5);
+    }
+
+    .button.icon-only-xsmall {
+      padding: var(--space-module-5);
+    }
+
+    .button.icon-location-left {
+      svg {
+        margin-right: var(--space-module-5);
+      }
+    }
+
+    .button.icon-location-right {
+      svg {
+        margin-left: var(--space-module-5);
+      }
+    }
+
+    .primary.white {
+      border: 4px solid var(--btn-white-border);
+      background: transparent;
+      color: var(--btn-white-text);
+
+      svg path {
+        fill: var(--btn-white-icon);
+      }
+
+      &:is(:hover, :focus) {
+        background: var(--btn-white-hover-bg);
+        border: 1px solid var(--btn-white-hover-border);
+        color: var(--btn-white-hover-text);
+
+        svg path {
+          fill: var(--btn-white-icon);
+        }
+      }
+
+      &:active {
+        background: var(--btn-white-hover-bg);
+      }
+    }
+
+    .secondary.white {
+      border: 1px solid var(--btn-white-border);
+      background: transparent;
+      color: var(--btn-white-text);
+
+      svg path {
+        fill: var(--btn-white-icon);
+      }
+
+      &:is(:hover, :focus) {
+        background: var(--btn-white-hover-bg);
+        border: 1px solid var(--btn-white-hover-border);
+        color: var(--btn-white-text);
+      }
+
+      &:is(:hover, :focus) svg path {
+        fill: var(--btn-white-icon);
+      }
+
+      &:active {
+        background: var(--btn-white-hover-bg);
+      }
+    }
+
+    .tertiary.white {
+      background: transparent;
+      color: var(--btn-white-text);
+      border: 1px solid var(--btn-white-hover-border);
+
+      svg path {
+        fill: var(--btn-white-icon);
+      }
+
+      &:is(:hover, :focus) {
+        color: var(--btn-white-tertiary-hover-text);
+
+        svg path {
+          fill: var(--btn-white-tertiary-hover-text);
+        }
+      }
+
+      &:active {
+        color: var(--btn-white-text);
+
+        svg path {
+          fill: var(--btn-white-icon);
+        }
+      }
+    }
+
+    .primary .button-icon path {
+      fill: var(--btn-icon-fill);
+    }
+
+    .primary.green {
+      background: var(--btn-green-bg);
+
+      &:is(:hover, :focus) {
+        background: var(--btn-green-bg-hover);
+        border: 1px solid var(--btn-green-border);
+      }
+
+      &:active {
+        background: var(--btn-green-bg-active);
+      }
+    }
+
+    .primary {
+      &:disabled {
+        background: var(--btn-disabled-bg);
+        color: var(--btn-disabled-text);
+
+        svg path {
+          fill: var(--btn-disabled-icon);
+        }
+      }
+    }
+
+    .secondary.green {
+      border: 1px solid var(--btn-green-border);
+      background: transparent;
+      color: var(--btn-green-text);
+
+      .button-icon path {
+        fill: var(--btn-green-text);
+      }
+
+      &:is(:hover, :focus) {
+        background: var(--btn-green-bg-hover);
+        border: 1px solid var(--btn-green-border-hover);
+        color: var(--btn-text-color);
+
+        svg path {
+          fill: var(--btn-icon-fill);
+        }
+      }
+
+      &:active {
+        background: var(--btn-green-bg-active);
+      }
+    }
+
+    .secondary {
+      &:disabled {
+        background: transparent;
+        color: var(--btn-disabled-text);
+        border: 1px solid var(--btn-disabled-border);
+
+        svg path {
+          fill: var(--btn-disabled-icon);
+        }
+      }
+    }
+
+    .tertiary {
+      border: solid 1px var(--btn-tertiary-border);
+
+      &:disabled {
+        color: var(--btn-disabled-text);
+        border: solid 1px var(--btn-disabled-border);
+
+        svg path {
+          fill: var(--btn-disabled-icon);
+        }
+      }
+    }
+
+    .tertiary.green {
+      color: var(--btn-green-text);
+
+      .button-icon path {
+        fill: var(--btn-green-text);
+      }
+
+      &:is(:hover, :focus) {
+        color: var(--btn-green-bg-hover);
+        border: solid 1px var(--btn-green-border-hover);
+
+        svg path {
+          fill: var(--btn-green-bg-hover);
+        }
+      }
+
+      &:active {
+        color: var(--btn-green-bg-active);
+        border: solid 1px var(--btn-green-border-active);
+
+        svg path {
+          fill: var(--btn-green-bg-active);
+        }
+      }
+    }
+
+    .primary.turquoise {
+      background: var(--btn-turquoise-bg);
+
+      &:is(:hover, :focus) {
+        background: var(--btn-turquoise-bg-hover);
+        border: 1px solid var(--btn-turquoise-border);
+      }
+
+      &:active {
+        background: var(--btn-turquoise-bg-active);
+      }
+    }
+
+    .secondary.turquoise {
+      border: 1px solid var(--btn-turquoise-border);
+      background: transparent;
+      color: var(--btn-turquoise-text);
+
+      .button-icon path {
+        fill: var(--btn-turquoise-text);
+      }
+
+      &:is(:hover, :focus) {
+        background: var(--btn-turquoise-bg-hover);
+        border: 1px solid var(--btn-turquoise-border-hover);
+        color: var(--btn-text-color);
+
+        svg path {
+          fill: var(--btn-icon-fill);
+        }
+      }
+
+      &:active {
+        background: var(--btn-turquoise-bg-active);
+      }
+    }
+
+    .tertiary.turquoise {
+      color: var(--btn-turquoise-text);
+
+      .button-icon path {
+        fill: var(--btn-turquoise-text);
+      }
+
+      &:is(:hover, :focus) {
+        color: var(--btn-turquoise-bg-hover);
+        border: solid 1px var(--btn-turquoise-border-hover);
+
+        svg path {
+          fill: var(--btn-turquoise-bg-hover);
+        }
+      }
+
+      &:active {
+        color: var(--btn-turquoise-bg-active);
+        border: solid 1px var(--btn-turquoise-border-active);
+
+        svg path {
+          fill: var(--btn-turquoise-bg-active);
+        }
+      }
+    }
+
+    .primary.darkblue {
+      background: var(--pharmacy-brand-color);
+
+      &:is(:hover, :focus) {
+        background: var(--pharmacy-brand-color-hover);
+        border: 1px solid var(--pharmacy-brand-color);
+      }
+
+      &:active {
+        background: var(--pharmacy-brand-color-active);
+      }
+    }
+
+    .secondary.darkblue {
+      border: 1px solid var(--pharmacy-brand-color);
+      background: transparent;
+      color: var(--pharmacy-brand-color);
+
+      .button-icon path {
+        fill: var(--pharmacy-brand-color);
+      }
+
+      &:is(:hover, :focus) {
+        background: var(--pharmacy-brand-color-hover);
+        border: 1px solid var(--pharmacy-brand-color-hover);
+        color: var(--btn-text-color);
+
+        svg path {
+          fill: var(--btn-icon-fill);
+        }
+      }
+
+      &:active {
+        background: var(--pharmacy-brand-color-active);
+      }
+    }
+
+    .tertiary.darkblue {
+      color: var(--pharmacy-brand-color);
+
+      .button-icon path {
+        fill: var(--pharmacy-brand-color);
+      }
+
+      &:is(:hover, :focus) {
+        color: var(--pharmacy-brand-color-hover);
+        border: solid 1px var(--pharmacy-brand-color-hover);
+
+        svg path {
+          fill: var(--pharmacy-brand-color-hover);
+        }
+      }
+
+      &:active {
+        color: var(--pharmacy-brand-color-active);
+        border: solid 1px var(--pharmacy-brand-color-active);
+
+        svg path {
+          fill: var(--pharmacy-brand-color-active);
+        }
+      }
+    }
+
+    .primary.red {
+      background: var(--btn-red-bg);
+
+      &:is(:hover, :focus) {
+        background: var(--btn-red-bg-hover);
+        border: 1px solid var(--btn-red-border);
+      }
+
+      &:active {
+        background: var(--btn-red-bg-active);
+      }
+    }
+
+    .secondary.red {
+      border: 1px solid var(--btn-red-border);
+      background: transparent;
+      color: var(--btn-red-text);
+
+      .button-icon path {
+        fill: var(--btn-red-text);
+      }
+
+      &:is(:hover, :focus) {
+        background: var(--btn-red-bg-hover);
+        border: 1px solid var(--btn-red-border-hover);
+        color: var(--btn-text-color);
+
+        svg path {
+          fill: var(--btn-icon-fill);
+        }
+      }
+
+      &:active {
+        background: var(--btn-red-bg-active);
+      }
+    }
+
+    .tertiary.red {
+      color: var(--btn-red-text);
+
+      .button-icon path {
+        fill: var(--btn-red-text);
+      }
+
+      &:is(:hover, :focus) {
+        color: var(--btn-red-bg-hover);
+        border: solid 1px var(--btn-red-border-hover);
+
+        svg path {
+          fill: var(--btn-red-bg-hover);
+        }
+      }
+
+      &:active {
+        color: var(--btn-red-bg-active);
+        border: solid 1px var(--btn-red-border-active);
+
+        svg path {
+          fill: var(--btn-red-bg-active);
+        }
+      }
+    }
+
+    .carat {
+      margin-left: var(--space-module-9);
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+      position: absolute;
+      right: 0;
+    }
+
+    .price {
+      background-color: var(--card-price-bg);
+      color: var(--card-price-text);
+      font-weight: var(--font-display-weight-semibold);
+      padding: var(--space-module-5) var(--space-module-8);
+      border-radius: 5px;
+      position: relative;
+      right: 0;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .priceunavailable {
+      text-transform: uppercase;
+      font-weight: var(--font-display-weight-semibold);
+      font-size: var(--font-display-size-100);
+      white-space: nowrap;
+      position: relative;
+      right: 0;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .resultcardwrapper {
+      width: 100%;
+      padding: 0;
+      cursor: pointer;
+      color: var(--card-text-color);
+      text-decoration: none;
+      background-color: transparent;
+      border: none;
+
+      &:hover {
+        color: var(--card-text-color);
+      }
+
+      @media (max-width: 47.99em) {
+        padding: 0;
+      }
+    }
+
+    .resultcardcontainer {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      background-color: var(--card-bg-subtle);
+      box-shadow: none;
+      border-radius: 10px;
+      margin: var(--space-module-5) auto;
+
+      &:hover {
+        border: 1px solid var(--card-hover-border);
+        background-color: var(--card-hover-bg);
+      }
+
+      @media (min-width: 48em) {
+        &:hover .carat {
+          opacity: 100;
+        }
+
+        &:hover .price {
+          right: var(--space-module-11);
+        }
+
+        &:hover .priceunavailable {
+          right: var(--space-module-11);
+        }
+      }
+    }
+
+    .pricecontainer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-left: 36px;
+      position: relative;
+
+      @media (max-width: 47.99em) {
+        margin-left: var(--space-module-5);
+      }
+    }
+  }
+}

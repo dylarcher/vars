@@ -1,0 +1,51 @@
+@layer component {
+  @layer noref {
+    .mapwrapper {
+      --map-overlay-bg-translucent: var(--color-bg-overlay-translucent);
+    }
+  }
+
+  @layer findbestpricetool {
+    .mapwrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      min-height: 400px;
+    }
+
+    .mapwrapper .mapoverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      height: 100%;
+      width: 100%;
+      background-color: var(--map-overlay-bg-translucent);
+    }
+
+    .mapoverlaybuttons {
+      position: absolute;
+      top: 3%;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      justify-items: space-between;
+    }
+
+    .mapoverlayskeleton {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .redosearchonspinner .redosearchonmapspinner.black .spinner-container svg path {
+      fill: var(--color-text-surface-inverse);
+    }
+  }
+}

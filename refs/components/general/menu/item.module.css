@@ -1,0 +1,76 @@
+@layer component {
+  @layer general {
+    .item {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      font: inherit;
+      color: inherit;
+      white-space: nowrap;
+      text-decoration: none;
+
+      &:is(:hover, :focus) {
+        color: var(--color-text-control-subtle-hover);
+        background-color: var(--color-bg-control-subtle-hover);
+        outline: none;
+      }
+    }
+
+    .item:is(button, [type="button"]) {
+      all: noref;
+      box-sizing: border-box;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      white-space: nowrap;
+    }
+
+    .item.high-impact {
+      color: var(--color-text-feedback-error-base);
+
+      &:is(:hover, :focus) {
+        background-color: var(--color-bg-feedback-error-inverse);
+        outline: none;
+      }
+    }
+
+    .item.disabled {
+      color: var(--color-text-action-base-disabled);
+      background-color: transparent;
+    }
+
+    .componentitem {
+      padding: 0.25rem 0.75rem;
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    .componentitem:is(button, [type="button"]) {
+      all: noref;
+      box-sizing: border-box;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      padding: 0.25rem 0.75rem;
+    }
+
+    .componentitem.disabled:hover {
+      cursor: default;
+    }
+
+    .disableditem {
+      color: var(--color-text-action-base-disabled);
+      background-color: transparent;
+      cursor: not-allowed;
+
+      &:is(:hover, :focus) {
+        color: var(--color-text-action-base-disabled);
+        background-color: transparent;
+        outline: none;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

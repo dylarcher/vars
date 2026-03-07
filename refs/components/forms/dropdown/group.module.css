@@ -1,0 +1,10 @@
+@layer component {
+  @layer forms {
+    .group {
+      padding: 0;
+      border-top: solid 1px var(--color-border-surface-base);
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+    }
+  }
+}

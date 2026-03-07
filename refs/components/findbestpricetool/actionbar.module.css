@@ -1,0 +1,37 @@
+@layer component {
+  @layer noref {
+    .actionbarwrapper {
+      --actionbar-bg: var(--color-bg-surface-base);
+      --actionbar-text-color: var(--color-text-surface-base);
+      --actionbar-border-color: var(--color-border-surface-muted);
+    }
+  }
+
+  @layer findbestpricetool {
+    .actionbarwrapper {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      padding: 5px 41px;
+      border-bottom: 1px solid var(--actionbar-border-color);
+      background: var(--actionbar-bg);
+
+      @media (min-width: 20em) and (max-width: 47.99em) {
+        padding: var(--space-module-5) var(--space-module-9);
+      }
+    }
+
+    .actionbar .backbutton {
+      margin-right: var(--space-module-10);
+    }
+
+    .backtextmobile {
+      margin: 0;
+      font-size: var(--font-display-size-500);
+      margin-left: var(--space-module-11);
+      color: var(--actionbar-text-color);
+      font-family: var(--font-display-family-base);
+    }
+  }
+}

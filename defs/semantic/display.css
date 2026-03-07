@@ -1,0 +1,59 @@
+@layer semantic {
+  @layer typeface {
+    :root {
+      --font-display-family-base: var(--font-family-base);
+      --font-display-family-code: var(--font-family-code);
+    }
+  }
+
+  @layer size {
+    :root {
+      --font-display-size-50: var(--font-size-50);
+      --font-display-size-100: var(--font-size-100);
+      --font-display-size-125: var(--font-size-125);
+      --font-display-size-200: var(--font-size-200);
+      --font-display-size-300: var(--font-size-300);
+      --font-display-size-400: var(--font-size-400);
+      --font-display-size-500: var(--font-size-500);
+      --font-display-size-600: var(--font-size-600);
+      --font-display-size-700: var(--font-size-700);
+      --font-display-size-800: var(--font-size-800);
+      --font-display-size-900: var(--font-size-900);
+    }
+  }
+
+  @layer track {
+    :root {
+      --font-display-track-50: var(--font-track-50);
+      --font-display-track-100: var(--font-track-100);
+      --font-display-track-200: var(--font-track-200);
+      --font-display-track-300: var(--font-track-300);
+      --font-display-track-400: var(--font-track-400);
+      --font-display-track-500: var(--font-track-500);
+      --font-display-track-600: var(--font-track-600);
+      --font-display-track-700: var(--font-track-700);
+      --font-display-track-800: var(--font-track-800);
+    }
+  }
+
+  @layer gaps {
+    :root {
+      --font-display-gaps-50: var(--font-gaps-50);
+      --font-display-gaps-100: var(--font-gaps-100);
+    }
+  }
+
+  @layer weight {
+    :root {
+      --font-display-weight-regular: var(--font-weight-regular);
+      --font-display-weight-semibold: var(--font-weight-semibold);
+      --font-display-weight-bold: var(--font-weight-bold);
+
+      /**
+       * TODO: Use in conjunction w/ font-style:italic
+       * Technically, "italic" is a style (not weight)
+       */
+      --font-weight-400-italic: var(--font-weight-italic);
+    }
+  }
+}

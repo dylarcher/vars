@@ -1,0 +1,33 @@
+@layer component {
+  @layer general {
+    .pager {
+      padding: 0.5rem;
+    }
+
+    .pagercontent {
+      display: flex;
+      flex-direction: row;
+
+      @media screen and (max-width: 800px) {
+        flex-direction: column;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      display: block;
+      cursor: text;
+      margin: -1px 0 0 -1px;
+      padding: 0;
+      width: 1px;
+      height: 1px;
+      font-weight: var(--font-display-weight-regular);
+      font-size: var(--font-display-size-300);
+      line-height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      border: none;
+      outline: none;
+    }
+  }
+}

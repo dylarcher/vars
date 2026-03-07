@@ -1,0 +1,16 @@
+@layer component {
+  @layer forms {
+    .label {
+      display: inline-block;
+      max-height: max-content;
+
+      > label {
+        display: inline-block;
+
+        &:focus {
+          outline: none;
+        }
+      }
+    }
+  }
+}

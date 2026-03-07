@@ -1,0 +1,9 @@
+@layer component {
+  @layer typography {
+    .regular {
+      font-weight: var(--font-display-weight-regular);
+      font-style: normal;
+      text-decoration: none;
+    }
+  }
+}

@@ -1,0 +1,41 @@
+@layer primitive {
+  @layer radius {
+    :root {
+      --radius-1: 3px;
+      --radius-2: 4px;
+      --radius-3: 8px;
+      --radius-4: 100px;
+    }
+  }
+
+  @layer spacing {
+    :root {
+      --space-: 0px;
+      --space-1: 1px;
+      --space-2: 2px;
+      --space-3: 4px;
+      --space-4: 6px;
+      --space-5: 8px;
+      --space-6: 9px;
+      --space-7: 11px;
+      --space-8: 12px;
+      --space-9: 16px;
+      --space-10: 20px;
+      --space-11: 24px;
+      --space-12: 30px;
+      --space-13: 32px;
+      --space-14: 40px;
+    }
+  }
+
+  @layer depth {
+    :root {
+      --z-base: 0;
+      --z-dropdown: 100;
+      --z-sticky: 200;
+      --z-overlay: 300;
+      --z-modal: 400;
+      --z-toast: 500;
+    }
+  }
+}

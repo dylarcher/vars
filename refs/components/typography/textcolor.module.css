@@ -1,0 +1,7 @@
+@layer component {
+  @layer typography {
+    .textcolor {
+      color: var(--color-text-surface-base);
+    }
+  }
+}

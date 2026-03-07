@@ -1,0 +1,453 @@
+@layer component {
+  @layer forms {
+    .submitplaceholder {
+      --_submit-icon-primary-transparent-hover: var(--color-bg-control-selected-hover);
+      --_submit-icon-primary-transparent-active: var(--color-bg-feedback-informational-base);
+      --_submit-icon-text-hover: var(--color-text-control-subtle-hover);
+      --_submit-icon-destructive-transparent-hover: var(--color-icon-feedback-error-base);
+      --_submit-icon-destructive-transparent-active: var(--color-border-feedback-error-base);
+      --_submit-icon-positive-transparent-idle: var(--color-icon-feedback-success-base);
+      --_submit-icon-positive-transparent-active: var(--color-icon-feedback-success-base);
+    }
+
+    .submitplaceholder.primary
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.primary.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.primary:hover
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.primary:hover.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--_submit-icon-primary-transparent-hover);
+    }
+
+    .submitplaceholder.primary:focus
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.primary:focus.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--_submit-icon-primary-transparent-hover);
+    }
+
+    .submitplaceholder.primary:active
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.primary:active.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--_submit-icon-primary-transparent-active);
+    }
+
+    .submitplaceholder.secondary
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.secondary.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.secondary:hover
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.secondary:hover.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.secondary:focus
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.secondary:focus.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.secondary:active
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.secondary:active.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.text
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.text.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.text:hover
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--_submit-icon-text-hover);
+    }
+
+    .submitplaceholder.text:hover.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--_submit-icon-text-hover);
+    }
+
+    .submitplaceholder.text:focus
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.text:focus.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.text:active
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.text:active.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-secondary-idle);
+    }
+
+    .submitplaceholder.destructive
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.destructive.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-feedback-error-base);
+    }
+
+    .submitplaceholder.destructive:hover
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.destructive:hover.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--_submit-icon-destructive-transparent-hover);
+    }
+
+    .submitplaceholder.destructive:focus
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.destructive:focus.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--_submit-icon-destructive-transparent-hover);
+    }
+
+    .submitplaceholder.destructive:active
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.destructive:active.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--_submit-icon-destructive-transparent-active);
+    }
+
+    .submitplaceholder.positive
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.positive.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--_submit-icon-positive-transparent-idle);
+    }
+
+    .submitplaceholder.positive:hover
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.positive:hover.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-feedback-success-base);
+    }
+
+    .submitplaceholder.positive:focus
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.positive:focus.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-feedback-success-base);
+    }
+
+    .submitplaceholder.positive:active
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--color-icon-action-primary-idle);
+    }
+
+    .submitplaceholder.positive:active.transparent
+      > .body
+      > .shelf
+      > .semibold
+      > .shelf
+      > .spinner
+      > .spinner-container
+      :is(path, circle, g) {
+      fill: var(--_submit-icon-positive-transparent-active);
+    }
+  }
+}

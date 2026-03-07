@@ -1,0 +1,17 @@
+@layer semantic {
+  @layer placeholder {
+    :root {
+      --color-utility-placeholder-bg: var(--color-purple-100);
+      --color-utility-placeholder-border: var(--color-purple-500);
+      --color-utility-placeholder-text: var(--color-purple-500);
+    }
+  }
+
+  @layer sections {
+    :root {
+      --color-utility-sections-modules: var(--color-dark-grey-200);
+      --color-utility-sections-flow: var(--color-dark-grey-400);
+      --color-utility-sections-prototype: var(--color-turquoise-200);
+    }
+  }
+}

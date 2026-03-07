@@ -1,0 +1,7 @@
+@layer component {
+  @layer typography {
+    .italic {
+      font-style: italic;
+    }
+  }
+}

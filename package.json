@@ -1,0 +1,17 @@
+{
+  "description": "Static scoped CSS modules w/tokens refs",
+  "devDependencies": {
+    "browser-sync": "3.0.4",
+    "vitest": "catalog:"
+  },
+  "name": "@ws/vars",
+  "private": true,
+  "scripts": {
+    "print": "node tools/launch.js list",
+    "start": "node tools/launch.js start",
+    "stats": "node tools/launch.js stats",
+    "test": "bunx vitest run"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

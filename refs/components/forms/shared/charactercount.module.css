@@ -1,0 +1,9 @@
+@layer component {
+  @layer forms {
+    .charactercount {
+      display: inline-block;
+      max-height: max-content;
+      color: var(--color-text-control-instructions);
+    }
+  }
+}

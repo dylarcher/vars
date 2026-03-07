@@ -1,0 +1,36 @@
+@layer component {
+  @layer general {
+    .menucontainer {
+      all: noref;
+      overflow: hidden;
+      height: 0;
+      min-width: 12.5rem;
+      width: fit-content;
+      position: absolute;
+    }
+
+    .menu {
+      --bg-color: var(--color-bg-surface-base);
+      --border-color: var(--color-border-surface-inverse);
+
+      background-color: var(--bg-color);
+      border: solid 1px var(--border-color);
+      box-shadow: 0 0.25rem 1rem var(--color-bg-overlay-light);
+      border-radius: var(--radius-module-1);
+      padding: 0.25rem 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      margin: 0.25rem 0;
+      max-height: 100%;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    .menu .body {
+      display: contents;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+@layer component {
+  @layer forms {
+    .multiselectdropdown > .badge-container {
+      max-width: 100%;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding-top: 0.25rem;
+    }
+
+    .multiselectdropdown.readonly > .badge-container > .badge {
+      border-color: transparent;
+    }
+
+    .multiselectdropdown.readonly > .clear-container > .clear-button {
+      color: var(--color-text-control-affix);
+      cursor: default;
+
+      &:is(:hover, :focus) {
+        color: var(--color-text-control-affix);
+        cursor: default;
+      }
+    }
+
+    .placeholdermultiselectdropdown .react-loading-skeleton {
+      line-height: inherit;
+      padding: calc(0.5rem + 1px);
+    }
+  }
+}

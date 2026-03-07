@@ -1,0 +1,48 @@
+@layer component {
+  @layer noref {
+    .backbutton {
+      --backbutton-text-color: var(--color-text-surface-base);
+      --backbutton-icon-fill: var(--color-icon-surface-base);
+      --backbutton-border-hover: var(--color-border-surface-strong);
+    }
+  }
+
+  @layer findbestpricetool {
+    .backbutton {
+      color: var(--backbutton-text-color);
+
+      svg path {
+        fill: var(--backbutton-icon-fill);
+      }
+
+      &:hover {
+        border-color: var(--backbutton-border-hover);
+      }
+
+      @media (max-width: 47.99em) {
+        left: -10px;
+        font-size: 0;
+        border: none;
+
+        svg path {
+          fill: var(--backbutton-icon-fill);
+        }
+      }
+    }
+
+    .backbuttonmobileicon {
+      display: none;
+
+      @media (max-width: 47.99em) {
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .backbuttondesktopicon {
+      @media (max-width: 47.99em) {
+        display: none;
+      }
+    }
+  }
+}

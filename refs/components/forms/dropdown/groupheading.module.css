@@ -1,0 +1,13 @@
+@layer component {
+  @layer forms {
+    .groupheading {
+      display: block;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      margin: 0;
+      letter-spacing: var(--font-display-gaps-50);
+      cursor: default;
+      white-space: nowrap;
+    }
+  }
+}

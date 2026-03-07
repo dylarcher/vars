@@ -1,0 +1,10 @@
+@layer component {
+  @layer forms {
+    .placeholder {
+      color: var(--color-text-control-placeholder);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
