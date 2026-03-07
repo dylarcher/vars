@@ -28,7 +28,6 @@
 
   @layer disabled {
     :root {
-      --disabled-opacity: var(--opacity-disabled);
       --disabled-cursor: not-allowed;
     }
   }

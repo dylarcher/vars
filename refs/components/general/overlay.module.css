@@ -1,4 +1,12 @@
 @layer component {
+  @layer noref {
+    .overlaycontainer {
+      --overlay-z-index: var(--z-index-critical);
+      --overlay-inset-top: 3.5rem;
+      --overlay-inset-inline: 1rem;
+    }
+  }
+
   @layer general {
     .overlay {
       pointer-events: none;
@@ -13,7 +21,7 @@
 
     .overlaycontainer {
       position: fixed;
-      z-index: 999999999;
+      z-index: var(--overlay-z-index);
       top: 0;
       left: 0;
       width: 100%;
@@ -24,10 +32,10 @@
 
     .overlaycontainercontent {
       position: absolute;
-      top: 3.5rem;
-      left: 1rem;
-      width: calc(100% - 2rem);
-      height: calc(100% - 4rem);
+      top: var(--overlay-inset-top);
+      left: var(--overlay-inset-inline);
+      width: calc(100% - var(--overlay-inset-inline) * 2);
+      height: calc(100% - var(--overlay-inset-top) - var(--overlay-inset-inline));
       max-height: 100%;
     }
 

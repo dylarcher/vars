@@ -1,7 +1,13 @@
 @layer component {
+  @layer noref {
+    textarea.stylednativeinput {
+      --textarea-input-padding: var(--space-module-5);
+    }
+  }
+
   @layer forms {
     textarea.stylednativeinput {
-      padding: 0.5rem;
+      padding: var(--textarea-input-padding);
       resize: none;
       grid-area: 1 / 1 / 2 / 2;
       min-height: 100%;

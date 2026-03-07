@@ -1,0 +1,21 @@
+@layer semantic {
+  @layer unset {
+    :root {
+      /* spacing */
+      --space-module-0: var(--space-0);
+
+      /* radius */
+      --radius-module-5: var(--radius-5);
+      --radius-module-6: var(--radius-6);
+      --radius-module-7: var(--radius-7);
+      --radius-module-8: var(--radius-8);
+      --radius-module-circle: var(--radius-circle);
+
+      /* depth */
+      --z-index-critical: var(--z-critical);
+
+      /* elevation */
+      --shadow-surface-dropdown: 0 0.25rem 1rem var(--color-bg-overlay-light);
+    }
+  }
+}

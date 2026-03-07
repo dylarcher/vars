@@ -1,31 +1,43 @@
 @layer component {
+  @layer noref {
+    .modal {
+      --modal-shadow: var(--shadow-surface-modal);
+      --modal-backdrop-duration: var(--duration-module-normal);
+      --modal-padding-block: var(--space-module-12);
+      --modal-padding-inline: var(--space-module-12);
+      --modal-narrow: 27.5rem;
+      --modal-wide: 30rem;
+      --modal-shadow-height: 16px;
+    }
+  }
+
   @layer general {
     .modal {
       --bg-color: var(--color-bg-surface-base);
 
       box-sizing: border-box;
-      padding: 1.5rem 0;
+      padding: var(--modal-padding-block) 0;
       border: none;
-      box-shadow: 0 0.25rem 1rem var(--color-bg-overlay-light);
+      box-shadow: var(--modal-shadow);
       border-radius: var(--radius-module-1);
       overflow: visible;
       display: flex;
 
       &::backdrop {
         background-color: var(--color-bg-overlay-heavy);
-        transition: opacity linear 0.3s;
+        transition: opacity linear var(--modal-backdrop-duration);
         opacity: 0;
       }
     }
 
     .modal.narrow {
-      min-width: 27.5rem;
-      max-width: 27.5rem;
+      min-width: var(--modal-narrow);
+      max-width: var(--modal-narrow);
     }
 
     .modal.wide {
-      min-width: 30rem;
-      max-width: 30rem;
+      min-width: var(--modal-wide);
+      max-width: var(--modal-wide);
     }
 
     .modal.entering::backdrop {
@@ -41,46 +53,46 @@
       max-height: 65vh;
     }
 
-    .modal .contentroot > .header-container > .header,
-    .modal .contentroot > .content-container > .footer-container > .footer,
-    .modal .contentroot > .content-container > .content {
-      padding: 0 1.5rem;
+    .modal .contentroot>.header-container>.header,
+    .modal .contentroot>.content-container>.footer-container>.footer,
+    .modal .contentroot>.content-container>.content {
+      padding: 0 var(--modal-padding-inline);
       word-break: break-word;
     }
 
-    .modal .contentroot > .header-container {
+    .modal .contentroot>.header-container {
       position: relative;
     }
 
-    .modal .contentroot > .header-container > .shadow {
+    .modal .contentroot>.header-container>.shadow {
       position: absolute;
-      bottom: -1.5rem;
+      bottom: calc(-1 * var(--modal-padding-block));
       width: 100%;
-      height: 16px;
+      height: var(--modal-shadow-height);
       translate: 0 100%;
       background: linear-gradient(to bottom, var(--color-bg-overlay-light), transparent);
       pointer-events: none;
       display: none;
     }
 
-    .modal .contentroot > .header-container > .shadow.visible {
+    .modal .contentroot>.header-container>.shadow.visible {
       display: block;
     }
 
-    .modal .contentroot > .content-container {
+    .modal .contentroot>.content-container {
       flex: 1;
       min-height: 0;
     }
 
-    .modal .contentroot > .content-container > .footer-container {
+    .modal .contentroot>.content-container>.footer-container {
       position: relative;
     }
 
-    .modal .contentroot > .content-container > .footer-container > .shadow {
+    .modal .contentroot>.content-container>.footer-container>.shadow {
       position: absolute;
-      top: -1.5rem;
+      top: calc(-1 * var(--modal-padding-block));
       width: 100%;
-      height: 16px;
+      height: var(--modal-shadow-height);
       flex-shrink: 0;
       translate: 0 -100%;
       background: linear-gradient(to top, var(--color-bg-overlay-light), transparent);
@@ -88,11 +100,11 @@
       display: none;
     }
 
-    .modal .contentroot > .content-container > .footer-container > .shadow.visible {
+    .modal .contentroot>.content-container>.footer-container>.shadow.visible {
       display: block;
     }
 
-    .modal .contentroot > .content-container > .content {
+    .modal .contentroot>.content-container>.content {
       flex: 1;
       flex-shrink: 0;
       overflow-y: auto;

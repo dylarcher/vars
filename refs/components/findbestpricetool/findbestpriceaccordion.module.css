@@ -3,6 +3,8 @@
     .findbestpriceaccordion {
       --accordion-bg: var(--color-bg-surface-base);
       --accordion-text-color: var(--color-text-surface-base);
+      --accordion-radius: var(--radius-module-6);
+      --accordion-shadow: var(--shadow-surface-raised);
     }
   }
 
@@ -10,8 +12,8 @@
     .findbestpriceaccordion {
       margin: var(--space-module-5) 0;
       background-color: var(--accordion-bg);
-      border-radius: 10px;
-      box-shadow: 0 4px 16px var(--color-bg-overlay-light);
+      border-radius: var(--accordion-radius);
+      box-shadow: var(--accordion-shadow);
       overflow: hidden;
     }
 

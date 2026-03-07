@@ -1,3 +1,10 @@
+@import "./shared/charactercount.module.css" layer(forms);
+@import "./shared/error.module.css" layer(forms);
+@import "./shared/grouplayoutwrapper.module.css" layer(forms);
+@import "./shared/inputcontainer.module.css" layer(forms);
+@import "./shared/instructions.module.css" layer(forms);
+@import "./shared/label.module.css" layer(forms);
+
 @layer component {
   @layer forms {
     .form {

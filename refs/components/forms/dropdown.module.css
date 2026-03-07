@@ -1,3 +1,13 @@
+@import "./dropdown/control.module.css" layer(forms);
+@import "./dropdown/group.module.css" layer(forms);
+@import "./dropdown/groupheading.module.css" layer(forms);
+@import "./dropdown/menu.module.css" layer(forms);
+@import "./dropdown/menulist.module.css" layer(forms);
+@import "./dropdown/option.module.css" layer(forms);
+@import "./dropdown/placeholder.module.css" layer(forms);
+@import "./dropdown/singlevalue.module.css" layer(forms);
+@import "./dropdown/valuecontainer.module.css" layer(forms);
+
 @layer component {
   @layer forms {
     .placeholderdropdown .react-loading-skeleton {

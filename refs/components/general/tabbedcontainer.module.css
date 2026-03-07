@@ -1,4 +1,11 @@
 @layer component {
+  @layer noref {
+    .tabpanel {
+      --tabpanel-radius: var(--radius-module-1);
+      --tabpanel-padding: var(--space-module-12);
+    }
+  }
+
   @layer general {
     .tabbedcontainer {
       display: flex;
@@ -7,26 +14,26 @@
 
     .tabpanel {
       flex: 1;
-      border-bottom-left-radius: 0.25rem;
-      border-bottom-right-radius: 0.25rem;
+      border-bottom-left-radius: var(--tabpanel-radius);
+      border-bottom-right-radius: var(--tabpanel-radius);
       background-color: var(--color-bg-surface-base);
-      padding: 1.5rem;
+      padding: var(--tabpanel-padding);
       box-shadow: none;
       overflow: auto;
       display: flex;
       flex-direction: column;
     }
 
-    .tabpanel > .tab-panel-content {
+    .tabpanel>.tab-panel-content {
       flex: 1;
     }
 
-    .tabpanel > .tab-panel-content.hidden {
+    .tabpanel>.tab-panel-content.hidden {
       overflow: hidden;
       height: 0;
     }
 
-    .tabpanel > .tab-panel-content > .body {
+    .tabpanel>.tab-panel-content>.body {
       display: contents;
     }
   }

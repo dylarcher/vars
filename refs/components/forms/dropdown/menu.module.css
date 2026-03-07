@@ -1,4 +1,12 @@
 @layer component {
+  @layer noref {
+    .menu {
+      --dropdown-menu-shadow: var(--shadow-surface-dropdown);
+      --dropdown-menu-radius: var(--radius-module-1);
+      --dropdown-menu-margin: var(--space-module-3);
+    }
+  }
+
   @layer forms {
     .menucontainer {
       overflow: hidden;
@@ -10,10 +18,10 @@
     .menu {
       background-color: var(--color-bg-surface-base);
       border: solid 1px var(--color-border-surface-inverse);
-      box-shadow: 0 0.25rem 1rem var(--color-bg-overlay-light);
-      border-radius: 0.25rem;
-      margin-top: 0.25rem;
-      margin-bottom: 0.25rem;
+      box-shadow: var(--dropdown-menu-shadow);
+      border-radius: var(--dropdown-menu-radius);
+      margin-top: var(--dropdown-menu-margin);
+      margin-bottom: var(--dropdown-menu-margin);
       overflow: hidden;
     }
   }

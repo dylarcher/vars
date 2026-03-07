@@ -59,6 +59,11 @@
       --card-hover-border: var(--color-border-control-default-dragging);
       --card-hover-bg: var(--color-bg-control-subtle-hover);
       --card-price-bg: var(--color-bg-action-primary-idle);
+      --card-radius: var(--radius-module-6);
+      --card-price-radius: var(--radius-module-5);
+      --card-transition-duration: var(--duration-module-normal);
+      --card-transition-easing: var(--ease-module-in-out);
+      --card-price-margin: 36px;
     }
   }
 
@@ -98,21 +103,18 @@
     }
 
     .button.medium {
-      padding: var(--space-module-8) var(--space-module-9) var(--space-module-8)
-        var(--space-module-9);
+      padding: var(--space-module-8) var(--space-module-9) var(--space-module-8) var(--space-module-9);
       min-height: 48px;
     }
 
     .button.small {
-      padding: var(--space-module-5) var(--space-module-8) var(--space-module-5)
-        var(--space-module-8);
+      padding: var(--space-module-5) var(--space-module-8) var(--space-module-5) var(--space-module-8);
       min-height: 40px;
     }
 
     .button.xsmall {
       font-size: var(--font-display-size-100);
-      padding: var(--space-module-5) var(--space-module-8) var(--space-module-5)
-        var(--space-module-8);
+      padding: var(--space-module-5) var(--space-module-8) var(--space-module-5) var(--space-module-8);
       height: 32px;
       min-height: 32px;
     }
@@ -518,7 +520,7 @@
     .carat {
       margin-left: var(--space-module-9);
       opacity: 0;
-      transition: opacity 0.3s ease-in-out;
+      transition: opacity var(--card-transition-duration) var(--card-transition-easing);
       position: absolute;
       right: 0;
     }
@@ -528,10 +530,10 @@
       color: var(--card-price-text);
       font-weight: var(--font-display-weight-semibold);
       padding: var(--space-module-5) var(--space-module-8);
-      border-radius: 5px;
+      border-radius: var(--card-price-radius);
       position: relative;
       right: 0;
-      transition: all 0.3s ease-in-out;
+      transition: all var(--card-transition-duration) var(--card-transition-easing);
     }
 
     .priceunavailable {
@@ -541,7 +543,7 @@
       white-space: nowrap;
       position: relative;
       right: 0;
-      transition: all 0.3s ease-in-out;
+      transition: all var(--card-transition-duration) var(--card-transition-easing);
     }
 
     .resultcardwrapper {
@@ -568,7 +570,7 @@
       justify-content: space-between;
       background-color: var(--card-bg-subtle);
       box-shadow: none;
-      border-radius: 10px;
+      border-radius: var(--card-radius);
       margin: var(--space-module-5) auto;
 
       &:hover {
@@ -595,7 +597,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      margin-left: 36px;
+      margin-left: var(--card-price-margin);
       position: relative;
 
       @media (max-width: 47.99em) {

@@ -49,11 +49,7 @@
       --font-display-weight-semibold: var(--font-weight-semibold);
       --font-display-weight-bold: var(--font-weight-bold);
 
-      /**
-       * TODO: Use in conjunction w/ font-style:italic
-       * Technically, "italic" is a style (not weight)
-       */
-      --font-weight-400-italic: var(--font-weight-italic);
+      --font-display-weight-italic: var(--font-weight-italic);
     }
   }
 }

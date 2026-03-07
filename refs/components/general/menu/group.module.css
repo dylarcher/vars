@@ -4,7 +4,7 @@
       font-weight: var(--font-display-weight-semibold);
     }
 
-    .group > .header {
+    .group>.header {
       display: block;
       text-transform: uppercase;
       padding: 0.25rem 0.75rem;

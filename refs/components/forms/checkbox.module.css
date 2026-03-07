@@ -1,4 +1,14 @@
 @layer component {
+  @layer noref {
+    .check {
+      --checkbox-size: 1.125rem;
+      --checkbox-margin-right: var(--space-module-5);
+      --checkbox-radius: 0.188rem;
+      --checkbox-transition-duration: var(--duration-module-fast);
+      --checkbox-transition-easing: var(--ease-module-default);
+    }
+  }
+
   @layer forms {
     :where(.checkbox, .checkboxplaceholder, .sharedcheckboxplaceholder) {
       min-width: fit-content;
@@ -11,15 +21,15 @@
 
       display: block;
       position: relative;
-      width: 1.125rem;
-      height: 1.125rem;
-      min-width: 1.125rem;
-      min-height: 1.125rem;
-      margin-right: 0.5rem;
+      width: var(--checkbox-size);
+      height: var(--checkbox-size);
+      min-width: var(--checkbox-size);
+      min-height: var(--checkbox-size);
+      margin-right: var(--checkbox-margin-right);
       overflow: hidden;
-      border-radius: 0.188rem;
+      border-radius: var(--checkbox-radius);
 
-      > .input {
+      >.input {
         position: absolute;
         top: 50%;
         left: 50%;
@@ -29,7 +39,7 @@
         cursor: pointer;
       }
 
-      > .check-container {
+      >.check-container {
         position: absolute;
         display: block;
         top: 0;
@@ -38,14 +48,14 @@
         height: 100%;
         border-width: 1px;
         border-style: solid;
-        transition: border-color ease 0.2s;
+        transition: border-color var(--checkbox-transition-easing) var(--checkbox-transition-duration);
         overflow: hidden;
-        border-radius: 0.188rem;
+        border-radius: var(--checkbox-radius);
         z-index: var(--z-index-base);
         background-color: var(--control-bg);
         border-color: var(--control-border);
 
-        > .icon {
+        >.icon {
           position: absolute;
           top: 50%;
           left: 50%;
@@ -58,43 +68,43 @@
       }
     }
 
-    .sharedcheckboxplaceholder > .label {
+    .sharedcheckboxplaceholder>.label {
       visibility: hidden;
     }
 
-    .sharedcheckboxplaceholder > .shelf > .check {
+    .sharedcheckboxplaceholder>.shelf>.check {
       padding: calc(0.5rem + 2px) 0;
       line-height: 1.125rem;
     }
 
-    .sharedcheckboxplaceholder > .shelf > .check .react-loading-skeleton {
+    .sharedcheckboxplaceholder>.shelf>.check .react-loading-skeleton {
       border-radius: 0.188rem;
       min-width: 1.125rem;
       max-width: 1.125rem;
       line-height: inherit;
     }
 
-    .sharedcheckboxplaceholder > .shelf > .label {
+    .sharedcheckboxplaceholder>.shelf>.label {
       flex: 1;
       padding: calc(0.5rem + 2px) 0;
       line-height: 1.125rem;
     }
 
-    .sharedcheckboxplaceholder > .shelf > .label .react-loading-skeleton {
+    .sharedcheckboxplaceholder>.shelf>.label .react-loading-skeleton {
       max-width: 200px;
       line-height: inherit;
     }
 
-    .sharedcheckbox > .shelf > .check {
+    .sharedcheckbox>.shelf>.check {
       margin-top: calc(0.5rem + 2px);
     }
 
-    .sharedcheckbox > .shelf > .label {
+    .sharedcheckbox>.shelf>.label {
       display: block;
       line-height: 1.125rem;
       color: var(--color-text-control-label-idle);
 
-      > label {
+      >label {
         cursor: pointer;
         padding: calc(0.4375rem + 2px) 0;
         padding-left: 1.625rem;
@@ -102,64 +112,64 @@
       }
     }
 
-    .sharedcheckbox.unpadded > .shelf > .check {
+    .sharedcheckbox.unpadded>.shelf>.check {
       margin-top: 0;
     }
 
-    .sharedcheckbox.unpadded > .shelf > .label > label {
+    .sharedcheckbox.unpadded>.shelf>.label>label {
       padding: 0;
       padding-left: 1.625rem;
       margin-left: -1.125rem;
     }
 
-    .sharedcheckbox.invalid > .shelf > .label {
+    .sharedcheckbox.invalid>.shelf>.label {
       color: var(--color-text-control-label-idle);
     }
 
-    .sharedcheckbox.readonly > .shelf > .label {
+    .sharedcheckbox.readonly>.shelf>.label {
       color: var(--color-text-control-label-idle);
     }
 
-    .sharedcheckbox.disabled > .shelf > .label {
+    .sharedcheckbox.disabled>.shelf>.label {
       color: var(--color-text-control-label-disabled);
     }
 
-    .sharedcheckbox:is(.readonly, .disabled) > .shelf > .label > label {
+    .sharedcheckbox:is(.readonly, .disabled)>.shelf>.label>label {
       cursor: default;
     }
 
-    .check > .check-container > .icon > .icon-container :is(path, circle, g) {
+    .check>.check-container>.icon>.icon-container :is(path, circle, g) {
       fill: var(--control-icon);
     }
 
-    .check.invalid > .check-container {
+    .check.invalid>.check-container {
       background-color: var(--color-bg-control-default-invalid);
       border-color: var(--color-border-control-default-critical-idle);
     }
 
-    .check.invalid > .check-container > .icon > .icon-container :is(path, circle, g) {
+    .check.invalid>.check-container>.icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-strong);
     }
 
-    .check.readonly > .check-container {
+    .check.readonly>.check-container {
       background-color: var(--color-bg-control-default-readonly);
       border-color: var(--color-border-control-default-readonly);
     }
 
-    .check.readonly > .check-container > .icon > .icon-container :is(path, circle, g) {
+    .check.readonly>.check-container>.icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-selected-readonly);
     }
 
-    .check.disabled > .check-container {
+    .check.disabled>.check-container {
       background-color: var(--color-bg-control-default-disabled);
       border-color: transparent;
     }
 
-    .check.disabled > .check-container > .icon > .icon-container :is(path, circle, g) {
+    .check.disabled>.check-container>.icon>.icon-container :is(path, circle, g) {
       fill: transparent;
     }
 
-    .check:is(.readonly, .disabled) > .input {
+    .check:is(.readonly, .disabled)>.input {
       cursor: default;
     }
 
@@ -167,31 +177,23 @@
       &:focus-within {
         box-shadow: 0 0 4px var(--focus-ring-color);
 
-        > .check-container {
+        >.check-container {
           border-color: var(--color-border-control-default-focus);
           background-color: var(--color-bg-control-default-focus);
         }
       }
 
-      &:is(:hover, .hover) > .check-container {
+      &:is(:hover, .hover)>.check-container {
         border-color: var(--color-border-control-default-hover);
         background-color: var(--color-bg-control-default-hover);
       }
     }
 
-    .check:not(.disabled):not(.readonly):focus-within
-      > .check-container
-      > .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .check:not(.disabled):not(.readonly):focus-within>.check-container>.icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-strong);
     }
 
-    .check:not(.disabled):not(.readonly):is(:hover, .hover)
-      > .check-container
-      > .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .check:not(.disabled):not(.readonly):is(:hover, .hover)>.check-container>.icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-selected-idle);
     }
 
@@ -200,7 +202,7 @@
         border-color ease 0.2s,
         background-color ease 0.2s;
 
-      > .check-container {
+      >.check-container {
         border-color: var(--color-border-action-secondary-idle);
         background-color: var(--color-bg-control-selected-idle);
       }
@@ -208,52 +210,36 @@
       &:focus-within {
         box-shadow: 0 0 4px var(--focus-ring-color);
 
-        > .check-container {
+        >.check-container {
           border-color: var(--color-border-control-default-focus);
           background-color: var(--color-bg-control-selected-hover);
         }
       }
 
-      &:is(:hover, .hover) > .check-container {
+      &:is(:hover, .hover)>.check-container {
         border-color: var(--color-bg-control-selected-hover);
         background-color: var(--color-bg-control-selected-hover);
       }
 
-      &:active > .check-container {
+      &:active>.check-container {
         border-color: var(--color-bg-feedback-informational-base);
         background-color: var(--color-bg-feedback-informational-base);
       }
     }
 
-    .check:not(.disabled):not(.readonly):is(.checked, .indeterminate)
-      > .check-container
-      > .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .check:not(.disabled):not(.readonly):is(.checked, .indeterminate)>.check-container>.icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-selected-idle);
     }
 
-    .check:not(.disabled):not(.readonly):is(.checked, .indeterminate):focus-within
-      > .check-container
-      > .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .check:not(.disabled):not(.readonly):is(.checked, .indeterminate):focus-within>.check-container>.icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-selected-idle);
     }
 
-    .check:not(.disabled):not(.readonly):is(.checked, .indeterminate):is(:hover, .hover)
-      > .check-container
-      > .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .check:not(.disabled):not(.readonly):is(.checked, .indeterminate):is(:hover, .hover)>.check-container>.icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-selected-hover);
     }
 
-    .check:not(.disabled):not(.readonly):is(.checked, .indeterminate):active
-      > .check-container
-      > .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .check:not(.disabled):not(.readonly):is(.checked, .indeterminate):active>.check-container>.icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-selected-idle);
     }
   }

@@ -1,33 +1,45 @@
 @layer component {
+  @layer noref {
+    .grid {
+      --grid-column-gap: var(--space-module-9);
+      --grid-row-gap-none: var(--space-module-0);
+      --grid-row-gap-mini: var(--space-module-3);
+      --grid-row-gap-small: var(--space-module-5);
+      --grid-row-gap-medium: var(--space-module-9);
+      --grid-row-gap-medium-large: var(--space-module-11);
+      --grid-row-gap-large: var(--space-module-13);
+    }
+  }
+
   @layer layout {
     .grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(auto, 1fr));
-      column-gap: 1rem;
+      column-gap: var(--grid-column-gap);
     }
 
     .grid.space-none {
-      row-gap: 0rem;
+      row-gap: var(--grid-row-gap-none);
     }
 
     .grid.space-mini {
-      row-gap: 0.25rem;
+      row-gap: var(--grid-row-gap-mini);
     }
 
     .grid.space-small {
-      row-gap: 0.5rem;
+      row-gap: var(--grid-row-gap-small);
     }
 
     .grid.space-medium {
-      row-gap: 1rem;
+      row-gap: var(--grid-row-gap-medium);
     }
 
     .grid.space-medium-large {
-      row-gap: 1.5rem;
+      row-gap: var(--grid-row-gap-medium-large);
     }
 
     .grid.space-large {
-      row-gap: 2rem;
+      row-gap: var(--grid-row-gap-large);
     }
 
     .cell {

@@ -1,10 +1,22 @@
+@import "./menu/group.module.css" layer(general);
+@import "./menu/item.module.css" layer(general);
+
 @layer component {
+  @layer noref {
+    .menu {
+      --menu-shadow: var(--shadow-surface-dropdown);
+      --menu-padding-block: var(--space-module-3);
+      --menu-margin-block: var(--space-module-3);
+      --menu-min-width: 12.5rem;
+    }
+  }
+
   @layer general {
     .menucontainer {
-      all: noref;
+      all: unset;
       overflow: hidden;
       height: 0;
-      min-width: 12.5rem;
+      min-width: var(--menu-min-width);
       width: fit-content;
       position: absolute;
     }
@@ -15,12 +27,12 @@
 
       background-color: var(--bg-color);
       border: solid 1px var(--border-color);
-      box-shadow: 0 0.25rem 1rem var(--color-bg-overlay-light);
+      box-shadow: var(--menu-shadow);
       border-radius: var(--radius-module-1);
-      padding: 0.25rem 0;
+      padding: var(--menu-padding-block) 0;
       overflow-x: hidden;
       overflow-y: auto;
-      margin: 0.25rem 0;
+      margin: var(--menu-margin-block) 0;
       max-height: 100%;
       box-sizing: border-box;
 

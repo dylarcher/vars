@@ -1,5 +1,14 @@
 @layer component {
+  @layer noref {
+    .styledautosizer {
+      --textarea-padding: var(--space-module-5);
+      --textarea-transition-duration: var(--duration-module-fast);
+      --textarea-radius: var(--radius-module-1);
+    }
+  }
+
   @layer forms {
+
     /* hidden mirror element for auto-height calculation */
     .styledautosizer {
       font: inherit;
@@ -11,14 +20,14 @@
       pointer-events: none;
       overflow-wrap: break-word;
       word-break: break-word;
-      padding: 0.5rem;
+      padding: var(--textarea-padding);
       margin: 0;
       width: 100%;
       white-space: pre-wrap;
-      transition: border-color 0.2s;
+      transition: border-color var(--textarea-transition-duration);
       background-color: var(--color-bg-control-default-idle);
       border: solid 1px var(--color-border-control-default-idle);
-      border-radius: 0.25rem;
+      border-radius: var(--textarea-radius);
     }
   }
 }

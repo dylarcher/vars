@@ -4,6 +4,8 @@
       --actionbar-bg: var(--color-bg-surface-base);
       --actionbar-text-color: var(--color-text-surface-base);
       --actionbar-border-color: var(--color-border-surface-muted);
+      --actionbar-padding-block: 5px;
+      --actionbar-padding-inline: 41px;
     }
   }
 
@@ -13,7 +15,7 @@
       flex-direction: row;
       flex-wrap: nowrap;
       align-items: center;
-      padding: 5px 41px;
+      padding: var(--actionbar-padding-block) var(--actionbar-padding-inline);
       border-bottom: 1px solid var(--actionbar-border-color);
       background: var(--actionbar-bg);
 

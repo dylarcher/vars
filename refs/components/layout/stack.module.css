@@ -1,4 +1,15 @@
 @layer component {
+  @layer noref {
+    .stack {
+      --stack-gap-none: var(--space-module-0);
+      --stack-gap-mini: var(--space-module-3);
+      --stack-gap-small: var(--space-module-5);
+      --stack-gap-medium: var(--space-module-9);
+      --stack-gap-medium-large: var(--space-module-11);
+      --stack-gap-large: var(--space-module-13);
+    }
+  }
+
   @layer layout {
     .stack {
       display: flex;
@@ -11,51 +22,51 @@
     }
 
     .stack.space-none {
-      gap: 0rem;
+      gap: var(--stack-gap-none);
     }
 
-    .stack.space-none > .spacer {
-      margin-bottom: 0rem;
+    .stack.space-none>.spacer {
+      margin-bottom: var(--stack-gap-none);
     }
 
     .stack.space-mini {
-      gap: 0.25rem;
+      gap: var(--stack-gap-mini);
     }
 
-    .stack.space-mini > .spacer {
-      margin-bottom: -0.25rem;
+    .stack.space-mini>.spacer {
+      margin-bottom: calc(-1 * var(--stack-gap-mini));
     }
 
     .stack.space-small {
-      gap: 0.5rem;
+      gap: var(--stack-gap-small);
     }
 
-    .stack.space-small > .spacer {
-      margin-bottom: -0.5rem;
+    .stack.space-small>.spacer {
+      margin-bottom: calc(-1 * var(--stack-gap-small));
     }
 
     .stack.space-medium {
-      gap: 1rem;
+      gap: var(--stack-gap-medium);
     }
 
-    .stack.space-medium > .spacer {
-      margin-bottom: -1rem;
+    .stack.space-medium>.spacer {
+      margin-bottom: calc(-1 * var(--stack-gap-medium));
     }
 
     .stack.space-medium-large {
-      gap: 1.5rem;
+      gap: var(--stack-gap-medium-large);
     }
 
-    .stack.space-medium-large > .spacer {
-      margin-bottom: -1.5rem;
+    .stack.space-medium-large>.spacer {
+      margin-bottom: calc(-1 * var(--stack-gap-medium-large));
     }
 
     .stack.space-large {
-      gap: 2rem;
+      gap: var(--stack-gap-large);
     }
 
-    .stack.space-large > .spacer {
-      margin-bottom: -2rem;
+    .stack.space-large>.spacer {
+      margin-bottom: calc(-1 * var(--stack-gap-large));
     }
 
     .stack.align-left {

@@ -1,4 +1,12 @@
 @layer component {
+  @layer noref {
+    .tag {
+      --tag-radius: var(--radius-module-1);
+      --tag-padding-inline: var(--space-module-5);
+      --tag-line-height: 1.125rem;
+    }
+  }
+
   @layer general {
     .tag {
       --_tag-color-accent-bg: var(--color-bg-tag-accent);
@@ -8,12 +16,12 @@
       display: inline-block;
       border-width: 1px;
       border-style: solid;
-      border-radius: 0.25rem;
-      padding: 0 0.5rem;
-      line-height: 1.125rem;
+      border-radius: var(--tag-radius);
+      padding: 0 var(--tag-padding-inline);
+      line-height: var(--tag-line-height);
     }
 
-    .tag > .body {
+    .tag>.body {
       line-height: inherit;
       text-transform: capitalize;
       color: inherit;

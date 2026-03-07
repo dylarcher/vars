@@ -1,4 +1,16 @@
 @layer component {
+  @layer noref {
+    .alertcontainer {
+      --alert-z-index: var(--z-index-critical);
+    }
+
+    .alert {
+      --alert-opacity: 0.85;
+      --alert-icon-margin: 10px;
+      --alert-pseudo-width: 20px;
+    }
+  }
+
   @layer general {
     .icon {
       display: inline-block;
@@ -37,7 +49,7 @@
       height: 100%;
       width: 100%;
 
-      > svg {
+      >svg {
         width: 100%;
         height: 100%;
       }
@@ -48,7 +60,7 @@
       left: 0;
       padding: 0;
       width: 100%;
-      z-index: 900000000;
+      z-index: var(--alert-z-index);
       pointer-events: none;
       margin: 0;
       border: none;
@@ -67,7 +79,7 @@
       font-family: var(--font-display-family-base);
       font-weight: var(--font-display-weight-semibold);
       color: var(--text-color);
-      opacity: 0.85;
+      opacity: var(--alert-opacity);
     }
 
     .alert .messagecontainer {
@@ -79,7 +91,7 @@
     }
 
     .alert .messagecontainer .alerticon {
-      margin-right: 10px;
+      margin-right: var(--alert-icon-margin);
     }
 
     .alert.banner {
@@ -90,7 +102,7 @@
     }
 
     .alert.banner .pseudo {
-      width: 20px;
+      width: var(--alert-pseudo-width);
       padding-left: var(--space-module-12);
       margin-left: auto;
       visibility: hidden;
@@ -102,7 +114,7 @@
       align-self: center;
     }
 
-    .alert.banner .removeicon .icon > :is(path, circle, g) {
+    .alert.banner .removeicon .icon> :is(path, circle, g) {
       fill: var(--color-text-surface-inverse);
     }
 

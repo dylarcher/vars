@@ -1,4 +1,15 @@
 @layer component {
+  @layer noref {
+    .dot {
+      --radio-size: 1.125rem;
+      --radio-margin-right: var(--space-module-5);
+      --radio-transition-duration: var(--duration-module-fast);
+      --radio-transition-easing: var(--ease-module-default);
+      --radio-indicator-size: var(--space-module-5);
+      --radio-indicator-radius: var(--radius-module-1);
+    }
+  }
+
   @layer forms {
     :where(.radio, .radioplaceholder, .sharedradioplaceholder) {
       min-width: fit-content;
@@ -11,16 +22,16 @@
 
       display: block;
       position: relative;
-      width: 1.125rem;
-      height: 1.125rem;
-      min-width: 1.125rem;
-      min-height: 1.125rem;
+      width: var(--radio-size);
+      height: var(--radio-size);
+      min-width: var(--radio-size);
+      min-height: var(--radio-size);
       box-sizing: border-box;
       border-radius: 50%;
-      margin-right: 0.5rem;
+      margin-right: var(--radio-margin-right);
       overflow: hidden;
 
-      > .input {
+      >.input {
         position: absolute;
         top: 50%;
         left: 50%;
@@ -32,7 +43,7 @@
         cursor: pointer;
       }
 
-      > .dot-container {
+      >.dot-container {
         position: absolute;
         display: block;
         top: 0;
@@ -41,20 +52,20 @@
         height: 100%;
         border-width: 1px;
         border-style: solid;
-        transition: border-color ease 0.2s;
+        transition: border-color var(--radio-transition-easing) var(--radio-transition-duration);
         overflow: hidden;
         border-radius: 50%;
         z-index: var(--z-index-base);
         background-color: var(--control-bg);
         border-color: var(--control-border);
 
-        > .indicator {
+        >.indicator {
           position: absolute;
           top: 50%;
           left: 50%;
-          width: 0.5rem;
-          height: 0.5rem;
-          border-radius: 0.25rem;
+          width: var(--radio-indicator-size);
+          height: var(--radio-indicator-size);
+          border-radius: var(--radio-indicator-radius);
           transform: translate(-50%, -50%);
           background-color: var(--control-icon);
         }
@@ -65,43 +76,43 @@
       }
     }
 
-    .sharedradioplaceholder > .label {
+    .sharedradioplaceholder>.label {
       visibility: hidden;
     }
 
-    .sharedradioplaceholder > .shelf > .dot {
+    .sharedradioplaceholder>.shelf>.dot {
       padding: calc(0.5rem + 2px) 0;
       line-height: 1.125rem;
     }
 
-    .sharedradioplaceholder > .shelf > .dot .react-loading-skeleton {
+    .sharedradioplaceholder>.shelf>.dot .react-loading-skeleton {
       border-radius: 50%;
       min-width: 1.125rem;
       max-width: 1.125rem;
       line-height: inherit;
     }
 
-    .sharedradioplaceholder > .shelf > .label {
+    .sharedradioplaceholder>.shelf>.label {
       flex: 1;
       padding: calc(0.5rem + 2px) 0;
       line-height: 1.125rem;
     }
 
-    .sharedradioplaceholder > .shelf > .label .react-loading-skeleton {
+    .sharedradioplaceholder>.shelf>.label .react-loading-skeleton {
       max-width: 200px;
       line-height: inherit;
     }
 
-    .sharedradio > .shelf > .dot {
+    .sharedradio>.shelf>.dot {
       margin-top: calc(0.5rem + 2px);
     }
 
-    .sharedradio > .shelf > .label {
+    .sharedradio>.shelf>.label {
       display: block;
       line-height: 1.125rem;
       color: var(--color-text-control-label-idle);
 
-      > label {
+      >label {
         cursor: pointer;
         padding: calc(0.4375rem + 2px) 0;
         padding-left: 1.625rem;
@@ -109,60 +120,60 @@
       }
     }
 
-    .sharedradio.unpadded > .shelf > .dot {
+    .sharedradio.unpadded>.shelf>.dot {
       margin-top: 0;
     }
 
-    .sharedradio.unpadded > .shelf > .label > label {
+    .sharedradio.unpadded>.shelf>.label>label {
       padding: 0;
       padding-left: 1.625rem;
       margin-left: -1.125rem;
     }
 
-    .sharedradio.invalid > .shelf > .label {
+    .sharedradio.invalid>.shelf>.label {
       color: var(--color-text-control-label-idle);
     }
 
-    .sharedradio.readonly > .shelf > .label {
+    .sharedradio.readonly>.shelf>.label {
       color: var(--color-text-control-label-idle);
     }
 
-    .sharedradio.disabled > .shelf > .label {
+    .sharedradio.disabled>.shelf>.label {
       color: var(--color-text-control-label-disabled);
     }
 
-    .sharedradio:is(.readonly, .disabled) > .shelf > .label > label {
+    .sharedradio:is(.readonly, .disabled)>.shelf>.label>label {
       cursor: default;
     }
 
-    .dot.invalid > .dot-container {
+    .dot.invalid>.dot-container {
       background-color: var(--color-bg-control-default-invalid);
       border-color: var(--color-border-control-default-critical-idle);
 
-      > .indicator {
+      >.indicator {
         background-color: var(--color-icon-control-strong);
       }
     }
 
-    .dot.readonly > .dot-container {
+    .dot.readonly>.dot-container {
       background-color: var(--color-bg-control-default-readonly);
       border-color: var(--color-border-control-default-readonly);
 
-      > .indicator {
+      >.indicator {
         background-color: var(--color-icon-control-selected-readonly);
       }
     }
 
-    .dot.disabled > .dot-container {
+    .dot.disabled>.dot-container {
       background-color: var(--color-bg-control-default-disabled);
       border-color: transparent;
 
-      > .indicator {
+      >.indicator {
         background-color: transparent;
       }
     }
 
-    .dot:is(.readonly, .disabled) > .input {
+    .dot:is(.readonly, .disabled)>.input {
       cursor: default;
     }
 
@@ -170,21 +181,21 @@
       &:focus-within {
         box-shadow: 0 0 4px var(--focus-ring-color);
 
-        > .dot-container {
+        >.dot-container {
           border-color: var(--color-border-control-default-focus);
           background-color: var(--color-bg-control-default-focus);
 
-          > .indicator {
+          >.indicator {
             background-color: var(--color-icon-control-strong);
           }
         }
       }
 
-      &:is(:hover, .hover) > .dot-container {
+      &:is(:hover, .hover)>.dot-container {
         border-color: var(--color-border-control-default-hover);
         background-color: var(--color-bg-control-default-hover);
 
-        > .indicator {
+        >.indicator {
           background-color: var(--color-icon-control-selected-idle);
         }
       }
@@ -195,11 +206,11 @@
         border-color ease 0.2s,
         background-color ease 0.2s;
 
-      > .dot-container {
+      >.dot-container {
         border-color: var(--color-border-action-secondary-idle);
         background-color: var(--color-bg-control-selected-idle);
 
-        > .indicator {
+        >.indicator {
           background-color: var(--color-icon-control-selected-idle);
         }
       }
@@ -207,30 +218,30 @@
       &:focus-within {
         box-shadow: 0 0 4px var(--focus-ring-color);
 
-        > .dot-container {
+        >.dot-container {
           border-color: var(--color-border-control-default-focus);
           background-color: var(--color-bg-control-selected-hover);
 
-          > .indicator {
+          >.indicator {
             background-color: var(--color-icon-control-selected-idle);
           }
         }
       }
 
-      &:hover > .dot-container {
+      &:hover>.dot-container {
         border-color: var(--color-bg-control-selected-hover);
         background-color: var(--color-bg-control-selected-hover);
 
-        > .indicator {
+        >.indicator {
           background-color: var(--color-icon-control-selected-hover);
         }
       }
 
-      &:active > .dot-container {
+      &:active>.dot-container {
         border-color: var(--color-bg-feedback-informational-base);
         background-color: var(--color-bg-feedback-informational-base);
 
-        > .indicator {
+        >.indicator {
           background-color: var(--color-icon-control-selected-idle);
         }
       }

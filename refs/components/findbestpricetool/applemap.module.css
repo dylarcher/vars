@@ -2,6 +2,8 @@
   @layer noref {
     .mapwrapper {
       --map-overlay-bg-translucent: var(--color-bg-overlay-translucent);
+      --map-radius: var(--radius-module-5);
+      --map-min-height: 400px;
     }
   }
 
@@ -10,9 +12,9 @@
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 0.5rem;
+      border-radius: var(--map-radius);
       overflow: hidden;
-      min-height: 400px;
+      min-height: var(--map-min-height);
     }
 
     .mapwrapper .mapoverlay {
