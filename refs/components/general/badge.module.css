@@ -1,4 +1,14 @@
 @layer component {
+  @layer noref {
+    .badge {
+      --badge-transition-duration: var(--duration-module-fast);
+      --badge-transition-easing: var(--ease-module-default);
+      --badge-shelf-margin: -0.45rem;
+      --badge-close-padding: calc(0.2rem - 1px);
+      --badge-close-height: var(--space-module-12);
+    }
+  }
+
   @layer general {
     .badge {
       --_badge-icon-info-hover: var(--color-icon-badge-info-hover);
@@ -11,7 +21,7 @@
     }
 
     .badge .shelf {
-      margin-right: -0.45rem;
+      margin-right: var(--badge-shelf-margin);
     }
 
     .badge .content {
@@ -22,371 +32,237 @@
     }
 
     .badge .closebutton {
-      padding: calc(0.2rem - 1px);
-      height: 1.5rem;
-      min-height: 1.5rem;
+      padding: var(--badge-close-padding);
+      height: var(--badge-close-height);
+      min-height: var(--badge-close-height);
     }
 
-    .badge.info .closebutton .icon > :is(path, circle, g) {
+    .badge.info .closebutton .icon> :is(path, circle, g) {
       fill: var(--color-icon-control-selected-readonly);
     }
 
     .badge.info .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
-      transition: fill ease 0.2s;
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.info .closebutton:not(.disabled):is(:hover, :active) .icon > :is(path, circle, g) {
+    .badge.info .closebutton:not(.disabled):is(:hover, :active) .icon> :is(path, circle, g) {
       fill: var(--_badge-icon-info-hover);
     }
 
-    .badge.info.inverted .closebutton .icon > :is(path, circle, g) {
+    .badge.info.inverted .closebutton .icon> :is(path, circle, g) {
       fill: var(--color-icon-surface-strong);
     }
 
-    .badge.info.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.info.inverted .closebutton:not(.disabled):is(:hover, :active) .icon> :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.info.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.info.inverted .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-selected-readonly);
     }
 
-    .badge.info-high-contrast .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.info-high-contrast .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-action-primary-idle);
     }
 
-    .badge.info-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.info-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.info-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.info-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-action-primary-idle);
     }
 
-    .badge.info-high-contrast.inverted .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.info-high-contrast.inverted .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-selected-readonly);
     }
 
-    .badge.info-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.info-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.info-high-contrast.inverted
-      .closebutton:not(.disabled):hover
-      .icon
-      > .icon-container
-      :is(path, circle, g),
-    .badge.info-high-contrast.inverted
-      .closebutton:not(.disabled):hover
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.info-high-contrast.inverted .closebutton:not(.disabled):hover .icon>.icon-container :is(path, circle, g),
+    .badge.info-high-contrast.inverted .closebutton:not(.disabled):hover .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-control-selected-readonly);
     }
 
-    .badge.system .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.system .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-feedback-informational-base);
     }
 
     .badge.system .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
-      transition: fill ease 0.2s;
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.system
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.system .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-system-hover);
     }
 
-    .badge.system-high-contrast .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.system-high-contrast .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-action-primary-idle);
     }
 
-    .badge.system-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.system-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.system-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.system-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-action-primary-idle);
     }
 
-    .badge.system-high-contrast.inverted .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.system-high-contrast.inverted .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-feedback-informational-base);
     }
 
-    .badge.system-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.system-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.system-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.system-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-system-hover);
     }
 
-    .badge.system-alternative .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.system-alternative .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-bg-surface-accent-primary);
     }
 
-    .badge.system-alternative
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.system-alternative .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.system-alternative
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.system-alternative .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-accent-hover);
     }
 
-    .badge.system-alternative-high-contrast
-      .closebutton
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.system-alternative-high-contrast .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-action-primary-idle);
     }
 
-    .badge.system-alternative-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.system-alternative-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.system-alternative-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.system-alternative-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-action-primary-idle);
     }
 
-    .badge.system-alternative-high-contrast.inverted
-      .closebutton
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.system-alternative-high-contrast.inverted .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-bg-surface-accent-primary);
     }
 
-    .badge.system-alternative-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.system-alternative-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.system-alternative-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.system-alternative-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-accent-hover);
     }
 
-    .badge.error .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.error .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-feedback-error-base);
     }
 
     .badge.error .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
-      transition: fill ease 0.2s;
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.error
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.error .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-error-hover);
     }
 
-    .badge.error-high-contrast .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.error-high-contrast .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-action-primary-idle);
     }
 
-    .badge.error-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.error-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.error-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.error-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-action-primary-idle);
     }
 
-    .badge.error-high-contrast.inverted .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.error-high-contrast.inverted .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-feedback-error-base);
     }
 
-    .badge.error-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.error-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.error-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.error-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-error-hover);
     }
 
-    .badge.warning .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.warning .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-feedback-warning-base);
     }
 
     .badge.warning .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
-      transition: fill ease 0.2s;
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.warning
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.warning .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-warning-hover);
     }
 
-    .badge.warning-high-contrast .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.warning-high-contrast .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-surface-strong);
     }
 
-    .badge.warning-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.warning-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.warning-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.warning-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-warning-hc-hover);
     }
 
-    .badge.warning-high-contrast.inverted
-      .closebutton
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.warning-high-contrast.inverted .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-feedback-warning-base);
     }
 
-    .badge.warning-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.warning-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.warning-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.warning-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-warning-hover);
     }
 
-    .badge.success .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.success .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-feedback-success-base);
     }
 
     .badge.success .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
-      transition: fill ease 0.2s;
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.success
-      .closebutton:not(.disabled):is(:active, :hover)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.success .closebutton:not(.disabled):is(:active, :hover) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-success-hover);
     }
 
-    .badge.success-high-contrast .closebutton .icon > .icon-container :is(path, circle, g) {
+    .badge.success-high-contrast .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-action-primary-idle);
     }
 
-    .badge.success-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.success-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.success-high-contrast
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.success-high-contrast .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-action-primary-idle);
     }
 
-    .badge.success-high-contrast.inverted
-      .closebutton
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.success-high-contrast.inverted .closebutton .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-icon-feedback-success-base);
     }
 
-    .badge.success-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      :is(path, circle, g) {
-      transition: fill ease 0.2s;
+    .badge.success-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon :is(path, circle, g) {
+      transition: fill var(--badge-transition-easing) var(--badge-transition-duration);
     }
 
-    .badge.success-high-contrast.inverted
-      .closebutton:not(.disabled):is(:hover, :active)
-      .icon
-      > .icon-container
-      :is(path, circle, g) {
+    .badge.success-high-contrast.inverted .closebutton:not(.disabled):is(:hover, :active) .icon>.icon-container :is(path, circle, g) {
       fill: var(--_badge-icon-success-hover);
     }
   }

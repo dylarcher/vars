@@ -25,9 +25,18 @@ class MockElement {
   tagName = 'DIV'
   classList = new MockClassList()
   children = []
+  get childNodes() {
+    return this.children
+  }
   appendChild(child) {
     this.children.push(child)
     return child
+  }
+  replaceChildren(...nodes) {
+    this.children = [...nodes]
+  }
+  querySelector(_sel) {
+    return null
   }
 }
 
@@ -51,8 +60,12 @@ class MockCSSStyleSheet {
 const registry = new Map()
 globalThis.HTMLElement = class HTMLElement {
   classList = new MockClassList()
+  children = []
   #props = new Map()
   #shadow = null
+  get childNodes() {
+    return this.children
+  }
   get shadowRoot() {
     return this.#shadow
   }
@@ -60,15 +73,35 @@ globalThis.HTMLElement = class HTMLElement {
     this.#shadow = new MockShadowRoot()
     return this.#shadow
   }
+  appendChild(child) {
+    this.children.push(child)
+    return child
+  }
+  replaceChildren(...nodes) {
+    this.children = [...nodes]
+  }
+  querySelector(_sel) {
+    return null
+  }
   setAttribute(name, value) {
     this.#props.set(name, value)
   }
   getAttribute(name) {
     return this.#props.get(name) ?? null
   }
+  getAttributeNames() {
+    return [...this.#props.keys()]
+  }
 }
 
 globalThis.CSSStyleSheet = MockCSSStyleSheet
+globalThis.DocumentFragment = class DocumentFragment {
+  children = []
+  appendChild(child) {
+    this.children.push(child)
+    return child
+  }
+}
 
 globalThis.customElements = {
   define(tag, cls) {
@@ -599,6 +632,102 @@ describe('Ref', () => {
       const instance = new cls()
       instance.connectedCallback()
       expect(instance.getAttribute('role')).toBe('navigation')
+    })
+  })
+
+  describe('template support', () => {
+    beforeEach(() => {
+      globalThis.document = {
+        createElement(_tag) {
+          return new MockElement()
+        },
+        querySelector() {
+          return null
+        },
+        querySelectorAll() {
+          return []
+        },
+        body: new MockElement(),
+      }
+    })
+
+    it('calls template function on connectedCallback in light mode', () => {
+      let callCount = 0
+      let calledWith = null
+      const templateFn = (host) => {
+        callCount++
+        calledWith = host
+        return new DocumentFragment()
+      }
+      const cls = Ref.register({
+        tag: 'tmpl-light',
+        dotAlias: ['base'],
+        template: templateFn,
+      })
+      const instance = new cls()
+      expect(callCount).toBe(0)
+      instance.connectedCallback()
+      expect(callCount).toBe(1)
+      expect(calledWith).toBe(instance)
+    })
+
+    it('calls template function on connectedCallback in shadow mode', () => {
+      let callCount = 0
+      let calledWith = null
+      const templateFn = (host) => {
+        callCount++
+        calledWith = host
+        return new DocumentFragment()
+      }
+      const cls = Ref.register({
+        tag: 'tmpl-shadow',
+        dotAlias: ['base'],
+        mode: 'shadow',
+        template: templateFn,
+      })
+      const instance = new cls()
+      instance.connectedCallback()
+      expect(callCount).toBe(1)
+      expect(calledWith).toBe(instance)
+    })
+
+    it('does not call template when none is provided', () => {
+      const cls = Ref.register({
+        tag: 'tmpl-none',
+        dotAlias: ['base'],
+      })
+      const instance = new cls()
+      instance.connectedCallback()
+      expect(instance.classList.contains('base')).toBe(true)
+    })
+
+    it('skips template application when return is not a DocumentFragment', () => {
+      const templateFn = vi.fn(() => 'not a fragment')
+      const cls = Ref.register({
+        tag: 'tmpl-invalid',
+        dotAlias: ['base'],
+        template: templateFn,
+      })
+      const instance = new cls()
+      instance.connectedCallback()
+      expect(templateFn).toHaveBeenCalledOnce()
+      expect(instance.classList.contains('base')).toBe(true)
+    })
+
+    it('appends fragment to host in light mode', () => {
+      const fragment = new DocumentFragment()
+      const child = new MockElement()
+      child.tagName = 'SPAN'
+      fragment.appendChild(child)
+
+      const cls = Ref.register({
+        tag: 'tmpl-append',
+        dotAlias: ['base'],
+        template: () => fragment,
+      })
+      const instance = new cls()
+      instance.connectedCallback()
+      expect(instance.children.length).toBeGreaterThan(0)
     })
   })
 })

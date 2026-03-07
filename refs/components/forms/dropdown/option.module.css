@@ -1,15 +1,24 @@
 @layer component {
+  @layer noref {
+    .content {
+      --option-padding-block: var(--space-module-5);
+      --option-padding-inline: var(--space-module-7);
+      --option-transition-duration: 0.15s;
+      --option-transition-easing: var(--ease-module-in-out);
+    }
+  }
+
   @layer forms {
     .content {
       display: flex;
       align-items: center;
-      padding: 0.5rem 0.75rem;
+      padding: var(--option-padding-block) var(--option-padding-inline);
       font: inherit;
       color: inherit;
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
-      transition: all 0.15s ease-in-out;
+      transition: all var(--option-transition-duration) var(--option-transition-easing);
     }
 
     .option {

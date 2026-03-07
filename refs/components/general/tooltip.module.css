@@ -1,8 +1,21 @@
 @layer component {
+  @layer noref {
+    .tooltipcontainer {
+      --tooltip-z-index: var(--z-index-critical);
+    }
+
+    .tooltip {
+      --tooltip-padding: var(--space-module-5);
+      --tooltip-connector-size: var(--space-module-5);
+      --tooltip-max-width: 25rem;
+      --tooltip-inset: 1rem;
+    }
+  }
+
   @layer general {
     .tooltipcontainer {
       position: fixed;
-      z-index: 999999999;
+      z-index: var(--tooltip-z-index);
       top: 0;
       left: 0;
       width: 100%;
@@ -16,15 +29,15 @@
       top: 0;
       left: 0;
       transform: translate(-50%, -50%) rotate(45deg);
-      width: 0.5rem;
-      height: 0.5rem;
+      width: var(--tooltip-connector-size);
+      height: var(--tooltip-connector-size);
     }
 
     .tooltipcontainercontent {
-      top: 1rem;
-      left: 1rem;
-      width: calc(100% - 2rem);
-      height: calc(100% - 2rem);
+      top: var(--tooltip-inset);
+      left: var(--tooltip-inset);
+      width: calc(100% - var(--tooltip-inset) * 2);
+      height: calc(100% - var(--tooltip-inset) * 2);
       position: absolute;
 
       > :not(:last-child) {
@@ -39,9 +52,9 @@
       position: relative;
       width: fit-content;
       border-radius: var(--radius-module-1);
-      padding: 0.5rem;
+      padding: var(--tooltip-padding);
       pointer-events: none;
-      max-width: 25rem;
+      max-width: var(--tooltip-max-width);
       visibility: hidden;
     }
 
@@ -49,35 +62,35 @@
       visibility: visible;
     }
 
-    .tooltip > .body {
+    .tooltip>.body {
       z-index: 1;
     }
 
-    .tooltip > .tooltipconnector {
+    .tooltip>.tooltipconnector {
       z-index: var(--z-index-base);
     }
 
-    .tooltip:is(.alignment-top, .alignment-bottom) > .tooltipconnector {
+    .tooltip:is(.alignment-top, .alignment-bottom)>.tooltipconnector {
       left: 50%;
     }
 
-    .tooltip:is(.alignment-left, .alignment-right) > .tooltipconnector {
+    .tooltip:is(.alignment-left, .alignment-right)>.tooltipconnector {
       top: 50%;
     }
 
-    .tooltip.alignment-top > .tooltipconnector {
+    .tooltip.alignment-top>.tooltipconnector {
       top: 100%;
     }
 
-    .tooltip.alignment-left > .tooltipconnector {
+    .tooltip.alignment-left>.tooltipconnector {
       left: 100%;
     }
 
-    .tooltip.alignment-right > .tooltipconnector {
+    .tooltip.alignment-right>.tooltipconnector {
       left: 0;
     }
 
-    .tooltip.alignment-bottom > .tooltipconnector {
+    .tooltip.alignment-bottom>.tooltipconnector {
       top: 0;
     }
 
@@ -85,13 +98,13 @@
       background-color: var(--color-bg-surface-inverse);
     }
 
-    .tooltip.dark > .body {
+    .tooltip.dark>.body {
       --tooltip-dark-body-color: var(--color-text-surface-light);
 
       color: var(--tooltip-dark-body-color);
     }
 
-    .tooltip.dark > .tooltipconnector {
+    .tooltip.dark>.tooltipconnector {
       background-color: var(--color-bg-surface-inverse);
     }
 
@@ -99,11 +112,11 @@
       background-color: var(--color-bg-surface-base);
     }
 
-    .tooltip.light > .body {
+    .tooltip.light>.body {
       color: var(--color-text-surface-base);
     }
 
-    .tooltip.light > .tooltipconnector {
+    .tooltip.light>.tooltipconnector {
       background-color: var(--color-bg-surface-base);
     }
   }

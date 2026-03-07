@@ -1,30 +1,43 @@
 @layer component {
+  @layer noref {
+    .findbestpricetoolcontainer .findbestpricetoolinput {
+      --fbp-search-shadow: var(--shadow-surface-raised);
+      --fbp-search-radius: 20px;
+      --fbp-search-radius-mobile: 40px;
+      --fbp-search-padding-block: 18px;
+    }
+
+    .findbestpricetoolwrapper .searchbarbutton {
+      --fbp-button-radius: 16px;
+      --fbp-button-radius-mobile: 50%;
+    }
+  }
+
   @layer findbestpricetool {
     .findbestpricetoolcontainer .findbestpricetoolinput {
-      box-shadow: 0 4px 16px var(--color-bg-overlay-light);
-      border-radius: 20px;
+      box-shadow: var(--fbp-search-shadow);
+      border-radius: var(--fbp-search-radius);
       transition: none;
-      padding: 18px 208px 18px var(--space-module-8);
+      padding: var(--fbp-search-padding-block) 208px var(--fbp-search-padding-block) var(--space-module-8);
 
       @media (min-width: 20em) and (max-width: 47.99em) {
-        border-radius: 40px;
-        padding: 18px 65px 18px var(--space-module-8);
+        border-radius: var(--fbp-search-radius-mobile);
+        padding: var(--fbp-search-padding-block) 65px var(--fbp-search-padding-block) var(--space-module-8);
         text-indent: 5px;
       }
     }
 
     .findbestpricetoolwrapper .searchbarbutton {
-      border-radius: 16px;
+      border-radius: var(--fbp-button-radius);
       position: absolute;
       right: 7px;
       overflow: hidden;
 
       @media (min-width: 20em) and (max-width: 47.99em) {
-        border-radius: 50%;
+        border-radius: var(--fbp-button-radius-mobile);
         height: 50px;
         width: 50px;
-        padding: var(--space-module-8) var(--space-module-5) var(--space-module-8)
-          var(--space-module-5);
+        padding: var(--space-module-8) var(--space-module-5) var(--space-module-8) var(--space-module-5);
       }
     }
 

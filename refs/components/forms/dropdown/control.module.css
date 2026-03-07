@@ -1,4 +1,13 @@
 @layer component {
+  @layer noref {
+    .control {
+      --control-transition-duration: var(--duration-module-fast);
+      --control-padding-inline: var(--space-module-5);
+      --control-radius: var(--radius-module-1);
+      --control-gap: var(--space-module-5);
+    }
+  }
+
   @layer forms {
     :where(.prefix, .suffix) {
       display: flex;
@@ -18,13 +27,13 @@
       --control-affix: var(--color-text-control-affix);
       --control-icon: var(--color-icon-control-default);
 
-      transition: border-color 0.2s;
-      padding: 0 0.5rem;
+      transition: border-color var(--control-transition-duration);
+      padding: 0 var(--control-padding-inline);
       border-width: 1px;
       border-style: solid;
       max-height: fit-content;
-      border-radius: 0.25rem;
-      gap: 0.5rem;
+      border-radius: var(--control-radius);
+      gap: var(--control-gap);
       margin: 0;
       font: inherit;
       cursor: pointer;
@@ -36,7 +45,7 @@
         color: var(--control-affix);
       }
 
-      > .arrow > .icon-container :is(path, circle, g) {
+      >.arrow>.icon-container :is(path, circle, g) {
         fill: var(--control-icon);
       }
 
@@ -49,13 +58,13 @@
           color: var(--color-text-control-affix);
         }
 
-        > .arrow > .icon-container :is(path, circle, g) {
+        >.arrow>.icon-container :is(path, circle, g) {
           fill: var(--color-icon-control-default);
         }
       }
     }
 
-    .control .clear .icon > .icon-container :is(path, circle, g) {
+    .control .clear .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-text-control-affix);
     }
 
@@ -68,12 +77,12 @@
         color: var(--color-text-control-affix);
       }
 
-      > .arrow > .icon-container :is(path, circle, g) {
+      >.arrow>.icon-container :is(path, circle, g) {
         fill: var(--color-icon-control-default);
       }
     }
 
-    .control.invalid .clear .icon > .icon-container :is(path, circle, g) {
+    .control.invalid .clear .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-text-control-affix);
     }
 
@@ -87,12 +96,12 @@
         color: var(--color-text-control-affix);
       }
 
-      > .arrow > .icon-container :is(path, circle, g) {
+      >.arrow>.icon-container :is(path, circle, g) {
         fill: var(--color-icon-control-default);
       }
     }
 
-    .control.focused .clear .icon > .icon-container :is(path, circle, g) {
+    .control.focused .clear .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-text-control-affix);
     }
 
@@ -100,7 +109,7 @@
       box-shadow: 0 0 4px var(--focus-ring-color);
     }
 
-    .control:is(:hover, .hover) .clear .icon > .icon-container :is(path, circle, g) {
+    .control:is(:hover, .hover) .clear .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-text-control-affix);
     }
 
@@ -113,12 +122,12 @@
         color: var(--color-text-control-affix);
       }
 
-      > .arrow > .icon-container :is(path, circle, g) {
+      >.arrow>.icon-container :is(path, circle, g) {
         fill: var(--color-icon-control-default);
       }
     }
 
-    .control.readonly .clear .icon > .icon-container :is(path, circle, g) {
+    .control.readonly .clear .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-text-control-affix);
     }
 
@@ -132,12 +141,12 @@
         color: var(--color-bg-control-default-disabled);
       }
 
-      > .arrow > .icon-container :is(path, circle, g) {
+      >.arrow>.icon-container :is(path, circle, g) {
         fill: var(--color-icon-control-default);
       }
     }
 
-    .control.disabled .clear .icon > .icon-container :is(path, circle, g) {
+    .control.disabled .clear .icon>.icon-container :is(path, circle, g) {
       fill: var(--color-text-control-affix);
     }
 

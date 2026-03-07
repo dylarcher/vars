@@ -1,7 +1,13 @@
 @layer component {
+  @layer noref {
+    .pager {
+      --pager-padding: var(--space-module-5);
+    }
+  }
+
   @layer general {
     .pager {
-      padding: 0.5rem;
+      padding: var(--pager-padding);
     }
 
     .pagercontent {

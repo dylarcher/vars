@@ -1,14 +1,31 @@
 @layer component {
+  @layer noref {
+    .fileupload .upload-target-container {
+      --upload-radius: var(--radius-module-1);
+      --upload-border-width: 0.125rem;
+      --upload-padding-block: var(--space-module-12);
+      --upload-padding-inline: var(--space-module-9);
+      --upload-transition-duration: var(--duration-module-fast);
+      --upload-transition-easing: var(--ease-module-default);
+    }
+
+    .fileupload .files>.file {
+      --upload-file-radius: var(--space-module-5);
+      --upload-file-padding-block: var(--space-module-9);
+      --upload-file-padding-inline: var(--space-module-5);
+    }
+  }
+
   @layer forms {
     .fileupload .upload-target-container {
-      border-radius: 0.25rem;
+      border-radius: var(--upload-radius);
       background-color: var(--color-bg-control-default-idle);
-      border: dashed 0.125rem var(--color-border-control-default-idle);
+      border: dashed var(--upload-border-width) var(--color-border-control-default-idle);
       overflow: hidden;
-      padding: 1.5rem 1rem;
+      padding: var(--upload-padding-block) var(--upload-padding-inline);
       transition:
-        border-color ease 0.2s,
-        background-color ease 0.2s;
+        border-color var(--upload-transition-easing) var(--upload-transition-duration),
+        background-color var(--upload-transition-easing) var(--upload-transition-duration);
       color: var(--color-text-action-hyperlink);
       cursor: default;
 
@@ -21,11 +38,11 @@
       }
     }
 
-    .fileupload .files > .file {
+    .fileupload .files>.file {
       background-color: var(--color-bg-surface-subtle);
       border: solid 1px var(--color-border-surface-base);
-      border-radius: 0.5rem;
-      padding: 1rem 0.5rem;
+      border-radius: var(--upload-file-radius);
+      padding: var(--upload-file-padding-block) var(--upload-file-padding-inline);
       padding-right: 0.375rem;
       overflow-wrap: anywhere;
 
@@ -35,11 +52,11 @@
       }
     }
 
-    .fileupload > :not(.disabled).invalid .upload-target-container {
+    .fileupload> :not(.disabled).invalid .upload-target-container {
       border-color: var(--color-border-control-default-critical-idle);
     }
 
-    .fileupload > :not(.disabled) .upload-target-container {
+    .fileupload> :not(.disabled) .upload-target-container {
       cursor: pointer;
 
       &:is(:hover, :focus) {
@@ -47,11 +64,11 @@
       }
     }
 
-    .fileupload:not(.disabled) .files > .file.invalid {
+    .fileupload:not(.disabled) .files>.file.invalid {
       border-color: var(--color-border-control-default-critical-idle);
     }
 
-    .fileupload:not(.disabled) .files > .file.invalid .error-message {
+    .fileupload:not(.disabled) .files>.file.invalid .error-message {
       color: var(--color-text-feedback-error-base);
     }
 
@@ -60,12 +77,12 @@
       pointer-events: none;
     }
 
-    .fileupload.dropping > :not(.disabled) .upload-target-container {
+    .fileupload.dropping> :not(.disabled) .upload-target-container {
       border-color: var(--color-border-control-default-focus);
       background-color: var(--color-bg-control-subtle-hover);
     }
 
-    .fileuploadplaceholder > .input-container .react-loading-skeleton {
+    .fileuploadplaceholder>.input-container .react-loading-skeleton {
       line-height: inherit;
       padding: 2.5rem;
     }

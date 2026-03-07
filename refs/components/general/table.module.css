@@ -1,4 +1,30 @@
+@import "./table/columntypes.module.css" layer(layout);
+
 @layer component {
+  @layer noref {
+    .table {
+      --table-transition-duration: var(--duration-module-fast);
+      --table-transition-easing: var(--ease-module-default);
+      --table-scroll-indicator-width: 0.8rem;
+      --table-loading-padding: var(--space-module-12);
+    }
+
+    .tablecolumnheader>.cell-outer-content>.cell-inner-content {
+      --table-header-padding-block: 0.625rem;
+      --table-header-padding-inline: var(--space-module-7);
+    }
+
+    .tablecell>.cell-outer-content>.cell-inner-content {
+      --table-cell-padding-block: var(--space-module-5);
+      --table-cell-padding-inline: var(--space-module-7);
+    }
+
+    :where(.header, .footer) {
+      --table-bar-padding-block: var(--space-module-5);
+      --table-bar-padding-inline: 0.625rem;
+    }
+  }
+
   @layer layout {
     .table {
       --bg-color: var(--color-bg-surface-base);
@@ -10,11 +36,11 @@
       border: solid 1px var(--border-color);
     }
 
-    .table > .stack {
+    .table>.stack {
       height: 100%;
     }
 
-    .table > .stack > .table-container {
+    .table>.stack>.table-container {
       display: flex;
       flex-direction: column;
       height: 100%;
@@ -22,16 +48,16 @@
       position: relative;
     }
 
-    .table > .stack > .table-container .scroll-indicator {
+    .table>.stack>.table-container .scroll-indicator {
       position: absolute;
       top: 0;
       height: 100%;
-      width: 0.8rem;
+      width: var(--table-scroll-indicator-width);
       z-index: 3;
       pointer-events: none;
       background-repeat: no-repeat;
       opacity: 0;
-      transition: opacity linear 0.1s;
+      transition: opacity linear var(--table-transition-duration);
     }
 
     .table.can-scroll-left .scroll-indicator.left {
@@ -42,13 +68,13 @@
       opacity: var(--state-opacity-full);
     }
 
-    .table > .stack > .table-container .scroll-indicator.left {
+    .table>.stack>.table-container .scroll-indicator.left {
       background: linear-gradient(to right, var(--color-bg-overlay-light), transparent);
       right: 0;
       translate: 100% 0;
     }
 
-    .table > .stack > .table-container .scroll-indicator.right {
+    .table>.stack>.table-container .scroll-indicator.right {
       background: linear-gradient(to left, var(--color-bg-overlay-light), transparent);
       left: 0;
       translate: -100% 0;
@@ -58,7 +84,7 @@
       min-height: fit-content;
     }
 
-    .table.initializing > .stack > .table-container > .inner-table {
+    .table.initializing>.stack>.table-container>.inner-table {
       opacity: 0.5;
       pointer-events: none;
     }
@@ -67,11 +93,11 @@
       min-height: fit-content;
     }
 
-    .table.empty:not(.initializing) > .stack > .table-container {
+    .table.empty:not(.initializing)>.stack>.table-container {
       min-height: 6rem;
     }
 
-    .table.empty:not(.initializing) > .stack > .table-container > .inner-table {
+    .table.empty:not(.initializing)>.stack>.table-container>.inner-table {
       opacity: 0.5;
       pointer-events: none;
       overflow: hidden;
@@ -99,11 +125,11 @@
     }
 
     :where(.header, .footer) {
-      padding: 0.5rem 0.625rem;
+      padding: var(--table-bar-padding-block) var(--table-bar-padding-inline);
     }
 
     .loadingcontainer {
-      padding: 1.5rem;
+      padding: var(--table-loading-padding);
       width: 100%;
     }
 
@@ -147,7 +173,7 @@
       position: relative;
     }
 
-    :where(.tablecolumnheader, .tablecell) > .cell-outer-content {
+    :where(.tablecolumnheader, .tablecell)>.cell-outer-content {
       overflow: hidden;
       max-width: 100%;
     }
@@ -159,15 +185,15 @@
       text-align: left;
       background-color: var(--color-bg-surface-base);
       border-bottom-width: 1px;
-      transition: background-color ease 0.2s;
+      transition: background-color var(--table-transition-easing) var(--table-transition-duration);
       cursor: default;
     }
 
-    .tablecolumnheader > .cell-outer-content > .cell-inner-content {
-      padding: 0.625rem 0.75rem;
+    .tablecolumnheader>.cell-outer-content>.cell-inner-content {
+      padding: var(--table-header-padding-block) var(--table-header-padding-inline);
     }
 
-    .tablecolumnheader > .cell-outer-content > .cell-inner-content > .semibold {
+    .tablecolumnheader>.cell-outer-content>.cell-inner-content>.semibold {
       display: flex;
       height: fit-content;
     }
@@ -217,7 +243,7 @@
       border-left: none;
     }
 
-    .tablecolumnheader.tail > .cell-outer-content {
+    .tablecolumnheader.tail>.cell-outer-content {
       display: none;
     }
 
@@ -225,8 +251,8 @@
       z-index: var(--z-index-base);
     }
 
-    .tablecell > .cell-outer-content > .cell-inner-content {
-      padding: 0.5rem 0.75rem;
+    .tablecell>.cell-outer-content>.cell-inner-content {
+      padding: var(--table-cell-padding-block) var(--table-cell-padding-inline);
     }
 
     .tablecell.align-left {
@@ -273,7 +299,7 @@
       border-left: none;
     }
 
-    .tablecell.tail > .cell-outer-content {
+    .tablecell.tail>.cell-outer-content {
       display: none;
     }
 
@@ -297,7 +323,7 @@
       max-height: initial;
     }
 
-    .selectioncell .checkbox > .shared-checkbox > .shelf > .label > label {
+    .selectioncell .checkbox>.shared-checkbox>.shelf>.label>label {
       position: absolute;
       top: 0;
       left: 0;
@@ -324,7 +350,7 @@
     }
   }
 
-  .selectioncell .checkbox > .shared-checkbox > .shelf > .check {
+  .selectioncell .checkbox>.shared-checkbox>.shelf>.check {
     margin-top: 0;
   }
 }

@@ -16,7 +16,7 @@
     }
 
     .item:is(button, [type="button"]) {
-      all: noref;
+      all: unset;
       box-sizing: border-box;
       cursor: pointer;
       text-align: left;
@@ -48,7 +48,7 @@
     }
 
     .componentitem:is(button, [type="button"]) {
-      all: noref;
+      all: unset;
       box-sizing: border-box;
       cursor: pointer;
       text-align: left;

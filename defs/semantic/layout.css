@@ -38,9 +38,9 @@
       --space-layout-panel-gap: var(--space-13);
       --space-layout-panel-padding: var(--space-11);
       --space-layout-section-gap: var(--space-9);
-      --space-layout-section-padding: var(--space-0);
+      --space-layout-section-padding: var(--space-);
       --space-layout-subsection-gap: var(--space-9);
-      --space-layout-subsection-padding: var(--space-0);
+      --space-layout-subsection-padding: var(--space-);
     }
   }
 

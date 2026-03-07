@@ -1,4 +1,30 @@
 @layer component {
+  @layer noref {
+    .hotspot {
+      --tabset-hotspot-padding-block: var(--space-module-5);
+      --tabset-hotspot-padding-inline: var(--space-module-3);
+      --tabset-transition-duration: var(--duration-module-fast);
+      --tabset-transition-easing: var(--ease-module-default);
+    }
+
+    .indicator {
+      --tabset-indicator-height: 0.125rem;
+    }
+
+    .content {
+      --tabset-content-padding-block: var(--space-module-3);
+      --tabset-content-padding-inline: var(--space-module-5);
+    }
+
+    .tab:first-child .hotspot {
+      --tabset-first-padding-left: var(--space-module-9);
+    }
+
+    .tab:last-child .hotspot {
+      --tabset-last-padding-right: var(--space-module-9);
+    }
+  }
+
   @layer general {
     .tabset {
       --bg-color: var(--color-bg-surface-base);
@@ -16,14 +42,14 @@
     .hotspot {
       display: flex;
       justify-content: center;
-      padding: 0.5rem 0.25rem;
+      padding: var(--tabset-hotspot-padding-block) var(--tabset-hotspot-padding-inline);
       margin: 0;
       border: none;
       background-color: transparent;
       font-family: inherit;
       color: inherit;
       cursor: pointer;
-      transition: color 0.2s;
+      transition: color var(--tabset-transition-duration);
 
       &:focus {
         outline: none;
@@ -37,11 +63,11 @@
       position: relative;
 
       &:first-child .hotspot {
-        padding-left: 1rem;
+        padding-left: var(--tabset-first-padding-left, 1rem);
       }
 
       &:last-child .hotspot {
-        padding-right: 1rem;
+        padding-right: var(--tabset-last-padding-right, 1rem);
       }
     }
 
@@ -52,7 +78,7 @@
     .indicator {
       position: absolute;
       bottom: 0;
-      height: 0.125rem;
+      height: var(--tabset-indicator-height);
       background-color: var(--color-text-control-subtle-hover);
       width: 1px;
       transform-origin: left center;
@@ -61,7 +87,7 @@
     }
 
     .indicator.transitioning {
-      transition: transform 0.2s;
+      transition: transform var(--tabset-transition-duration);
     }
 
     .indicator.hidden {
@@ -84,15 +110,15 @@
       list-style: none;
       padding: 0;
       margin: 0;
-      border-bottom: solid 0.125rem var(--color-border-surface-base);
+      border-bottom: solid var(--tabset-indicator-height) var(--color-border-surface-base);
       min-width: max-content;
     }
 
     .content {
       display: inline-block;
-      padding: 0.25rem 0.5rem;
+      padding: var(--tabset-content-padding-block) var(--tabset-content-padding-inline);
       border-radius: var(--radius-module-1);
-      transition: background-color 0.2s;
+      transition: background-color var(--tabset-transition-duration);
       position: relative;
     }
 
@@ -107,7 +133,7 @@
       height: 100%;
       pointer-events: none;
 
-      span > span {
+      span>span {
         background-color: var(--color-text-action-hyperlink);
       }
     }
@@ -116,7 +142,7 @@
       display: inline-block;
       min-width: 1rem;
       opacity: var(--state-opacity-full);
-      transition: opacity 0.2s;
+      transition: opacity var(--tabset-transition-duration);
     }
 
     .tab.spacer {
@@ -163,7 +189,7 @@
       pointer-events: none;
       opacity: 0;
       z-index: 1;
-      transition: opacity 0.2s;
+      transition: opacity var(--tabset-transition-duration);
     }
 
     .tab.show-error .hotspot {

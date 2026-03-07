@@ -1,10 +1,17 @@
 @layer component {
+  @layer noref {
+    .link {
+      --link-transition-duration: var(--duration-module-fast);
+      --link-transition-easing: var(--ease-module-default);
+    }
+  }
+
   @layer general {
     .link {
       --text-color: var(--color-text-action-hyperlink);
 
       text-decoration: underline;
-      transition: color ease 0.2s;
+      transition: color var(--link-transition-easing) var(--link-transition-duration);
     }
 
     .link.body.link {

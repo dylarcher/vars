@@ -1,0 +1,18 @@
+@layer semantic {
+  @layer motion {
+    :root {
+      /* duration */
+      --duration-module-instant: var(--duration-instant);
+      --duration-module-fast: var(--duration-fast);
+      --duration-module-normal: var(--duration-normal);
+      --duration-module-slow: var(--duration-slow);
+      --duration-module-slower: var(--duration-slower);
+
+      /* easing */
+      --ease-module-default: var(--ease-default);
+      --ease-module-in: var(--ease-in);
+      --ease-module-out: var(--ease-out);
+      --ease-module-in-out: var(--ease-in-out);
+    }
+  }
+}

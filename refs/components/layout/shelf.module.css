@@ -1,4 +1,15 @@
 @layer component {
+  @layer noref {
+    .shelf {
+      --shelf-gap-none: var(--space-module-0);
+      --shelf-gap-mini: var(--space-module-3);
+      --shelf-gap-small: var(--space-module-5);
+      --shelf-gap-medium: var(--space-module-9);
+      --shelf-gap-medium-large: var(--space-module-11);
+      --shelf-gap-large: var(--space-module-13);
+    }
+  }
+
   @layer layout {
     .shelf {
       display: flex;
@@ -79,92 +90,92 @@
     }
 
     .shelf.space-none {
-      gap: 0rem;
+      gap: var(--shelf-gap-none);
     }
 
-    .shelf.space-none > .spacer {
-      margin-right: 0rem;
+    .shelf.space-none>.spacer {
+      margin-right: var(--shelf-gap-none);
     }
 
     .shelf.space-mini {
-      gap: 0.25rem;
+      gap: var(--shelf-gap-mini);
     }
 
-    .shelf.space-mini > .spacer {
-      margin-right: -0.25rem;
+    .shelf.space-mini>.spacer {
+      margin-right: calc(-1 * var(--shelf-gap-mini));
     }
 
     .shelf.space-small {
-      gap: 0.5rem;
+      gap: var(--shelf-gap-small);
     }
 
-    .shelf.space-small > .spacer {
-      margin-right: -0.5rem;
+    .shelf.space-small>.spacer {
+      margin-right: calc(-1 * var(--shelf-gap-small));
     }
 
     .shelf.space-medium {
-      gap: 1rem;
+      gap: var(--shelf-gap-medium);
     }
 
-    .shelf.space-medium > .spacer {
-      margin-right: -1rem;
+    .shelf.space-medium>.spacer {
+      margin-right: calc(-1 * var(--shelf-gap-medium));
     }
 
     .shelf.space-medium-large {
-      gap: 1.5rem;
+      gap: var(--shelf-gap-medium-large);
     }
 
-    .shelf.space-medium-large > .spacer {
-      margin-right: -1.5rem;
+    .shelf.space-medium-large>.spacer {
+      margin-right: calc(-1 * var(--shelf-gap-medium-large));
     }
 
     .shelf.space-large {
-      gap: 2rem;
+      gap: var(--shelf-gap-large);
     }
 
-    .shelf.space-large > .spacer {
-      margin-right: -2rem;
+    .shelf.space-large>.spacer {
+      margin-right: calc(-1 * var(--shelf-gap-large));
     }
 
-    .shelf.responsive.space-none > .spacer {
+    .shelf.responsive.space-none>.spacer {
       @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
         margin-right: 0;
-        margin-bottom: 0rem;
+        margin-bottom: var(--shelf-gap-none);
       }
     }
 
-    .shelf.responsive.space-mini > .spacer {
+    .shelf.responsive.space-mini>.spacer {
       @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
         margin-right: 0;
-        margin-bottom: -0.25rem;
+        margin-bottom: calc(-1 * var(--shelf-gap-mini));
       }
     }
 
-    .shelf.responsive.space-small > .spacer {
+    .shelf.responsive.space-small>.spacer {
       @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
         margin-right: 0;
-        margin-bottom: -0.5rem;
+        margin-bottom: calc(-1 * var(--shelf-gap-small));
       }
     }
 
-    .shelf.responsive.space-medium > .spacer {
+    .shelf.responsive.space-medium>.spacer {
       @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
         margin-right: 0;
-        margin-bottom: -1rem;
+        margin-bottom: calc(-1 * var(--shelf-gap-medium));
       }
     }
 
-    .shelf.responsive.space-medium-large > .spacer {
+    .shelf.responsive.space-medium-large>.spacer {
       @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
         margin-right: 0;
-        margin-bottom: -1.5rem;
+        margin-bottom: calc(-1 * var(--shelf-gap-medium-large));
       }
     }
 
-    .shelf.responsive.space-large > .spacer {
+    .shelf.responsive.space-large>.spacer {
       @container (max-width: var(--shelf-responsive-breakpoint, 768px)) {
         margin-right: 0;
-        margin-bottom: -2rem;
+        margin-bottom: calc(-1 * var(--shelf-gap-large));
       }
     }
 

@@ -1,11 +1,14 @@
+@import "./textarea/styledautosizer.module.css" layer(forms);
+@import "./textarea/stylednativeinput.module.css" layer(forms);
+
 @layer component {
   @layer forms {
-    .textarea > .input-container {
+    .textarea>.input-container {
       position: relative;
       flex: 1;
     }
 
-    .textarea.auto-size > .input-container {
+    .textarea.auto-size>.input-container {
       display: grid;
     }
 
@@ -20,16 +23,16 @@
       height: auto;
     }
 
-    .textareaplaceholder.fixed-height > .input-container {
+    .textareaplaceholder.fixed-height>.input-container {
       flex: none;
     }
 
-    .textareaplaceholder > .input-container {
+    .textareaplaceholder>.input-container {
       flex: 1;
       position: relative;
     }
 
-    .textareaplaceholder > .input-container .react-loading-skeleton {
+    .textareaplaceholder>.input-container .react-loading-skeleton {
       position: absolute;
       top: 0;
       left: 0;
@@ -37,7 +40,7 @@
       height: 100%;
     }
 
-    .textareaplaceholder > .input-container .input {
+    .textareaplaceholder>.input-container .input {
       pointer-events: none;
       visibility: hidden;
       font: inherit;

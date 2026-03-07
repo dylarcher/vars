@@ -1,10 +1,12 @@
+@import "./textbox/stylednativeinput.module.css" layer(forms);
+
 @layer component {
   @layer forms {
-    .textbox > .input-container .input.has-suffix {
+    .textbox>.input-container .input.has-suffix {
       padding-right: 2.5rem;
     }
 
-    .textbox > .input-container .input.has-suffix + .button {
+    .textbox>.input-container .input.has-suffix+.button {
       position: absolute;
       right: 0.375rem;
       top: 50%;
@@ -13,7 +15,7 @@
       color: inherit;
     }
 
-    .textbox > .input-container > .overlay {
+    .textbox>.input-container>.overlay {
       position: absolute;
       top: 0;
       left: 0;
@@ -40,15 +42,15 @@
       }
     }
 
-    .textbox.invalid > .input-container > .overlay > :is(.prefix, .suffix) {
+    .textbox.invalid>.input-container>.overlay> :is(.prefix, .suffix) {
       color: var(--color-text-control-affix);
     }
 
-    .textbox.readonly > .input-container > .overlay > :is(.prefix, .suffix) {
+    .textbox.readonly>.input-container>.overlay> :is(.prefix, .suffix) {
       color: var(--color-text-control-affix);
     }
 
-    .textbox.disabled > .input-container > .overlay > :is(.prefix, .suffix) {
+    .textbox.disabled>.input-container>.overlay> :is(.prefix, .suffix) {
       color: var(--color-bg-control-default-disabled);
     }
   }
