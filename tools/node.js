@@ -11,6 +11,7 @@
  *  @property {string[]} [styles]         - CSS file paths (shadow mode only)
  *  @property {RefAttributeConfig[]} [attributes] - attribute-to-class mappings
  *  @property {string} [element]          - semantic element hint (sets role/aria)
+ *  @property {(host: HTMLElement) => DocumentFragment} [template] - builds internal DOM
  */
 
 /** @type {Record<string, string>} */
@@ -106,7 +107,7 @@ function findContainer({ dotAlias, styles: cssPath, tag }) {
  * @param {RefElementConfig} config
  * @returns {typeof HTMLElement}
  */
-function register({ dotAlias, tag, attributes: attr, styles, element, mode: branch }) {
+function register({ dotAlias, tag, attributes: attr, styles, element, mode: branch, template: tmpl }) {
   const present = customElements.get(tag)
   switch (true) {
     case !tag:
@@ -127,6 +128,7 @@ function register({ dotAlias, tag, attributes: attr, styles, element, mode: bran
   const block = element ?? null
   const propList = attr ?? []
   const aliases = dotAlias
+  const template = tmpl ?? null
 
   /** @type {Map<string, RefAttributeConfig>} */
   const keyMap = new Map()
@@ -149,8 +151,26 @@ function register({ dotAlias, tag, attributes: attr, styles, element, mode: bran
       if ('shadow' === mode) this.#initShadow()
       else this.classList.add(...aliases)
 
+      if (template) this.#applyTemplate()
+
       this.#connected = true
       this.#flushQueue()
+    }
+
+    #applyTemplate() {
+      const fragment = /** @type {Function} */ (template)(this)
+      if (!(fragment instanceof DocumentFragment)) return
+
+      if ('shadow' === mode) {
+        const wrapper = this.#wrapper
+        if (!wrapper) return
+        wrapper.replaceChildren(fragment)
+      } else {
+        const children = [...this.childNodes]
+        this.appendChild(fragment)
+        const slot = this.querySelector('[data-slot]')
+        if (slot) for (const child of children) slot.appendChild(child)
+      }
     }
 
     #initShadow() {

@@ -500,6 +500,7 @@
     <script type="module">
       import { default as data } from './content.json' with { type: 'json' }
       import { Ref } from './tools/node.js'
+      import { templates } from './refs/templates/index.js'
 
       const group = new Set()
 
@@ -513,7 +514,8 @@
             continue
           }
 
-          const block = Ref.create({ tag, ...args })
+          const template = templates[tag]
+          const block = Ref.create({ tag, ...args, ...(template ? { template } : {}) })
           if (block) group.add(block)
         }
       }

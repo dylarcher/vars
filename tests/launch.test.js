@@ -21,8 +21,8 @@ describe('launch', () => {
   describe('getStats', () => {
     it('returns primitive and semantic token counts', () => {
       const stats = getStats(ROOT_DIR)
-      expect(stats.primitives).toBe(5)
-      expect(stats.semantics).toBe(9)
+      expect(stats.primitives).toBe(6)
+      expect(stats.semantics).toBe(11)
     })
 
     it('returns categories as a Map with correct names', () => {
