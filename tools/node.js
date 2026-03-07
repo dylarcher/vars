@@ -225,6 +225,7 @@ export const Ref = {
    */
   create(config) {
     const Constructor = register(config)
+    /* v8 ignore next */
     if (!Constructor) return null
 
     const existing = /** @type {HTMLElement | null} */ (document.querySelector(config.tag))

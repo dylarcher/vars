@@ -1,7 +1,7 @@
 // eslint-disable
 // @ts-nocheck
 import { join } from 'node:path'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const ROOT_DIR = join(import.meta.dirname, '..')
 
@@ -163,6 +163,94 @@ describe('launch', () => {
       expect(output).toContain('grid')
       expect(output).toContain('brand')
       expect(output).toContain('icon')
+    })
+  })
+
+  describe('CLI entry point', () => {
+    const launchScript = join(ROOT_DIR, 'tools', 'launch.js')
+    let origArgv
+
+    beforeEach(() => {
+      origArgv = process.argv
+      vi.resetModules()
+    })
+
+    afterEach(() => {
+      process.argv = origArgv
+    })
+
+    it('prints help and exits with --help flag', async () => {
+      process.argv = ['node', launchScript, '--help']
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+      const exitSpy = vi.spyOn(process, 'exit').mockImplementation(() => {})
+      await import('../tools/launch.js')
+      const output = logSpy.mock.calls.map((c) => c.join(' ')).join('\n')
+      expect(output).toContain('CLI')
+      expect(output).toContain('CMD')
+      expect(output).toContain('FLAGS')
+      expect(exitSpy).toHaveBeenCalledWith(0)
+    })
+
+    it('runs stats command', async () => {
+      process.argv = ['node', launchScript, 'stats']
+      const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => {})
+      await import('../tools/launch.js')
+      const output = infoSpy.mock.calls.map((c) => c.join(' ')).join('\n')
+      expect(output).toContain('Total')
+    })
+
+    it('runs list command', async () => {
+      process.argv = ['node', launchScript, 'list']
+      const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => {})
+      await import('../tools/launch.js')
+      const output = infoSpy.mock.calls.map((c) => c.join(' ')).join('\n')
+      expect(output).toContain('brand')
+    })
+
+    it('runs list command with category filter', async () => {
+      process.argv = ['node', launchScript, 'list', 'layout']
+      vi.restoreAllMocks()
+      const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => {})
+      await import('../tools/launch.js')
+      const output = infoSpy.mock.calls.map((c) => c.join(' ')).join('\n')
+      expect(output).toContain('layout')
+      expect(output).not.toContain('brand')
+    })
+
+    it('runs start command with default port', async () => {
+      process.argv = ['node', launchScript, 'start']
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+      vi.doMock('browser-sync', () => ({
+        default: { create: () => ({ init: vi.fn() }) },
+      }))
+      await import('../tools/launch.js')
+      const output = logSpy.mock.calls.map((c) => c.join(' ')).join('\n')
+      expect(output).toContain('3100')
+    })
+
+    it('defaults to start command when no positional given', async () => {
+      process.argv = ['node', launchScript]
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+      vi.doMock('browser-sync', () => ({
+        default: { create: () => ({ init: vi.fn() }) },
+      }))
+      await import('../tools/launch.js')
+      const output = logSpy.mock.calls.map((c) => c.join(' ')).join('\n')
+      expect(output).toContain('3100')
+    })
+
+    it('exits with error for unknown command', async () => {
+      process.argv = ['node', launchScript, 'bogus']
+      const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+      const exitSpy = vi.spyOn(process, 'exit').mockImplementation(() => {})
+      await import('../tools/launch.js')
+      const output = errorSpy.mock.calls.map((c) => c.join(' ')).join('\n')
+      expect(output).toContain('bogus')
+      expect(exitSpy).toHaveBeenCalledWith(1)
+      // printUsage is also called on unknown command
+      const usageOutput = logSpy.mock.calls.map((c) => c.join(' ')).join('\n')
+      expect(usageOutput).toContain('CLI')
     })
   })
 

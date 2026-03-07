@@ -1,8 +1,9 @@
 {
   "description": "Static scoped CSS modules w/tokens refs",
   "devDependencies": {
+    "@vitest/coverage-v8": "4.0.18",
     "browser-sync": "3.0.4",
-    "vitest": "catalog:"
+    "vitest": "4.0.18"
   },
   "name": "@ws/vars",
   "private": true,
@@ -10,7 +11,7 @@
     "print": "node tools/launch.js list",
     "start": "node tools/launch.js start",
     "stats": "node tools/launch.js stats",
-    "test": "bunx vitest run"
+    "test": "bunx vitest run --coverage"
   },
   "type": "module",
   "version": "1.0.0"
