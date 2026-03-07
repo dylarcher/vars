@@ -21,8 +21,8 @@ describe('launch', () => {
   describe('getStats', () => {
     it('returns primitive and semantic token counts', () => {
       const stats = getStats(ROOT_DIR)
-      expect(stats.primitives).toBe(5)
-      expect(stats.semantics).toBe(9)
+      expect(stats.primitives).toBe(6)
+      expect(stats.semantics).toBe(11)
     })
 
     it('returns categories as a Map with correct names', () => {
@@ -181,8 +181,8 @@ describe('launch', () => {
 
     it('prints help and exits with --help flag', async () => {
       process.argv = ['node', launchScript, '--help']
-      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
-      const exitSpy = vi.spyOn(process, 'exit').mockImplementation(() => {})
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => { })
+      const exitSpy = vi.spyOn(process, 'exit').mockImplementation(() => { })
       await import('../tools/launch.js')
       const output = logSpy.mock.calls.map((c) => c.join(' ')).join('\n')
       expect(output).toContain('CLI')
@@ -193,7 +193,7 @@ describe('launch', () => {
 
     it('runs stats command', async () => {
       process.argv = ['node', launchScript, 'stats']
-      const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => {})
+      const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => { })
       await import('../tools/launch.js')
       const output = infoSpy.mock.calls.map((c) => c.join(' ')).join('\n')
       expect(output).toContain('Total')
@@ -201,7 +201,7 @@ describe('launch', () => {
 
     it('runs list command', async () => {
       process.argv = ['node', launchScript, 'list']
-      const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => {})
+      const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => { })
       await import('../tools/launch.js')
       const output = infoSpy.mock.calls.map((c) => c.join(' ')).join('\n')
       expect(output).toContain('brand')
@@ -210,7 +210,7 @@ describe('launch', () => {
     it('runs list command with category filter', async () => {
       process.argv = ['node', launchScript, 'list', 'layout']
       vi.restoreAllMocks()
-      const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => {})
+      const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => { })
       await import('../tools/launch.js')
       const output = infoSpy.mock.calls.map((c) => c.join(' ')).join('\n')
       expect(output).toContain('layout')
@@ -219,7 +219,7 @@ describe('launch', () => {
 
     it('runs start command with default port', async () => {
       process.argv = ['node', launchScript, 'start']
-      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => { })
       vi.doMock('browser-sync', () => ({
         default: { create: () => ({ init: vi.fn() }) },
       }))
@@ -230,7 +230,7 @@ describe('launch', () => {
 
     it('defaults to start command when no positional given', async () => {
       process.argv = ['node', launchScript]
-      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => { })
       vi.doMock('browser-sync', () => ({
         default: { create: () => ({ init: vi.fn() }) },
       }))
@@ -241,9 +241,9 @@ describe('launch', () => {
 
     it('exits with error for unknown command', async () => {
       process.argv = ['node', launchScript, 'bogus']
-      const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
-      const exitSpy = vi.spyOn(process, 'exit').mockImplementation(() => {})
+      const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => { })
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => { })
+      const exitSpy = vi.spyOn(process, 'exit').mockImplementation(() => { })
       await import('../tools/launch.js')
       const output = errorSpy.mock.calls.map((c) => c.join(' ')).join('\n')
       expect(output).toContain('bogus')
